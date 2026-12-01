@@ -1,0 +1,42 @@
+{
+  "site_name": "Daily Swiss News",
+  "tagline": "Die wichtigsten Schweizer News – kurz, klar, mit Quellen.",
+  "base_url": "https://dailyswissnews.ch",
+  "language": "de-CH",
+  "contact_email": "dailiyswissnews@gmail.com",
+  "impressum": {
+    "name": "",
+    "address_lines": [],
+    "note": "Bitte Name und Adresse der verantwortlichen Person eintragen."
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61596727485662",
+    "x": "",
+    "instagram": ""
+  },
+  "categories": ["Politik", "Wirtschaft", "Verkehr", "Wetter", "Gesellschaft", "Sport", "Region", "Gesundheit"],
+  "ads": {
+    "adsense_client": "",
+    "enabled": false,
+    "auto_ads": true,
+    "slots": {
+      "top": "",
+      "in_article": "",
+      "sidebar": "",
+      "bottom": "",
+      "list": ""
+    },
+    "in_article_every_n_paragraphs": 2,
+    "max_in_article": 3
+  },
+  "newsletter": {
+    "form_action": "",
+    "email_field": "email",
+    "provider_name": ""
+  },
+  "sponsor": {
+    "name": "",
+    "url": ""
+  },
+  "per_page": 30
+}

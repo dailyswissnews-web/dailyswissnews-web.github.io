@@ -1,0 +1,45 @@
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "site"))
+import build  # noqa: E402
+
+
+def make(tmp_path, monkeypatch, ads_on=False):
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    if ads_on:
+        cfg["ads"].update(adsense_client="ca-pub-123", enabled=True,
+                          slots={k: "999" for k in cfg["ads"]["slots"]})
+    arts = build.load_articles(ROOT / "tests" / "fixtures")
+    build.build(cfg, arts)
+    return tmp_path / "_site"
+
+
+def test_pages_exist(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)
+    for p in ["index.html", "impressum/index.html", "datenschutz.html", "datenloeschung.html",
+              "kategorie/verkehr/index.html", "sitemap.xml", "feed.xml", "robots.txt", "404.html",
+              "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html", "CNAME"]:
+        assert (out / p).exists(), p
+    assert not (out / "ads.txt").exists()
+
+
+def test_no_ads_before_enabled(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)
+    html = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert "adsbygoogle" not in html
+    assert "Symbolbild" in html and "Quellen" in html and "NewsArticle" in html
+
+
+def test_ads_when_enabled(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch, ads_on=True)
+    html = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert html.count('class="adsbygoogle"') >= 5  # top, 2 in-article, bottom, sidebar
+    assert (out / "ads.txt").read_text().startswith("google.com, pub-123, DIRECT")
+
+
+def test_slugify():
+    assert build.slugify("Zürich: Grösse & Strasse") == "zuerich-groesse-strasse"

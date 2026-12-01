@@ -1,0 +1,620 @@
+#!/usr/bin/env python3
+"""Static site generator for Daily Swiss News.
+
+Reads news records from content/articles/**/*.json (written by the news bot)
+and writes a complete static website to _site/:
+
+  /                              latest news
+  /seite/N/                      older news (pagination)
+  /kategorie/<slug>/             category pages (+ /seite/N/)
+  /news/YYYY/MM/DD/<slug>/       one SEO page per news item
+  /impressum/ /ueber-uns/ /redaktion/ /newsletter/
+  /datenschutz.html /datenloeschung.html   (old URLs kept, used by the Meta app)
+  sitemap.xml, news-sitemap.xml, feed.xml, robots.txt, ads.txt, 404.html
+
+Standard library only, so it runs in seconds on GitHub Actions.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+import unicodedata
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from html import escape
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = ROOT / "site"
+CONTENT_DIR = ROOT / "content" / "articles"
+STATIC_DIR = SITE_DIR / "static"
+OUT_DIR = ROOT / "_site"
+ZURICH = ZoneInfo("Europe/Zurich")
+
+MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+             "August", "September", "Oktober", "November", "Dezember"]
+
+
+# ---------------------------------------------------------------- helpers
+
+def slugify(text: str, max_len: int = 80) -> str:
+    text = (text.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
+                .replace("Ä", "Ae").replace("Ö", "Oe").replace("Ü", "Ue")
+                .replace("ß", "ss"))
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
+    return text[:max_len].rstrip("-") or "news"
+
+
+def e(value) -> str:
+    return escape(str(value or ""), quote=True)
+
+
+def fmt_date(dt: datetime) -> str:
+    local = dt.astimezone(ZURICH)
+    return f"{local.day}. {MONTHS_DE[local.month - 1]} {local.year}, {local:%H:%M}"
+
+
+def parse_dt(value: str) -> datetime:
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=ZURICH)
+    return dt
+
+
+# ---------------------------------------------------------------- model
+
+@dataclass
+class Article:
+    id: str
+    title: str
+    summary: str
+    body: list[str]
+    category: str
+    published: datetime
+    sources: list[dict]
+    what_it_means: str = ""
+    region: str = ""
+    updated: datetime | None = None
+    image: dict | None = None
+    sponsored: bool = False
+    slug: str = ""
+    tags: list[str] = field(default_factory=list)
+
+    @property
+    def path(self) -> str:
+        d = self.published.astimezone(ZURICH)
+        return f"/news/{d:%Y/%m/%d}/{self.slug}/"
+
+    @property
+    def cat_slug(self) -> str:
+        return slugify(self.category)
+
+
+REQUIRED = ("id", "title", "summary", "body", "category", "published", "sources")
+
+
+def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
+    articles: list[Article] = []
+    seen_paths: set[str] = set()
+    for f in sorted(content_dir.rglob("*.json")):
+        try:
+            raw = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            print(f"WARN skip {f}: invalid JSON ({exc})", file=sys.stderr)
+            continue
+        missing = [k for k in REQUIRED if not raw.get(k)]
+        if missing:
+            print(f"WARN skip {f}: missing {missing}", file=sys.stderr)
+            continue
+        body = raw["body"]
+        if isinstance(body, str):
+            body = [p.strip() for p in body.split("\n\n") if p.strip()]
+        a = Article(
+            id=str(raw["id"]),
+            title=raw["title"].strip(),
+            summary=raw["summary"].strip(),
+            body=body,
+            category=raw["category"].strip(),
+            published=parse_dt(raw["published"]),
+            updated=parse_dt(raw["updated"]) if raw.get("updated") else None,
+            sources=raw["sources"],
+            what_it_means=(raw.get("what_it_means") or "").strip(),
+            region=(raw.get("region") or "").strip(),
+            image=raw.get("image") or None,
+            sponsored=bool(raw.get("sponsored")),
+            slug=slugify(raw.get("slug") or raw["title"]),
+            tags=raw.get("tags") or [],
+        )
+        if a.path in seen_paths:
+            a.slug = f"{a.slug}-{slugify(a.id)[-8:]}"
+        seen_paths.add(a.path)
+        articles.append(a)
+    articles.sort(key=lambda a: a.published, reverse=True)
+    return articles
+
+
+# ---------------------------------------------------------------- ads
+
+class Ads:
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.client = cfg.get("adsense_client", "").strip()
+        self.on = bool(cfg.get("enabled")) and bool(self.client)
+
+    def head(self) -> str:
+        """Head script. Included as soon as a client id exists, because
+        AdSense review needs it on the site; real units only when enabled."""
+        if not self.client:
+            return ""
+        return (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/'
+                f'adsbygoogle.js?client={e(self.client)}" crossorigin="anonymous"></script>')
+
+    def slot(self, name: str) -> str:
+        """Reserved ad space. Empty placeholder until ads are switched on."""
+        slot_id = self.cfg.get("slots", {}).get(name, "")
+        if not self.on or not slot_id:
+            return f'<div class="ad ad-{name}" data-ad-slot-name="{name}" aria-hidden="true"></div>'
+        fmt = 'data-ad-format="fluid" data-ad-layout="in-article"' if name == "in_article" \
+            else 'data-ad-format="auto" data-full-width-responsive="true"'
+        return (f'<div class="ad ad-{name} ad-on"><span class="ad-label">Anzeige</span>'
+                f'<ins class="adsbygoogle" style="display:block" data-ad-client="{e(self.client)}" '
+                f'data-ad-slot="{e(slot_id)}" {fmt}></ins>'
+                f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
+
+
+# ---------------------------------------------------------------- layout
+
+class Site:
+    def __init__(self, cfg: dict, articles: list[Article]):
+        self.cfg = cfg
+        self.articles = articles
+        self.ads = Ads(cfg.get("ads", {}))
+        self.base = cfg["base_url"].rstrip("/")
+        self.now = datetime.now(timezone.utc)
+        cats = list(cfg.get("categories", []))
+        for a in articles:
+            if a.category not in cats:
+                cats.append(a.category)
+        self.categories = cats
+
+    def url(self, path: str) -> str:
+        return self.base + path
+
+    # -- shared pieces
+    def nav(self, active: str = "") -> str:
+        links = ['<a href="/"%s>Aktuell</a>' % (' aria-current="page"' if active == "home" else "")]
+        for c in self.categories:
+            s = slugify(c)
+            cur = ' aria-current="page"' if active == s else ""
+            links.append(f'<a href="/kategorie/{s}/"{cur}>{e(c)}</a>')
+        return '<nav class="cats" aria-label="Kategorien">' + "".join(links) + "</nav>"
+
+    def newsletter_box(self) -> str:
+        nl = self.cfg.get("newsletter", {})
+        action = nl.get("form_action", "").strip()
+        field_name = nl.get("email_field") or "email"
+        if action:
+            form = (f'<form class="nl-form" action="{e(action)}" method="post" target="_blank">'
+                    f'<label for="nl-email" class="sr">E-Mail-Adresse</label>'
+                    f'<input id="nl-email" type="email" name="{e(field_name)}" required '
+                    f'placeholder="deine@email.ch" autocomplete="email">'
+                    f'<button type="submit">Abonnieren</button></form>'
+                    f'<p class="nl-small">Kostenlos, jederzeit abbestellbar. '
+                    f'<a href="/datenschutz.html#newsletter">Datenschutz</a></p>')
+        else:
+            form = '<p class="nl-small">Der Newsletter startet in Kürze.</p>'
+        return ('<aside class="newsletter"><h2>Der Tag in 5 Punkten</h2>'
+                '<p>Jeden Abend die wichtigsten Schweizer News per E-Mail.</p>'
+                f'{form}</aside>')
+
+    def page(self, *, title: str, description: str, path: str, body: str,
+             active: str = "", og_type: str = "website", image: str = "",
+             extra_head: str = "", noindex: bool = False) -> str:
+        site = self.cfg["site_name"]
+        full_title = title if title == site else f"{title} – {site}"
+        canonical = self.url(path)
+        img = image or self.url("/static/og-default.png")
+        robots = '<meta name="robots" content="noindex">' if noindex else \
+            '<meta name="robots" content="index,follow,max-image-preview:large">'
+        social = self.cfg.get("social", {})
+        social_links = " · ".join(
+            f'<a href="{e(u)}" rel="noopener">{n}</a>'
+            for n, u in (("Facebook", social.get("facebook")), ("X", social.get("x")),
+                         ("Instagram", social.get("instagram"))) if u)
+        year = self.now.astimezone(ZURICH).year
+        return f"""<!doctype html>
+<html lang="{e(self.cfg.get('language', 'de-CH'))}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(description)}">
+{robots}
+<link rel="canonical" href="{e(canonical)}">
+<link rel="alternate" type="application/rss+xml" title="{e(site)}" href="/feed.xml">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="{e(site)}">
+<meta property="og:locale" content="de_CH">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{e(canonical)}">
+<meta property="og:image" content="{e(img)}">
+<meta name="twitter:card" content="summary_large_image">
+{extra_head}
+{self.ads.head()}
+<script src="/static/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="flag" aria-hidden="true">+</span>{e(site)}</a>
+    <p class="tagline">{e(self.cfg.get('tagline', ''))}</p>
+  </div>
+  <div class="wrap">{self.nav(active)}</div>
+</header>
+<div class="wrap">{self.ads.slot("top")}</div>
+<main id="main" class="wrap">
+{body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="/ueber-uns/">Über uns</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a> ·
+    <a href="/newsletter/">Newsletter</a> · <a href="/impressum/">Impressum</a> ·
+    <a href="/datenschutz.html">Datenschutz</a> · <a href="#" class="cmp-open">Cookie-Einstellungen</a> ·
+    <a href="/feed.xml">RSS</a></p>
+    <p>{social_links}</p>
+    <p class="small">© {year} {e(site)}</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+    # -- article teaser
+    def card(self, a: Article, lead: bool = False) -> str:
+        img = ""
+        if a.image and a.image.get("url"):
+            img = (f'<a href="{a.path}" class="thumb" tabindex="-1">'
+                   f'<img src="{e(a.image["url"])}" alt="{e(a.image.get("alt") or a.title)}" '
+                   f'loading="lazy" width="800" height="450"></a>')
+        sponsored = '<span class="badge-ad">Werbung</span> ' if a.sponsored else ""
+        cls = "card lead" if lead else "card"
+        return (f'<article class="{cls}">{img}<div class="card-body">'
+                f'<p class="meta"><a class="cat" href="/kategorie/{a.cat_slug}/">{e(a.category)}</a>'
+                f'{" · " + e(a.region) if a.region else ""} · '
+                f'<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time></p>'
+                f'<h2>{sponsored}<a href="{a.path}">{e(a.title)}</a></h2>'
+                f'<p>{e(a.summary)}</p></div></article>')
+
+    def listing(self, items: list[Article], first_lead: bool) -> str:
+        parts = []
+        for i, a in enumerate(items):
+            parts.append(self.card(a, lead=(first_lead and i == 0)))
+            if i in (2, 9, 19):          # ad spaces between teasers
+                parts.append(self.ads.slot("list"))
+            if i == 5:
+                parts.append(self.newsletter_box())
+        return '<div class="list">' + "".join(parts) + "</div>"
+
+    @staticmethod
+    def pager(prefix: str, page_no: int, pages: int) -> str:
+        if pages <= 1:
+            return ""
+        def href(n: int) -> str:
+            return prefix if n == 1 else f"{prefix}seite/{n}/"
+        out = ['<nav class="pager" aria-label="Seiten">']
+        if page_no > 1:
+            out.append(f'<a rel="prev" href="{href(page_no - 1)}">← Neuer</a>')
+        out.append(f"<span>Seite {page_no} von {pages}</span>")
+        if page_no < pages:
+            out.append(f'<a rel="next" href="{href(page_no + 1)}">Älter →</a>')
+        out.append("</nav>")
+        return "".join(out)
+
+    # -- article page
+    def article_page(self, a: Article, related: list[Article]) -> str:
+        cfg_ads = self.cfg.get("ads", {})
+        every = max(1, int(cfg_ads.get("in_article_every_n_paragraphs", 2)))
+        max_in = int(cfg_ads.get("max_in_article", 3))
+        paras, placed = [], 0
+        for i, p in enumerate(a.body, start=1):
+            paras.append(f"<p>{e(p)}</p>")
+            if i % every == 0 and i < len(a.body) and placed < max_in:
+                paras.append(self.ads.slot("in_article"))
+                placed += 1
+
+        img = ""
+        if a.image and a.image.get("url"):
+            label = "Symbolbild · " if a.image.get("symbolbild", True) else ""
+            credit = e(a.image.get("credit", ""))
+            img = (f'<figure class="hero"><img src="{e(a.image["url"])}" '
+                   f'alt="{e(a.image.get("alt") or a.title)}" width="1600" height="900">'
+                   f'<figcaption>{label}{credit}</figcaption></figure>')
+
+        meaning = (f'<aside class="meaning"><h2>Was bedeutet das für dich?</h2>'
+                   f'<p>{e(a.what_it_means)}</p></aside>') if a.what_it_means else ""
+
+        src_items = "".join(
+            f'<li><a href="{e(s["url"])}" rel="nofollow noopener" target="_blank">{e(s.get("name") or s["url"])}</a></li>'
+            if s.get("url") else f"<li>{e(s.get('name'))}</li>"
+            for s in a.sources)
+        sources = f'<section class="sources"><h2>Quellen</h2><ul>{src_items}</ul></section>'
+
+        sponsor_note = '<p class="badge-ad">Werbung – bezahlter Inhalt</p>' if a.sponsored else ""
+        upd = (f' · aktualisiert <time datetime="{a.updated.isoformat()}">{fmt_date(a.updated)}</time>'
+               if a.updated else "")
+        rel = "".join(f'<li><a href="{r.path}">{e(r.title)}</a></li>' for r in related)
+        related_html = f'<section class="related"><h2>Mehr aus {e(a.category)}</h2><ul>{rel}</ul></section>' if rel else ""
+
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "headline": a.title[:110],
+            "description": a.summary,
+            "datePublished": a.published.isoformat(),
+            "dateModified": (a.updated or a.published).isoformat(),
+            "inLanguage": "de-CH",
+            "articleSection": a.category,
+            "mainEntityOfPage": self.url(a.path),
+            "author": {"@type": "Organization", "name": self.cfg["site_name"], "url": self.url("/ueber-uns/")},
+            "publisher": {"@type": "Organization", "name": self.cfg["site_name"],
+                          "logo": {"@type": "ImageObject", "url": self.url("/static/logo.png")}},
+            "isBasedOn": [s["url"] for s in a.sources if s.get("url")],
+        }
+        if a.image and a.image.get("url"):
+            ld["image"] = [a.image["url"]]
+        crumbs = {
+            "@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Startseite", "item": self.url("/")},
+                {"@type": "ListItem", "position": 2, "name": a.category, "item": self.url(f"/kategorie/{a.cat_slug}/")},
+                {"@type": "ListItem", "position": 3, "name": a.title, "item": self.url(a.path)},
+            ]}
+        head = ("<script type=\"application/ld+json\">" + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+                + "</script>\n<script type=\"application/ld+json\">"
+                + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+                + f'<meta property="article:published_time" content="{a.published.isoformat()}">\n'
+                + f'<meta property="article:section" content="{e(a.category)}">')
+
+        body = f"""<div class="cols">
+<article class="story">
+<p class="crumbs"><a href="/">Startseite</a> › <a href="/kategorie/{a.cat_slug}/">{e(a.category)}</a></p>
+{sponsor_note}
+<h1>{e(a.title)}</h1>
+<p class="meta">{e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
+<p class="lede">{e(a.summary)}</p>
+{img}
+<div class="text">{"".join(paras)}</div>
+{meaning}
+{sources}
+<p class="note">Dieser Beitrag wurde mit Unterstützung automatisierter Werkzeuge aus mehreren Quellen zusammengefasst und geprüft. <a href="/redaktion/">So arbeiten wir</a>.</p>
+{self.ads.slot("bottom")}
+{self.newsletter_box()}
+{related_html}
+</article>
+<aside class="side">{self.ads.slot("sidebar")}{self.side_latest(exclude=a)}</aside>
+</div>"""
+        return self.page(title=a.title, description=a.summary[:160], path=a.path, body=body,
+                         active=a.cat_slug, og_type="article",
+                         image=(a.image or {}).get("url", ""), extra_head=head)
+
+    def side_latest(self, exclude: Article | None = None, n: int = 8) -> str:
+        items = [a for a in self.articles if a is not exclude][:n]
+        if not items:
+            return ""
+        lis = "".join(f'<li><a href="{a.path}">{e(a.title)}</a></li>' for a in items)
+        return f'<section class="latest"><h2>Neueste News</h2><ol>{lis}</ol></section>'
+
+    # -- static info pages
+    def info_page(self, slug: str, title: str, desc: str, html: str, noindex: bool = False) -> tuple[str, str]:
+        path = f"/{slug}/"
+        return path, self.page(title=title, description=desc, path=path, noindex=noindex,
+                               body=f'<article class="story prose"><h1>{e(title)}</h1>{html}</article>')
+
+
+# ---------------------------------------------------------------- pages content
+
+def impressum_html(cfg: dict) -> str:
+    imp = cfg.get("impressum", {})
+    name = imp.get("name", "").strip()
+    addr = "<br>".join(e(x) for x in imp.get("address_lines", []))
+    who = f"{e(name)}<br>{addr}" if name else "<em>Angaben folgen.</em>"
+    mail = e(cfg["contact_email"])
+    return f"""
+<h2>Verantwortlich für den Inhalt</h2>
+<p>{e(cfg['site_name'])}<br>{who}</p>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:{mail}">{mail}</a></p>
+<h2>Haftungsausschluss</h2>
+<p>Wir prüfen unsere Inhalte sorgfältig und stützen uns auf mehrere unabhängige oder offizielle Quellen. Für die Richtigkeit, Vollständigkeit und Aktualität übernehmen wir dennoch keine Gewähr. Für Inhalte verlinkter externer Websites sind ausschliesslich deren Betreiber verantwortlich.</p>
+<h2>Urheberrechte</h2>
+<p>Texte auf dieser Website sind eigene Inhalte von {e(cfg['site_name'])}. Bilder stammen aus lizenzfreien Bilddatenbanken oder unter offenen Lizenzen; die Quelle wird jeweils beim Bild genannt. Stockfotos sind als «Symbolbild» gekennzeichnet.</p>
+<h2>Fehler melden</h2>
+<p>Haben Sie einen Fehler entdeckt? Schreiben Sie uns an <a href="mailto:{mail}">{mail}</a>. Wir korrigieren Fehler rasch und transparent.</p>
+"""
+
+
+def about_html(cfg: dict) -> str:
+    return f"""
+<p>{e(cfg['site_name'])} bringt die wichtigsten Nachrichten aus der Schweiz kurz und verständlich auf den Punkt – mehrmals täglich, auf dieser Website und auf Social Media.</p>
+<h2>Was wir machen</h2>
+<ul>
+<li>Wir fassen Schweizer News in einfachem Hochdeutsch zusammen.</li>
+<li>Jeder Beitrag nennt seine Quellen.</li>
+<li>Zu jedem Thema erklären wir kurz: <strong>Was bedeutet das für dich?</strong></li>
+</ul>
+<h2>Kontakt</h2>
+<p>Fragen, Hinweise oder Korrekturen: <a href="mailto:{e(cfg['contact_email'])}">{e(cfg['contact_email'])}</a>. Werbung und Sponsoring: gleiche Adresse.</p>
+"""
+
+
+REDAKTION_HTML = """
+<p>Vertrauen ist unser wichtigstes Gut. Deshalb gelten für jeden Beitrag diese Regeln:</p>
+<ol>
+<li><strong>Nur geprüfte Fakten.</strong> Jede Aussage stützt sich auf mindestens zwei unabhängige seriöse Quellen oder auf eine offizielle Stelle (z. B. Bund, Kanton, Polizei, SBB, MeteoSchweiz).</li>
+<li><strong>Eigene Texte.</strong> Wir übernehmen nur Fakten, nie Formulierungen. Jeder Text wird neu geschrieben.</li>
+<li><strong>Quellen immer sichtbar.</strong> Unter jedem Beitrag stehen die Quellen mit Link.</li>
+<li><strong>Keine Spekulation.</strong> Keine Gerüchte, keine Vermutungen, keine Meinungen in Nachrichten.</li>
+<li><strong>Bilder.</strong> Wir verwenden keine Bilder von Nachrichtenmedien und keine KI-generierten Fotos. Stockfotos sind als «Symbolbild» gekennzeichnet. Bei Unfällen und Verbrechen zeigen wir keine erkennbaren Personen.</li>
+<li><strong>Schutz von Betroffenen.</strong> Namen von Verdächtigen nur, wenn Behörden sie veröffentlicht haben. Keine Angaben zu Minderjährigen.</li>
+<li><strong>Transparenz bei Automatisierung.</strong> Wir setzen automatisierte Werkzeuge (inkl. KI) ein, um Quellen zu sammeln, Fakten abzugleichen und Texte zu entwerfen. Automatische Prüfungen kontrollieren Zahlen, Namen und Daten gegen die Quellen. Im Zweifel veröffentlichen wir nicht.</li>
+<li><strong>Werbung ist gekennzeichnet.</strong> Anzeigen tragen den Hinweis «Anzeige», bezahlte Inhalte den Hinweis «Werbung».</li>
+<li><strong>Korrekturen.</strong> Fehler korrigieren wir sofort und vermerken die Aktualisierung im Beitrag.</li>
+</ol>
+"""
+
+
+def newsletter_page(site: Site) -> str:
+    return ("<p>Jeden Abend die wichtigsten Schweizer News in 5 Punkten – kostenlos per E-Mail.</p>"
+            + site.newsletter_box())
+
+
+# ---------------------------------------------------------------- feeds
+
+def sitemap(site: Site, extra_paths: list[str]) -> str:
+    urls = []
+    for p in extra_paths:
+        urls.append(f"<url><loc>{e(site.url(p))}</loc></url>")
+    for a in site.articles:
+        lastmod = (a.updated or a.published).isoformat()
+        urls.append(f"<url><loc>{e(site.url(a.path))}</loc><lastmod>{lastmod}</lastmod></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(urls) + "</urlset>\n")
+
+
+def news_sitemap(site: Site) -> str:
+    cutoff = site.now - timedelta(days=2)
+    items = []
+    for a in site.articles:
+        if a.published < cutoff:
+            continue
+        items.append(
+            f"<url><loc>{e(site.url(a.path))}</loc><news:news><news:publication>"
+            f"<news:name>{e(site.cfg['site_name'])}</news:name><news:language>de</news:language>"
+            f"</news:publication><news:publication_date>{a.published.isoformat()}</news:publication_date>"
+            f"<news:title>{e(a.title)}</news:title></news:news></url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'
+            + "".join(items) + "</urlset>\n")
+
+
+def rss(site: Site, n: int = 50) -> str:
+    from email.utils import format_datetime
+    items = "".join(
+        f"<item><title>{e(a.title)}</title><link>{e(site.url(a.path))}</link>"
+        f"<guid isPermaLink=\"true\">{e(site.url(a.path))}</guid>"
+        f"<pubDate>{format_datetime(a.published)}</pubDate>"
+        f"<category>{e(a.category)}</category><description>{e(a.summary)}</description></item>"
+        for a in site.articles[:n])
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            f"<title>{e(site.cfg['site_name'])}</title><link>{e(site.base)}/</link>"
+            f"<description>{e(site.cfg.get('tagline', ''))}</description><language>de-ch</language>"
+            f"{items}</channel></rss>\n")
+
+
+# ---------------------------------------------------------------- build
+
+def write(path: str, html: str) -> None:
+    target = OUT_DIR / path.lstrip("/")
+    if path.endswith("/"):
+        target = target / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html, encoding="utf-8")
+
+
+def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Site:
+    cfg = cfg or json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8"))
+    articles = load_articles() if articles is None else articles
+    site = Site(cfg, articles)
+
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    OUT_DIR.mkdir(parents=True)
+    shutil.copytree(STATIC_DIR, OUT_DIR / "static")
+    (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+    per_page = int(cfg.get("per_page", 30))
+
+    def paginate(items, prefix, title, desc, active, intro=""):
+        pages = max(1, -(-len(items) // per_page))
+        for n in range(1, pages + 1):
+            chunk = items[(n - 1) * per_page: n * per_page]
+            path = prefix if n == 1 else f"{prefix}seite/{n}/"
+            if chunk:
+                content = site.listing(chunk, first_lead=(n == 1))
+            else:
+                content = '<p class="empty">Hier erscheinen bald die ersten Beiträge.</p>' + site.newsletter_box()
+            body = (f'<div class="cols"><section class="main-col">{intro}'
+                    f'<h1 class="{"sr" if prefix == "/" else ""}">{e(title)}</h1>'
+                    f'{content}{site.pager(prefix, n, pages)}</section>'
+                    f'<aside class="side">{site.ads.slot("sidebar")}{site.newsletter_box() if chunk else ""}</aside></div>')
+            t = title if n == 1 else f"{title} – Seite {n}"
+            write(path, site.page(title=t, description=desc, path=path, body=body, active=active,
+                                  noindex=(n > 1 and not chunk)))
+
+    paginate(articles, "/", cfg["site_name"],
+             cfg.get("tagline", ""), "home")
+    for c in site.categories:
+        s = slugify(c)
+        items = [a for a in articles if a.category == c]
+        paginate(items, f"/kategorie/{s}/", f"{c}: Schweizer News",
+                 f"Aktuelle Schweizer News aus dem Bereich {c} – kurz erklärt, mit Quellen.", s)
+
+    for a in articles:
+        related = [r for r in articles if r.category == a.category and r is not a][:5]
+        write(a.path, site.article_page(a, related))
+
+    info = [
+        site.info_page("impressum", "Impressum", "Impressum und Kontakt von Daily Swiss News.", impressum_html(cfg)),
+        site.info_page("ueber-uns", "Über uns", "Wer hinter Daily Swiss News steht und wie wir arbeiten.", about_html(cfg)),
+        site.info_page("redaktion", "Redaktionelle Grundsätze", "Wie Daily Swiss News Nachrichten prüft und schreibt.", REDAKTION_HTML),
+        site.info_page("newsletter", "Newsletter", "Der Tag in 5 Punkten – kostenloser Newsletter.", newsletter_page(site)),
+    ]
+    for path, html in info:
+        write(path, html)
+
+    # legacy URLs that must keep working (linked from the Meta app settings)
+    pages_dir = SITE_DIR / "pages"
+    for path, title, desc, frag in (
+        ("/datenschutz.html", "Datenschutzerklärung", "Datenschutzerklärung von Daily Swiss News.", "datenschutz.fragment.html"),
+        ("/datenloeschung.html", "Anleitung zur Datenlöschung", "So beantragen Sie die Löschung Ihrer Daten.", "datenloeschung.fragment.html"),
+    ):
+        html = (pages_dir / frag).read_text(encoding="utf-8")
+        write(path, site.page(title=title, description=desc, path=path,
+                              body=f'<article class="story prose"><h1>{e(title)}</h1>{html}</article>'))
+
+    write("/404.html", site.page(title="Seite nicht gefunden", description="Diese Seite existiert nicht.",
+                                 path="/404.html", noindex=True,
+                                 body='<article class="story"><h1>Seite nicht gefunden</h1>'
+                                      '<p><a href="/">Zur Startseite</a></p></article>'))
+
+    static_paths = ["/", "/impressum/", "/ueber-uns/", "/redaktion/", "/newsletter/", "/datenschutz.html"]
+    static_paths += [f"/kategorie/{slugify(c)}/" for c in site.categories]
+    (OUT_DIR / "sitemap.xml").write_text(sitemap(site, static_paths), encoding="utf-8")
+    (OUT_DIR / "news-sitemap.xml").write_text(news_sitemap(site), encoding="utf-8")
+    (OUT_DIR / "feed.xml").write_text(rss(site), encoding="utf-8")
+    (OUT_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {site.url('/sitemap.xml')}\nSitemap: {site.url('/news-sitemap.xml')}\n",
+        encoding="utf-8")
+    client = cfg.get("ads", {}).get("adsense_client", "")
+    if client.startswith("ca-pub-"):
+        (OUT_DIR / "ads.txt").write_text(
+            f"google.com, {client.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    cname = cfg["base_url"].split("://", 1)[-1].strip("/")
+    if not cname.endswith("github.io"):
+        (OUT_DIR / "CNAME").write_text(cname + "\n", encoding="utf-8")
+    print(f"Built {len(articles)} articles, {len(site.categories)} categories -> {OUT_DIR}")
+    return site
+
+
+if __name__ == "__main__":
+    build()

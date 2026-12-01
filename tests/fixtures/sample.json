@@ -1,0 +1,12 @@
+{
+  "id": "test-0001",
+  "title": "Testmeldung: Neue Fahrplanregel ab Dezember",
+  "summary": "Dies ist eine Testmeldung für den Seitenaufbau. Sie wird nie veröffentlicht.",
+  "body": ["Absatz eins.", "Absatz zwei.", "Absatz drei.", "Absatz vier.", "Absatz fünf."],
+  "what_it_means": "Nur ein Test.",
+  "category": "Verkehr",
+  "region": "Zürich",
+  "published": "2026-12-01T14:00:00+01:00",
+  "sources": [{"name": "Beispiel", "url": "https://example.org/a"}, {"name": "Beispiel 2", "url": "https://example.org/b"}],
+  "image": {"url": "https://example.org/img.jpg", "credit": "Foto: Test / Pexels", "symbolbild": true}
+}
