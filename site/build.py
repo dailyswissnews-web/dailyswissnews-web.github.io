@@ -82,6 +82,7 @@ class Article:
     image: dict | None = None
     sponsored: bool = False
     slug: str = ""
+    key_points: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
 
     @property
@@ -128,6 +129,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             sponsored=bool(raw.get("sponsored")),
             slug=slugify(raw.get("slug") or raw["title"]),
             tags=raw.get("tags") or [],
+            key_points=[str(x).strip() for x in raw.get("key_points") or [] if str(x).strip()],
         )
         if a.path in seen_paths:
             a.slug = f"{a.slug}-{slugify(a.id)[-8:]}"
@@ -338,6 +340,8 @@ class Site:
                    f'alt="{e(a.image.get("alt") or a.title)}" width="1600" height="900">'
                    f'<figcaption>{label}{credit}</figcaption></figure>')
 
+        keypts = ('<aside class="keypoints"><h2>Das Wichtigste in Kürze</h2><ul>'
+                  + "".join(f"<li>{e(k)}</li>" for k in a.key_points) + "</ul></aside>") if a.key_points else ""
         meaning = (f'<aside class="meaning"><h2>Was bedeutet das für dich?</h2>'
                    f'<p>{e(a.what_it_means)}</p></aside>') if a.what_it_means else ""
 
@@ -391,6 +395,7 @@ class Site:
 <p class="meta">{e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
 <p class="lede">{e(a.summary)}</p>
 {img}
+{keypts}
 <div class="text">{"".join(paras)}</div>
 {meaning}
 {sources}

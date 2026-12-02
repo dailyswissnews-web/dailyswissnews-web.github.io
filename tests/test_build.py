@@ -34,6 +34,7 @@ def test_no_ads_before_enabled(tmp_path, monkeypatch):
     html = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
     assert "adsbygoogle" not in html
     assert "Symbolbild" in html and "Quellen" in html and "NewsArticle" in html
+    assert "Das Wichtigste in Kürze" in html and "Punkt zwei." in html
 
 
 def test_review_code_without_units(tmp_path, monkeypatch):
