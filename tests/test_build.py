@@ -57,3 +57,10 @@ def test_ads_when_enabled(tmp_path, monkeypatch):
 
 def test_slugify():
     assert build.slugify("Zürich: Grösse & Strasse") == "zuerich-groesse-strasse"
+
+
+def test_short_articles_noindex(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)       # fixture body is ~10 words
+    html = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert '<meta name="robots" content="noindex">' in html
+    assert "testmeldung" not in (out / "sitemap.xml").read_text()

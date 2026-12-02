@@ -34,6 +34,8 @@ STATIC_DIR = SITE_DIR / "static"
 OUT_DIR = ROOT / "_site"
 ZURICH = ZoneInfo("Europe/Zurich")
 
+MIN_INDEX_WORDS = 120   # body words below this: noindex + not in sitemaps (AdSense quality)
+
 MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
              "August", "September", "Oktober", "November", "Dezember"]
 
@@ -89,6 +91,15 @@ class Article:
     def path(self) -> str:
         d = self.published.astimezone(ZURICH)
         return f"/news/{d:%Y/%m/%d}/{self.slug}/"
+
+    @property
+    def words(self) -> int:
+        return sum(len(p.split()) for p in self.body)
+
+    @property
+    def indexable(self) -> bool:
+        """Short articles are shown to readers but kept out of Google's index (thin content)."""
+        return self.words >= MIN_INDEX_WORDS
 
     @property
     def cat_slug(self) -> str:
@@ -408,7 +419,7 @@ class Site:
 </div>"""
         return self.page(title=a.title, description=a.summary[:160], path=a.path, body=body,
                          active=a.cat_slug, og_type="article",
-                         image=(a.image or {}).get("url", ""), extra_head=head)
+                         image=(a.image or {}).get("url", ""), extra_head=head, noindex=not a.indexable)
 
     def side_latest(self, exclude: Article | None = None, n: int = 8) -> str:
         items = [a for a in self.articles if a is not exclude][:n]
@@ -488,6 +499,8 @@ def sitemap(site: Site, extra_paths: list[str]) -> str:
     for p in extra_paths:
         urls.append(f"<url><loc>{e(site.url(p))}</loc></url>")
     for a in site.articles:
+        if not a.indexable:
+            continue
         lastmod = (a.updated or a.published).isoformat()
         urls.append(f"<url><loc>{e(site.url(a.path))}</loc><lastmod>{lastmod}</lastmod></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -499,7 +512,7 @@ def news_sitemap(site: Site) -> str:
     cutoff = site.now - timedelta(days=2)
     items = []
     for a in site.articles:
-        if a.published < cutoff:
+        if a.published < cutoff or not a.indexable:
             continue
         items.append(
             f"<url><loc>{e(site.url(a.path))}</loc><news:news><news:publication>"
