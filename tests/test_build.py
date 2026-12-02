@@ -10,6 +10,8 @@ import build  # noqa: E402
 def make(tmp_path, monkeypatch, ads_on=False):
     monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
     cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    cfg["ads"]["adsense_client"] = ""
+    cfg["ads"]["enabled"] = False
     if ads_on:
         cfg["ads"].update(adsense_client="ca-pub-123", enabled=True,
                           slots={k: "999" for k in cfg["ads"]["slots"]})
@@ -32,6 +34,17 @@ def test_no_ads_before_enabled(tmp_path, monkeypatch):
     html = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
     assert "adsbygoogle" not in html
     assert "Symbolbild" in html and "Quellen" in html and "NewsArticle" in html
+
+
+def test_review_code_without_units(tmp_path, monkeypatch):
+    """Publisher id set, ads not enabled: AdSense script + ads.txt present, no ad units."""
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    cfg["ads"].update(adsense_client="ca-pub-1", enabled=False)
+    build.build(cfg, build.load_articles(ROOT / "tests" / "fixtures"))
+    html = (tmp_path / "_site" / "index.html").read_text()
+    assert "pagead2.googlesyndication.com" in html and 'class="adsbygoogle"' not in html
+    assert (tmp_path / "_site" / "ads.txt").exists()
 
 
 def test_ads_when_enabled(tmp_path, monkeypatch):
