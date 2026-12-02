@@ -11,10 +11,19 @@
   },
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=61596727485662",
-    "x": "",
-    "instagram": ""
+    "x": "https://x.com/DailySwissNews",
+    "instagram": "https://www.instagram.com/dailyswissnews/"
   },
-  "categories": ["Politik", "Wirtschaft", "Verkehr", "Wetter", "Gesellschaft", "Sport", "Region", "Gesundheit"],
+  "categories": [
+    "Politik",
+    "Wirtschaft",
+    "Verkehr",
+    "Wetter",
+    "Gesellschaft",
+    "Sport",
+    "Region",
+    "Gesundheit"
+  ],
   "ads": {
     "adsense_client": "",
     "enabled": false,
