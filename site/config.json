@@ -6,7 +6,11 @@
   "contact_email": "dailyswissnews@gmail.com",
   "impressum": {
     "name": "Said Ersönmez",
-    "address_lines": [],
+    "address_lines": [
+      "Hasenmattstrasse 39a",
+      "4900 Langenthal",
+      "Schweiz"
+    ],
     "note": ""
   },
   "social": {
