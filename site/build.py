@@ -209,6 +209,34 @@ class Site:
             links.append(f'<a href="/kategorie/{s}/"{cur}>{e(c)}</a>')
         return '<nav class="cats" aria-label="Kategorien">' + "".join(links) + "</nav>"
 
+    SOCIAL_NAMES = (("x", "X"), ("facebook", "Facebook"), ("instagram", "Instagram"),
+                    ("telegram", "Telegram"), ("youtube", "YouTube"))
+
+    def socials(self) -> list[tuple[str, str]]:
+        social = self.cfg.get("social", {})
+        return [(name, social[k]) for k, name in self.SOCIAL_NAMES if social.get(k)]
+
+    def follow_box(self) -> str:
+        """Small, natural follow line (German) under each article: no pushy calls, no 'like and share'."""
+        links = [f'<a href="{e(u)}" rel="noopener" target="_blank">{n}</a>' for n, u in self.socials()]
+        if not links:
+            return ""
+        joined = ", ".join(links[:-1]) + " und " + links[-1] if len(links) > 1 else links[0]
+        mail = e(self.cfg["contact_email"])
+        return (f'<aside class="follow"><p>Keine wichtige Schweizer News mehr verpassen: Folge uns auf {joined}.</p>'
+                f'<p>Hast du einen Hinweis oder eine Meinung dazu? <a href="mailto:{mail}">Schreib uns</a>.</p></aside>')
+
+    def org_ld(self) -> str:
+        org = {"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": self.cfg["site_name"],
+               "url": self.url("/"), "logo": self.url("/static/logo.png"), "email": self.cfg["contact_email"],
+               "sameAs": [u for _, u in self.socials()],
+               "publishingPrinciples": self.url("/redaktion/"), "correctionsPolicy": self.url("/redaktion/"),
+               "ethicsPolicy": self.url("/redaktion/")}
+        site = {"@context": "https://schema.org", "@type": "WebSite", "name": self.cfg["site_name"],
+                "url": self.url("/"), "inLanguage": "de-CH"}
+        return "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+                       + "</script>\n" for x in (org, site))
+
     @property
     def newsletter_on(self) -> bool:
         return bool(self.cfg.get("newsletter", {}).get("form_action", "").strip())
@@ -241,10 +269,8 @@ class Site:
         robots = '<meta name="robots" content="noindex">' if noindex else \
             '<meta name="robots" content="index,follow,max-image-preview:large">'
         social = self.cfg.get("social", {})
-        social_links = " · ".join(
-            f'<a href="{e(u)}" rel="noopener">{n}</a>'
-            for n, u in (("Facebook", social.get("facebook")), ("X", social.get("x")),
-                         ("Instagram", social.get("instagram"))) if u)
+        social_links = " · ".join(f'<a href="{e(u)}" rel="noopener">{n}</a>' for n, u in self.socials())
+        social_links = f"Folge uns: {social_links}" if social_links else ""
         year = self.now.astimezone(ZURICH).year
         gsv = str(self.cfg.get("google_site_verification") or "").strip()
         verify = f'\n<meta name="google-site-verification" content="{e(gsv)}">' if gsv else ""
@@ -419,7 +445,8 @@ class Site:
 <div class="text">{"".join(paras)}</div>
 {meaning}
 {sources}
-<p class="note">Dieser Beitrag wurde mit Unterstützung automatisierter Werkzeuge aus mehreren Quellen zusammengefasst und geprüft. <a href="/redaktion/">So arbeiten wir</a>.</p>
+<p class="note">Dieser Beitrag wurde mit Unterstützung automatisierter Werkzeuge {"aus mehreren Quellen" if len(a.sources) > 1 else "aus einer offiziellen Quelle"} zusammengefasst und geprüft. <a href="/redaktion/">So arbeiten wir</a>.</p>
+{self.follow_box()}
 {self.ads.slot("bottom")}
 {self.newsletter_box()}
 {related_html}
@@ -612,7 +639,8 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
             # thin pages (empty category, page beyond the end) stay out of Google (AdSense quality)
             thin = prefix != "/" and not any(a.indexable for a in items)
             write(path, site.page(title=t, description=desc, path=path, body=body, active=active,
-                                  noindex=(n > 1 and not chunk) or thin))
+                                  noindex=(n > 1 and not chunk) or thin,
+                                  extra_head=site.org_ld() if (prefix == "/" and n == 1) else ""))
 
     paginate(articles, "/", cfg["site_name"],
              cfg.get("tagline", ""), "home")

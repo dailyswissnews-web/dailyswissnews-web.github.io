@@ -86,3 +86,20 @@ def test_kontakt_newsletter_and_menu(tmp_path, monkeypatch):
     assert "/newsletter/" not in (out / "sitemap.xml").read_text()
     assert 'href="/kategorie/verkehr/"' in home and 'href="/kategorie/sport/"' not in home
     assert "google-site-verification" not in home
+
+
+def test_follow_box_org_jsonld_and_note(tmp_path, monkeypatch):
+    import re
+    out = make(tmp_path, monkeypatch)
+    art = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    home = (out / "index.html").read_text()
+    assert "Folge uns auf" in art and "Schreib uns" in art and 'href="https://x.com/DailySwissNews"' in art
+    assert "aus mehreren Quellen" in art                                   # fixture has 2 sources
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S)
+    types = {json.loads(b)["@type"] for b in blocks}
+    assert {"NewsMediaOrganization", "WebSite"} <= types
+    org = next(json.loads(b) for b in blocks if json.loads(b)["@type"] == "NewsMediaOrganization")
+    assert org["sameAs"] and all(u.startswith("https://") for u in org["sameAs"])
+    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', art, re.S):
+        json.loads(b)                                                      # every block is valid JSON
+    assert "Telegram" not in art                                           # empty links are not shown

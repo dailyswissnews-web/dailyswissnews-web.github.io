@@ -66,3 +66,5 @@ main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .ad.ad-on{width:100%}
 @media(max-width:959px){.ad-sidebar.ad-on{display:none}.tagline{display:none}.top{position:static}}
 .keypoints{border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:20px 0}.keypoints h2{font-size:1rem;margin:0 0 .4em}.keypoints ul{margin:0;padding-left:1.1em}.keypoints li{margin:.25em 0}
+.follow{margin:24px 0;padding:12px 16px;border-left:3px solid var(--red);background:#fafafa;font-size:.95rem}
+.follow p{margin:.2em 0}
