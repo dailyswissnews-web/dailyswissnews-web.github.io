@@ -153,3 +153,18 @@ def test_follow_box_readable_in_dark_mode():
     css = (Path(__file__).resolve().parents[1] / "site" / "static" / "style.css").read_text()
     rule = re.search(r"\.follow\{[^}]*\}", css).group(0)
     assert "background:var(--soft)" in rule
+
+
+def test_static_texts_have_no_spelling_slips():
+    """Swiss German: no 'ß', no written-out umlauts ('fuer', 'ueber') in our own page texts."""
+    import re
+    cfg = json.loads((ROOT / "site" / "config.json").read_text(encoding="utf-8"))
+    texts = [build.about_html(cfg), build.kontakt_html(cfg), build.impressum_html(cfg), build.REDAKTION_HTML,
+             *(p.read_text(encoding="utf-8") for p in (ROOT / "site" / "pages").glob("*.html"))]
+    bad = re.compile(r"ß|\b(?:fuer|ueber\w*|koenn\w*|moeglich\w*|waehrend|zusaetzlich\w*|naechst\w*|"
+                     r"aender\w*|oeffentlich\w*|veroeffentlich\w*|pruef\w*|gepruef\w*|erklaer\w*|"
+                     r"zurueck\w*|hoeher\w*|spaeter|frueher|taeglich|jaehrlich|Zuerich|Loesung\w*|Behoerde\w*)\b")
+    for t in texts:
+        plain = re.sub(r"<[^>]+>", " ", t)
+        assert not bad.search(plain), bad.search(plain).group(0)
+        assert "  ," not in plain and " ." not in plain.replace(" . ", "")

@@ -486,7 +486,7 @@ class Site:
 <p class="crumbs"><a href="/">Startseite</a> › <a href="/kategorie/{a.cat_slug}/">{e(a.category)}</a></p>
 {sponsor_note}
 <h1>{e(a.title)}</h1>
-<p class="meta">{e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
+<p class="meta">Von <a href="/ueber-uns/" rel="author">Redaktion {e(self.cfg["site_name"])}</a> · {e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
 <p class="lede">{e(a.summary)}</p>
 {img}
 {keypts}
@@ -556,6 +556,8 @@ def about_html(cfg: dict) -> str:
 </ul>
 <h2>Wie wir arbeiten</h2>
 <p>Jede Meldung stützt sich auf mindestens zwei unabhängige Medien oder auf eine offizielle Stelle. Automatisierte Werkzeuge helfen beim Sammeln und Abgleichen der Fakten; was sich nicht belegen lässt, veröffentlichen wir nicht. Details stehen in unseren <a href="/redaktion/">redaktionellen Grundsätzen</a>.</p>
+<h2>Unser eigener Ansatz</h2>
+<p>Wir schreiben nicht ab. Für jeden Beitrag lesen wir die Originalquellen – Mitteilungen von Bund, Nationalbank, Behörden und Hochschulen sowie Berichte mehrerer Medien –, gleichen die Fakten ab und schreiben den Text neu: mit den wichtigsten Punkten auf einen Blick, den Zahlen aus der Quelle und einer kurzen Einordnung für den Alltag. Eigene Beiträge aus offiziellen Mitteilungen und Daten sind ein fester Teil unseres Angebots.</p>
 <h2>Wer dahinter steht</h2>
 <p>{e(cfg['site_name'])} ist ein unabhängiges Projekt aus der Schweiz{(', verantwortlich: ' + e(cfg.get('impressum', {}).get('name', ''))) if cfg.get('impressum', {}).get('name') else ''}. Wir gehören zu keinem Verlag und keiner Partei.</p>
 <h2>Kontakt</h2>
