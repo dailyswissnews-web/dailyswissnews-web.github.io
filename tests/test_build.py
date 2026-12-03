@@ -144,3 +144,12 @@ def test_social_card_from_the_bot_is_used_for_link_previews(tmp_path, monkeypatc
     assert 'name="twitter:card" content="summary_large_image"' in html
     other = (out / "news/2026/12/03/zweite-meldung/index.html").read_text()
     assert "evil.example" not in other and "og-default.png" in other   # only our own card files
+
+
+def test_follow_box_readable_in_dark_mode():
+    """Audit 3.12.2026: the follow box had a fixed light background, so in dark mode its light text was unreadable."""
+    import re
+    from pathlib import Path
+    css = (Path(__file__).resolve().parents[1] / "site" / "static" / "style.css").read_text()
+    rule = re.search(r"\.follow\{[^}]*\}", css).group(0)
+    assert "background:var(--soft)" in rule
