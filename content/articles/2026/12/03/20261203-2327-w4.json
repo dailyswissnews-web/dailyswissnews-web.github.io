@@ -24,11 +24,6 @@
       "url": "https://www.admin.ch/de/newnsb/VgiIoeNDfHLc"
     }
   ],
-  "image": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Interior_of_Triemli_Hospital%2C_Z%C3%BCrich%2C_Switzerland_%28Ank_Kumar%2C_Infosys_Limited%29_06.jpg/1920px-Interior_of_Triemli_Hospital%2C_Z%C3%BCrich%2C_Switzerland_%28Ank_Kumar%2C_Infosys_Limited%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Studie beleuchtet Hürden armutsbetroffener Jugendlicher beim Berufseinstieg",
-    "credit": "Foto: Ank Kumar / Wikimedia Commons, CC BY-SA 4.0",
-    "symbolbild": true
-  },
+  "image": null,
   "og_image": "cards/20261203-2327-w4.jpg"
 }

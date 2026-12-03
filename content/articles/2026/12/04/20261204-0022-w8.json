@@ -24,11 +24,6 @@
       "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Campus/Wechsel-im-Eucor-Praesidium.html"
     }
   ],
-  "image": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Campus_WU_EA_DSC_1571w.jpg/1920px-Campus_WU_EA_DSC_1571w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Personalwechsel an der Spitze des trinationalen Universitätsverbundes Eucor",
-    "credit": "Foto: P e z i / Wikimedia Commons, CC BY-SA 3.0",
-    "symbolbild": true
-  },
+  "image": null,
   "og_image": "cards/20261204-0022-w8.jpg"
 }

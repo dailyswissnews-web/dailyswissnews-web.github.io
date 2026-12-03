@@ -23,11 +23,6 @@
       "url": "https://www.admin.ch/de/newnsb/YWQisogBCJe0"
     }
   ],
-  "image": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/A_long_wall_in_a_room_with_decorated_pharmacy_jars_on_shelve_Wellcome_V0029792.jpg/1920px-A_long_wall_in_a_room_with_decorated_pharmacy_jars_on_shelve_Wellcome_V0029792.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Neues BAG-Bulletin zu Infektionskrankheiten veröffentlicht",
-    "credit": "Foto: unbekannt / Wikimedia Commons, CC BY 4.0",
-    "symbolbild": true
-  },
+  "image": null,
   "og_image": "cards/20261203-2345-w5.jpg"
 }
