@@ -64,3 +64,15 @@ def test_short_articles_noindex(tmp_path, monkeypatch):
     html = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
     assert '<meta name="robots" content="noindex">' in html
     assert "testmeldung" not in (out / "sitemap.xml").read_text()
+
+
+def test_empty_category_noindex(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)
+    sm = (out / "sitemap.xml").read_text()
+    empty = [p for p in (out / "kategorie").iterdir()
+             if 'class="empty"' in (p / "index.html").read_text()]
+    assert empty
+    for p in empty:
+        assert 'content="noindex"' in (p / "index.html").read_text()
+        assert f"/kategorie/{p.name}/" not in sm
+    assert 'content="noindex"' not in (out / "index.html").read_text()

@@ -576,8 +576,10 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
                     f'{content}{site.pager(prefix, n, pages)}</section>'
                     f'<aside class="side">{site.ads.slot("sidebar")}{site.newsletter_box() if chunk else ""}</aside></div>')
             t = title if n == 1 else f"{title} – Seite {n}"
+            # thin pages (empty category, page beyond the end) stay out of Google (AdSense quality)
+            thin = prefix != "/" and not any(a.indexable for a in items)
             write(path, site.page(title=t, description=desc, path=path, body=body, active=active,
-                                  noindex=(n > 1 and not chunk)))
+                                  noindex=(n > 1 and not chunk) or thin))
 
     paginate(articles, "/", cfg["site_name"],
              cfg.get("tagline", ""), "home")
@@ -616,7 +618,8 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
                                       '<p><a href="/">Zur Startseite</a></p></article>'))
 
     static_paths = ["/", "/impressum/", "/ueber-uns/", "/redaktion/", "/newsletter/", "/datenschutz.html"]
-    static_paths += [f"/kategorie/{slugify(c)}/" for c in site.categories]
+    static_paths += [f"/kategorie/{slugify(c)}/" for c in site.categories
+                     if any(a.indexable and a.category == c for a in articles)]
     (OUT_DIR / "sitemap.xml").write_text(sitemap(site, static_paths), encoding="utf-8")
     (OUT_DIR / "news-sitemap.xml").write_text(news_sitemap(site), encoding="utf-8")
     (OUT_DIR / "feed.xml").write_text(rss(site), encoding="utf-8")
