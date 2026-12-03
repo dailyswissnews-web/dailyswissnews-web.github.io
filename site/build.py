@@ -350,6 +350,13 @@ class Site:
 """
 
     # -- article teaser
+    @staticmethod
+    def sized(url: str, px: int) -> str:
+        """Smaller Wikimedia rendition for teasers (standard sizes only: 330, 500, 960, 1280, 1920)."""
+        if "wikimedia.org/" in url and "/1920px-" in url:
+            return url.replace("/1920px-", f"/{px}px-")
+        return url
+
     def thumb_src(self, a: Article) -> tuple[str, str, bool]:
         """(url, alt, is_photo): the licensed photo, else the category artwork."""
         if a.image and a.image.get("url"):
@@ -358,6 +365,7 @@ class Site:
 
     def card(self, a: Article, lead: bool = False, compact: bool = False) -> str:
         src, alt, _ = self.thumb_src(a)
+        src = self.sized(src, 1280 if lead else 500)
         img = (f'<a href="{a.path}" class="thumb" tabindex="-1" aria-hidden="true">'
                f'<img src="{e(src)}" alt="{e(alt)}" loading="{"eager" if lead else "lazy"}" '
                f'width="800" height="450"></a>')
@@ -503,7 +511,7 @@ class Site:
         if not items:
             return ""
         lis = "".join(
-            f'<li><a href="{a.path}"><img src="{e(self.thumb_src(a)[0])}" alt="" loading="lazy" width="96" height="54">'
+            f'<li><a href="{a.path}"><img src="{e(self.sized(self.thumb_src(a)[0], 330))}" alt="" loading="lazy" width="96" height="54">'
             f'<span><time datetime="{a.published.isoformat()}">{self.short_time(a.published)}</time> {e(a.title)}</span></a></li>'
             for a in items)
         return f'<section class="latest"><h2>Neueste News</h2><ol>{lis}</ol></section>'
