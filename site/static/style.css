@@ -107,3 +107,5 @@ main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .rubriken a{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:.88rem}
 .rubriken a:hover{border-color:var(--red)}
 .rubriken h2{font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+/* category artwork is never cropped (its text was cut on phones) */
+.card .thumb img[src$=".svg"],.latest img[src$=".svg"]{aspect-ratio:16/9 !important;object-fit:contain;background:transparent}
