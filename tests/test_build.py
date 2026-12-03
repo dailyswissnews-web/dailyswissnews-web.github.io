@@ -103,3 +103,16 @@ def test_follow_box_org_jsonld_and_note(tmp_path, monkeypatch):
     for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', art, re.S):
         json.loads(b)                                                      # every block is valid JSON
     assert "Telegram" not in art                                           # empty links are not shown
+
+
+def test_every_card_has_a_picture_and_art_is_valid_svg(tmp_path, monkeypatch):
+    import re
+    import xml.dom.minidom
+    out = make(tmp_path, monkeypatch)
+    for svg in (out / "static" / "cat").glob("*.svg"):
+        xml.dom.minidom.parseString(svg.read_text())                     # well-formed
+    home = (out / "index.html").read_text()
+    cards = re.findall(r'<article class="card[^"]*">(.*?)</article>', home, re.S)
+    assert cards and all("<img " in c for c in cards)
+    for src in re.findall(r'<img src="(/static/cat/[^"]+)"', home):
+        assert (out / src.lstrip("/")).exists(), src

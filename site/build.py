@@ -226,6 +226,18 @@ class Site:
         return (f'<aside class="follow"><p>Keine wichtige Schweizer News mehr verpassen: Folge uns auf {joined}.</p>'
                 f'<p>Hast du einen Hinweis oder eine Meinung dazu? <a href="mailto:{mail}">Schreib uns</a>.</p></aside>')
 
+    def short_time(self, dt: datetime) -> str:
+        """'10:25' for today's articles, '2.12.' for older ones (pages are rebuilt with every new article)."""
+        local, today = dt.astimezone(ZURICH), self.now.astimezone(ZURICH)
+        return f"{local:%H:%M}" if local.date() == today.date() else f"{local.day}.{local.month}."
+
+    def rubriken(self) -> str:
+        used = [c for c in self.categories if any(a.category == c for a in self.articles)]
+        if not used:
+            return ""
+        lis = "".join(f'<li><a class="cat-{slugify(c)}" href="/kategorie/{slugify(c)}/">{e(c)}</a></li>' for c in used)
+        return f'<section class="rubriken"><h2>Rubriken</h2><ul>{lis}</ul></section>'
+
     def org_ld(self) -> str:
         org = {"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": self.cfg["site_name"],
                "url": self.url("/"), "logo": self.url("/static/logo.png"), "email": self.cfg["contact_email"],
@@ -304,6 +316,7 @@ class Site:
   <div class="wrap">
     <a class="brand" href="/"><span class="flag" aria-hidden="true">+</span>{e(site)}</a>
     <p class="tagline">{e(self.cfg.get('tagline', ''))}</p>
+    <p class="today" data-today></p>
   </div>
   <div class="wrap">{self.nav(active)}</div>
 </header>
@@ -326,29 +339,42 @@ class Site:
 """
 
     # -- article teaser
-    def card(self, a: Article, lead: bool = False) -> str:
-        img = ""
+    def thumb_src(self, a: Article) -> tuple[str, str, bool]:
+        """(url, alt, is_photo): the licensed photo, else the category artwork."""
         if a.image and a.image.get("url"):
-            img = (f'<a href="{a.path}" class="thumb" tabindex="-1">'
-                   f'<img src="{e(a.image["url"])}" alt="{e(a.image.get("alt") or a.title)}" '
-                   f'loading="lazy" width="800" height="450"></a>')
+            return a.image["url"], a.image.get("alt") or a.title, True
+        return f"/static/cat/{a.cat_slug}.svg", a.category, False
+
+    def card(self, a: Article, lead: bool = False, compact: bool = False) -> str:
+        src, alt, _ = self.thumb_src(a)
+        img = (f'<a href="{a.path}" class="thumb" tabindex="-1" aria-hidden="true">'
+               f'<img src="{e(src)}" alt="{e(alt)}" loading="{"eager" if lead else "lazy"}" '
+               f'width="800" height="450"></a>')
         sponsored = '<span class="badge-ad">Werbung</span> ' if a.sponsored else ""
-        cls = "card lead" if lead else "card"
+        cls = "card lead" if lead else ("card compact" if compact else "card")
+        summary = "" if compact else f'<p>{e(a.summary)}</p>'
         return (f'<article class="{cls}">{img}<div class="card-body">'
-                f'<p class="meta"><a class="cat" href="/kategorie/{a.cat_slug}/">{e(a.category)}</a>'
+                f'<p class="meta"><a class="cat cat-{a.cat_slug}" href="/kategorie/{a.cat_slug}/">{e(a.category)}</a>'
                 f'{" · " + e(a.region) if a.region else ""} · '
                 f'<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time></p>'
                 f'<h2>{sponsored}<a href="{a.path}">{e(a.title)}</a></h2>'
-                f'<p>{e(a.summary)}</p></div></article>')
+                f'{summary}</div></article>')
 
     def listing(self, items: list[Article], first_lead: bool) -> str:
-        parts = []
-        for i, a in enumerate(items):
-            parts.append(self.card(a, lead=(first_lead and i == 0)))
-            if i in (2, 9, 19):          # ad spaces between teasers
-                parts.append(self.ads.slot("list"))
+        """Home/category: big lead story, then a 2-column grid of picture cards (1 column on phones)."""
+        parts, grid = [], []
+        rest = items
+        if first_lead and items:
+            parts.append(self.card(items[0], lead=True))
+            rest = items[1:]
+        for i, a in enumerate(rest):
+            grid.append(self.card(a))
+            if i in (3, 9, 19):          # ad spaces between teasers (only once ads are switched on)
+                grid.append(self.ads.slot("list"))
             if i == 5:
-                parts.append(self.newsletter_box())
+                grid.append(self.newsletter_box())
+        if grid:
+            parts.append('<div class="grid">' + "".join(grid) + "</div>")
         return '<div class="list">' + "".join(parts) + "</div>"
 
     @staticmethod
@@ -385,6 +411,9 @@ class Site:
             img = (f'<figure class="hero"><img src="{e(a.image["url"])}" '
                    f'alt="{e(a.image.get("alt") or a.title)}" width="1600" height="900">'
                    f'<figcaption>{label}{credit}</figcaption></figure>')
+        else:
+            img = (f'<figure class="hero art"><img src="/static/cat/{a.cat_slug}.svg" alt="{e(a.category)}" '
+                   f'width="1600" height="900"></figure>')
 
         keypts = ('<aside class="keypoints"><h2>Das Wichtigste in Kürze</h2><ul>'
                   + "".join(f"<li>{e(k)}</li>" for k in a.key_points) + "</ul></aside>") if a.key_points else ""
@@ -461,7 +490,10 @@ class Site:
         items = [a for a in self.articles if a is not exclude][:n]
         if not items:
             return ""
-        lis = "".join(f'<li><a href="{a.path}">{e(a.title)}</a></li>' for a in items)
+        lis = "".join(
+            f'<li><a href="{a.path}"><img src="{e(self.thumb_src(a)[0])}" alt="" loading="lazy" width="96" height="54">'
+            f'<span><time datetime="{a.published.isoformat()}">{self.short_time(a.published)}</time> {e(a.title)}</span></a></li>'
+            for a in items)
         return f'<section class="latest"><h2>Neueste News</h2><ol>{lis}</ol></section>'
 
     # -- static info pages
@@ -618,6 +650,10 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
         shutil.rmtree(OUT_DIR)
     OUT_DIR.mkdir(parents=True)
     shutil.copytree(STATIC_DIR, OUT_DIR / "static")
+    import catart
+    (OUT_DIR / "static" / "cat").mkdir(exist_ok=True)
+    for c in site.categories:
+        (OUT_DIR / "static" / "cat" / f"{slugify(c)}.svg").write_text(catart.svg(c, slugify(c)), encoding="utf-8")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     per_page = int(cfg.get("per_page", 30))
@@ -634,7 +670,8 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
             body = (f'<div class="cols"><section class="main-col">{intro}'
                     f'<h1 class="{"sr" if prefix == "/" else ""}">{e(title)}</h1>'
                     f'{content}{site.pager(prefix, n, pages)}</section>'
-                    f'<aside class="side">{site.ads.slot("sidebar")}{site.newsletter_box() if chunk else ""}</aside></div>')
+                    f'<aside class="side">{site.ads.slot("sidebar")}{site.newsletter_box() if chunk else ""}'
+                    f'{site.rubriken()}{site.follow_box() if chunk else ""}</aside></div>')
             t = title if n == 1 else f"{title} – Seite {n}"
             # thin pages (empty category, page beyond the end) stay out of Google (AdSense quality)
             thin = prefix != "/" and not any(a.indexable for a in items)

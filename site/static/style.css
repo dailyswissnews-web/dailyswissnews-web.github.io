@@ -68,3 +68,42 @@ main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .keypoints{border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:20px 0}.keypoints h2{font-size:1rem;margin:0 0 .4em}.keypoints ul{margin:0;padding-left:1.1em}.keypoints li{margin:.25em 0}
 .follow{margin:24px 0;padding:12px 16px;border-left:3px solid var(--red);background:#fafafa;font-size:.95rem}
 .follow p{margin:.2em 0}
+/* --- livelier portal layout (3.12.2026) --- */
+.card{grid-template-columns:1fr !important}
+.card .thumb img{border-radius:8px}
+.card.lead{border-bottom:0;padding-bottom:8px}
+.card.lead .thumb img{aspect-ratio:16/9;border-radius:10px}
+.card.lead h2{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.15;letter-spacing:-.01em;margin-top:.15em}
+.card.lead p{font-size:1.08rem}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.grid>.ad,.grid>.newsletter{grid-column:1/-1}
+.grid .card{padding-bottom:18px}
+.grid .card h2{font-size:1.15rem}
+@media(max-width:639px){
+  .grid .card{grid-template-columns:120px 1fr !important;gap:12px;align-items:start}
+  .grid .card .thumb img{aspect-ratio:4/3}
+  .grid .card h2{font-size:1.02rem;margin:.1em 0 0}
+  .grid .card p:not(.meta){display:none}
+}
+.card .thumb{display:block;overflow:hidden;border-radius:8px}
+.card .thumb img{transition:transform .25s}
+.card:hover .thumb img{transform:scale(1.03)}
+.cat{display:inline-block}
+.cat-politik{color:#b3121b}.cat-wirtschaft{color:#0b5d8c}.cat-verkehr{color:#d6001c}.cat-wetter{color:#2b7bd6}
+.cat-gesellschaft{color:#7b3fa0}.cat-sport{color:#1f8a4c}.cat-region{color:#c46a00}.cat-gesundheit{color:#0a8f8f}
+.hero.art img{border-radius:10px}
+.latest ol{list-style:none;padding:0;margin:0}
+.latest li{margin:0 0 12px}
+.latest a{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;font-size:.93rem;line-height:1.35}
+.latest img{width:96px;height:54px;object-fit:cover;border-radius:6px;background:var(--soft)}
+.latest time{color:var(--red);font-weight:700;margin-right:4px}
+.today{font-size:.82rem;color:var(--muted);margin:0 0 0 auto;white-space:nowrap}
+.top{border-bottom:3px solid var(--red)}
+@media(max-width:639px){.today{display:none}}
+
+.side .follow{margin:0}
+.rubriken ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.rubriken a{display:inline-block;padding:5px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:.88rem}
+.rubriken a:hover{border-color:var(--red)}
+.rubriken h2{font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
