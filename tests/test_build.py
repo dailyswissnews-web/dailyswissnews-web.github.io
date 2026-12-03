@@ -116,3 +116,30 @@ def test_every_card_has_a_picture_and_art_is_valid_svg(tmp_path, monkeypatch):
     assert cards and all("<img " in c for c in cards)
     for src in re.findall(r'<img src="(/static/cat/[^"]+)"', home):
         assert (out / src.lstrip("/")).exists(), src
+
+
+def test_social_card_from_the_bot_is_used_for_link_previews(tmp_path, monkeypatch):
+    """X/Facebook link previews show the bot's card (cards/<id>.jpg next to the article JSON)."""
+    content = tmp_path / "content"
+    (content / "cards").mkdir(parents=True)
+    (content / "cards" / "20261203-1355-w7.jpg").write_bytes(b"\xff\xd8jpg")
+    raw = {"id": "20261203-1355-w7", "title": "Nationalrat lehnt Bundesbudget ab", "summary": "Kurz.",
+           "body": ["Absatz eins.", "Absatz zwei."], "category": "Politik", "published": "2026-12-03T13:55:00+01:00",
+           "sources": [{"name": "SRF", "url": "https://www.srf.ch/a"}], "og_image": "cards/20261203-1355-w7.jpg"}
+    (content / "a.json").write_text(json.dumps(raw))
+    bad = dict(raw, id="x2", title="Zweite Meldung", og_image="https://evil.example/x.jpg")
+    (content / "b.json").write_text(json.dumps(bad))
+    monkeypatch.setattr(build, "CONTENT_DIR", content)
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    cfg["ads"]["enabled"] = False
+    build.build(cfg, build.load_articles(content))
+    out = tmp_path / "_site"
+    assert (out / "cards" / "20261203-1355-w7.jpg").read_bytes() == b"\xff\xd8jpg"
+    html = (out / "news/2026/12/03/nationalrat-lehnt-bundesbudget-ab/index.html").read_text()
+    card = "https://dailyswissnews.ch/cards/20261203-1355-w7.jpg"
+    assert f'<meta property="og:image" content="{card}">' in html
+    assert f'<meta name="twitter:image" content="{card}">' in html
+    assert 'name="twitter:card" content="summary_large_image"' in html
+    other = (out / "news/2026/12/03/zweite-meldung/index.html").read_text()
+    assert "evil.example" not in other and "og-default.png" in other   # only our own card files

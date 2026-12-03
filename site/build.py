@@ -51,6 +51,12 @@ def slugify(text: str, max_len: int = 80) -> str:
     return text[:max_len].rstrip("-") or "news"
 
 
+def _card_path(value) -> str:
+    """Only our own card files: 'cards/<name>.jpg' (no folders, no other sites)."""
+    v = str(value or "").strip()
+    return v if re.fullmatch(r"cards/[A-Za-z0-9_-]+\.(jpg|png)", v) else ""
+
+
 def e(value) -> str:
     return escape(str(value or ""), quote=True)
 
@@ -82,6 +88,7 @@ class Article:
     region: str = ""
     updated: datetime | None = None
     image: dict | None = None
+    og_image: str = ""       # social card (cards/<id>.jpg under content/articles), shown by X/Facebook link previews
     sponsored: bool = False
     slug: str = ""
     key_points: list[str] = field(default_factory=list)
@@ -137,6 +144,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             what_it_means=(raw.get("what_it_means") or "").strip(),
             region=(raw.get("region") or "").strip(),
             image=raw.get("image") or None,
+            og_image=_card_path(raw.get("og_image")),
             sponsored=bool(raw.get("sponsored")),
             slug=slugify(raw.get("slug") or raw["title"]),
             tags=raw.get("tags") or [],
@@ -278,6 +286,7 @@ class Site:
         full_title = title if title == site else f"{title} – {site}"
         canonical = self.url(path)
         img = image or self.url("/static/og-default.png")
+        card = img.startswith(self.url("/cards/"))
         robots = '<meta name="robots" content="noindex">' if noindex else \
             '<meta name="robots" content="index,follow,max-image-preview:large">'
         social = self.cfg.get("social", {})
@@ -304,8 +313,10 @@ class Site:
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{e(img)}">
+<meta property="og:image" content="{e(img)}">{'<meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">' if card else ''}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:image" content="{e(img)}">
 {extra_head}
 {self.ads.head()}
 <script src="/static/site.js" defer></script>
@@ -484,7 +495,8 @@ class Site:
 </div>"""
         return self.page(title=a.title, description=a.summary[:160], path=a.path, body=body,
                          active=a.cat_slug, og_type="article",
-                         image=(a.image or {}).get("url", ""), extra_head=head, noindex=not a.indexable)
+                         image=self.url("/" + a.og_image) if a.og_image else (a.image or {}).get("url", ""),
+                         extra_head=head, noindex=not a.indexable)
 
     def side_latest(self, exclude: Article | None = None, n: int = 8) -> str:
         items = [a for a in self.articles if a is not exclude][:n]
@@ -655,6 +667,9 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     for c in site.categories:
         (OUT_DIR / "static" / "cat" / f"{slugify(c)}.svg").write_text(catart.svg(c, slugify(c)), encoding="utf-8")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    cards = CONTENT_DIR / "cards"   # social cards written by the bot next to the article JSON
+    if cards.is_dir():
+        shutil.copytree(cards, OUT_DIR / "cards")
 
     per_page = int(cfg.get("per_page", 30))
 
