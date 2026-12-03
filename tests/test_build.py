@@ -85,7 +85,7 @@ def test_kontakt_newsletter_and_menu(tmp_path, monkeypatch):
     assert "startet in Kürze" not in home and 'href="/newsletter/"' not in home   # no form yet
     assert "/newsletter/" not in (out / "sitemap.xml").read_text()
     assert 'href="/kategorie/verkehr/"' in home and 'href="/kategorie/sport/"' not in home
-    assert "google-site-verification" not in home
+    assert '<meta name="google-site-verification" content="lWcQakJCf1vj5NQHa_LxfgfLW2HE9uFqrdurahZiCQM">' in home
 
 
 def test_follow_box_org_jsonld_and_note(tmp_path, monkeypatch):
@@ -102,7 +102,8 @@ def test_follow_box_org_jsonld_and_note(tmp_path, monkeypatch):
     assert org["sameAs"] and all(u.startswith("https://") for u in org["sameAs"])
     for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', art, re.S):
         json.loads(b)                                                      # every block is valid JSON
-    assert "Telegram" not in art                                           # empty links are not shown
+    assert 'href="https://t.me/dailyswissnews"' in art and ">Instagram</a> und <a href=\"https://t.me/dailyswissnews\"" in art
+    assert "YouTube" not in art                                            # empty links are not shown
 
 
 def test_every_card_has_a_picture_and_art_is_valid_svg(tmp_path, monkeypatch):
