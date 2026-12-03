@@ -102,8 +102,8 @@ def test_follow_box_org_jsonld_and_note(tmp_path, monkeypatch):
     assert org["sameAs"] and all(u.startswith("https://") for u in org["sameAs"])
     for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', art, re.S):
         json.loads(b)                                                      # every block is valid JSON
-    assert 'href="https://t.me/dailyswissnews"' in art and ">Instagram</a> und <a href=\"https://t.me/dailyswissnews\"" in art
-    assert "YouTube" not in art                                            # empty links are not shown
+    assert 'href="https://t.me/dailyswissnews"' in art and ">Instagram</a>, <a href=\"https://t.me/dailyswissnews\"" in art
+    assert 'href="https://www.youtube.com/@DailySwissNewsCH"' in art   # YouTube channel linked (audit 3.12.2026)
 
 
 def test_every_card_has_a_picture_and_art_is_valid_svg(tmp_path, monkeypatch):
