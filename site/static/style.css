@@ -14,7 +14,7 @@ a{color:inherit}
 .cats a{white-space:nowrap;text-decoration:none;padding:6px 10px;border-radius:999px;font-size:.92rem;font-weight:600}
 .cats a:hover{background:var(--soft)}
 .cats a[aria-current]{background:var(--red);color:#fff}
-main{padding-top:20px;min-height:60vh}
+main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .cols{display:grid;grid-template-columns:1fr;gap:32px}
 @media(min-width:960px){.cols{grid-template-columns:minmax(0,1fr) 320px}}
 .side{display:flex;flex-direction:column;gap:24px}

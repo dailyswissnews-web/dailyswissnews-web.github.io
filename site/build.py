@@ -200,11 +200,18 @@ class Site:
     # -- shared pieces
     def nav(self, active: str = "") -> str:
         links = ['<a href="/"%s>Aktuell</a>' % (' aria-current="page"' if active == "home" else "")]
+        used = {a.category for a in self.articles}
         for c in self.categories:
+            if c not in used and active != slugify(c):
+                continue   # empty categories are not shown in the menu
             s = slugify(c)
             cur = ' aria-current="page"' if active == s else ""
             links.append(f'<a href="/kategorie/{s}/"{cur}>{e(c)}</a>')
         return '<nav class="cats" aria-label="Kategorien">' + "".join(links) + "</nav>"
+
+    @property
+    def newsletter_on(self) -> bool:
+        return bool(self.cfg.get("newsletter", {}).get("form_action", "").strip())
 
     def newsletter_box(self) -> str:
         nl = self.cfg.get("newsletter", {})
@@ -219,7 +226,7 @@ class Site:
                     f'<p class="nl-small">Kostenlos, jederzeit abbestellbar. '
                     f'<a href="/datenschutz.html#newsletter">Datenschutz</a></p>')
         else:
-            form = '<p class="nl-small">Der Newsletter startet in Kürze.</p>'
+            return ""   # no "coming soon" boxes: they look unfinished to readers and to AdSense reviewers
         return ('<aside class="newsletter"><h2>Der Tag in 5 Punkten</h2>'
                 '<p>Jeden Abend die wichtigsten Schweizer News per E-Mail.</p>'
                 f'{form}</aside>')
@@ -239,6 +246,8 @@ class Site:
             for n, u in (("Facebook", social.get("facebook")), ("X", social.get("x")),
                          ("Instagram", social.get("instagram"))) if u)
         year = self.now.astimezone(ZURICH).year
+        gsv = str(self.cfg.get("google_site_verification") or "").strip()
+        verify = f'\n<meta name="google-site-verification" content="{e(gsv)}">' if gsv else ""
         return f"""<!doctype html>
 <html lang="{e(self.cfg.get('language', 'de-CH'))}">
 <head>
@@ -247,7 +256,7 @@ class Site:
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
 {robots}
-<link rel="canonical" href="{e(canonical)}">
+<link rel="canonical" href="{e(canonical)}">{verify}
 <link rel="alternate" type="application/rss+xml" title="{e(site)}" href="/feed.xml">
 <link rel="stylesheet" href="/static/style.css">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
@@ -279,7 +288,7 @@ class Site:
 <footer class="foot">
   <div class="wrap">
     <p><a href="/ueber-uns/">Über uns</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a> ·
-    <a href="/newsletter/">Newsletter</a> · <a href="/impressum/">Impressum</a> ·
+    {'<a href="/newsletter/">Newsletter</a> · ' if self.newsletter_on else ''}<a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> ·
     <a href="/datenschutz.html">Datenschutz</a> · <a href="#" class="cmp-open">Cookie-Einstellungen</a> ·
     <a href="/feed.xml">RSS</a></p>
     <p>{social_links}</p>
@@ -466,8 +475,30 @@ def about_html(cfg: dict) -> str:
 <li>Jeder Beitrag nennt seine Quellen.</li>
 <li>Zu jedem Thema erklären wir kurz: <strong>Was bedeutet das für dich?</strong></li>
 </ul>
+<h2>Wie wir arbeiten</h2>
+<p>Jede Meldung stützt sich auf mindestens zwei unabhängige Medien oder auf eine offizielle Stelle. Automatisierte Werkzeuge helfen beim Sammeln und Abgleichen der Fakten; was sich nicht belegen lässt, veröffentlichen wir nicht. Details stehen in unseren <a href="/redaktion/">redaktionellen Grundsätzen</a>.</p>
+<h2>Wer dahinter steht</h2>
+<p>{e(cfg['site_name'])} ist ein unabhängiges Projekt aus der Schweiz{(', verantwortlich: ' + e(cfg.get('impressum', {}).get('name', ''))) if cfg.get('impressum', {}).get('name') else ''}. Wir gehören zu keinem Verlag und keiner Partei.</p>
 <h2>Kontakt</h2>
 <p>Fragen, Hinweise oder Korrekturen: <a href="mailto:{e(cfg['contact_email'])}">{e(cfg['contact_email'])}</a>. Werbung und Sponsoring: gleiche Adresse.</p>
+"""
+
+
+def kontakt_html(cfg: dict) -> str:
+    mail = e(cfg["contact_email"])
+    name = e(cfg.get("impressum", {}).get("name", "").strip())
+    who = f"<p>Verantwortlich: {name}</p>" if name else ""
+    return f"""
+<p>Wir freuen uns über Fragen, Hinweise und Rückmeldungen.</p>
+<h2>E-Mail</h2>
+<p><a href="mailto:{mail}">{mail}</a></p>
+{who}
+<h2>Fehler gefunden?</h2>
+<p>Schreiben Sie uns mit dem Link zum Beitrag. Wir prüfen jede Meldung und korrigieren Fehler sofort; die Korrektur wird im Beitrag vermerkt.</p>
+<h2>Werbung und Zusammenarbeit</h2>
+<p>Anfragen zu Werbung und Sponsoring bitte an dieselbe Adresse. Bezahlte Inhalte kennzeichnen wir immer als «Werbung».</p>
+<h2>Datenschutz</h2>
+<p>Wie wir mit Daten umgehen, steht in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
 """
 
 
@@ -488,6 +519,8 @@ REDAKTION_HTML = """
 
 
 def newsletter_page(site: Site) -> str:
+    if not site.newsletter_on:
+        return "<p>Unser Newsletter ist noch nicht verfügbar. Aktuelle Meldungen finden Sie auf der <a href=\"/\">Startseite</a> und im <a href=\"/feed.xml\">RSS-Feed</a>.</p>"
     return ("<p>Jeden Abend die wichtigsten Schweizer News in 5 Punkten – kostenlos per E-Mail.</p>"
             + site.newsletter_box())
 
@@ -597,7 +630,9 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
         site.info_page("impressum", "Impressum", "Impressum und Kontakt von Daily Swiss News.", impressum_html(cfg)),
         site.info_page("ueber-uns", "Über uns", "Wer hinter Daily Swiss News steht und wie wir arbeiten.", about_html(cfg)),
         site.info_page("redaktion", "Redaktionelle Grundsätze", "Wie Daily Swiss News Nachrichten prüft und schreibt.", REDAKTION_HTML),
-        site.info_page("newsletter", "Newsletter", "Der Tag in 5 Punkten – kostenloser Newsletter.", newsletter_page(site)),
+        site.info_page("kontakt", "Kontakt", "So erreichen Sie Daily Swiss News.", kontakt_html(cfg)),
+        site.info_page("newsletter", "Newsletter", "Der Tag in 5 Punkten – kostenloser Newsletter.", newsletter_page(site),
+                       noindex=not site.newsletter_on),
     ]
     for path, html in info:
         write(path, html)
@@ -617,7 +652,9 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
                                  body='<article class="story"><h1>Seite nicht gefunden</h1>'
                                       '<p><a href="/">Zur Startseite</a></p></article>'))
 
-    static_paths = ["/", "/impressum/", "/ueber-uns/", "/redaktion/", "/newsletter/", "/datenschutz.html"]
+    static_paths = ["/", "/impressum/", "/kontakt/", "/ueber-uns/", "/redaktion/", "/datenschutz.html"]
+    if site.newsletter_on:
+        static_paths.append("/newsletter/")
     static_paths += [f"/kategorie/{slugify(c)}/" for c in site.categories
                      if any(a.indexable and a.category == c for a in articles)]
     (OUT_DIR / "sitemap.xml").write_text(sitemap(site, static_paths), encoding="utf-8")

@@ -76,3 +76,13 @@ def test_empty_category_noindex(tmp_path, monkeypatch):
         assert 'content="noindex"' in (p / "index.html").read_text()
         assert f"/kategorie/{p.name}/" not in sm
     assert 'content="noindex"' not in (out / "index.html").read_text()
+
+
+def test_kontakt_newsletter_and_menu(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)
+    home = (out / "index.html").read_text()
+    assert (out / "kontakt" / "index.html").exists() and 'href="/kontakt/"' in home
+    assert "startet in Kürze" not in home and 'href="/newsletter/"' not in home   # no form yet
+    assert "/newsletter/" not in (out / "sitemap.xml").read_text()
+    assert 'href="/kategorie/verkehr/"' in home and 'href="/kategorie/sport/"' not in home
+    assert "google-site-verification" not in home
