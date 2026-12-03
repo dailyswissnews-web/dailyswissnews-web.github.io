@@ -27,6 +27,9 @@ from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app  # noqa: E402  (site/app.py)
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
 CONTENT_DIR = ROOT / "content" / "articles"
@@ -307,6 +310,7 @@ class Site:
 <link rel="alternate" type="application/rss+xml" title="{e(site)}" href="/feed.xml">
 <link rel="stylesheet" href="/static/style.css">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+{app.head_tags()}
 <meta property="og:site_name" content="{e(site)}">
 <meta property="og:locale" content="de_CH">
 <meta property="og:type" content="{og_type}">
@@ -340,7 +344,7 @@ class Site:
     <p><a href="/ueber-uns/">Über uns</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a> ·
     {'<a href="/newsletter/">Newsletter</a> · ' if self.newsletter_on else ''}<a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> ·
     <a href="/datenschutz.html">Datenschutz</a> · <a href="#" class="cmp-open">Cookie-Einstellungen</a> ·
-    <a href="/feed.xml">RSS</a></p>
+    <a href="/feed.xml">RSS</a> · <a href="/app/">App</a></p>
     <p>{social_links}</p>
     <p class="small">© {year} {e(site)}</p>
   </div>
@@ -757,6 +761,7 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     if client.startswith("ca-pub-"):
         (OUT_DIR / "ads.txt").write_text(
             f"google.com, {client.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    app.write_app(site, OUT_DIR, write)   # installable app (PWA) + JSON API for apps and push
     cname = cfg["base_url"].split("://", 1)[-1].strip("/")
     if not cname.endswith("github.io"):
         (OUT_DIR / "CNAME").write_text(cname + "\n", encoding="utf-8")
