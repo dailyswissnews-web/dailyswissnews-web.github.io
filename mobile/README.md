@@ -22,7 +22,7 @@ eas submit -p ios                     # upload to App Store Connect
 ```
 
 ## AdMob (für Version 1.0.1)
-- AdMob-App (iOS): `ca-app-pub-7851540491632888~7897619857` → in app.json beim Plugin `react-native-google-mobile-ads` als `iosAppId` eintragen.
-- Banner-Anzeigenblock (iOS): `ca-app-pub-7851540491632888/2785940157` (bereits in src/config.ts).
+- AdMob-App (iOS): `ca-app-pub-1187254754388148~7945721314` → in app.json beim Plugin `react-native-google-mobile-ads` als `iosAppId` eintragen.
+- Banner-Anzeigenblock (iOS): `ca-app-pub-1187254754388148/5319557974` (bereits in src/config.ts).
 - DSGVO-Einwilligungsmeldung (UMP) ist in AdMob veröffentlicht (Deutsch + Englisch, mit „Nicht einwilligen“).
 - Aktivieren: src/ads.admob.tsx.txt → src/ads.tsx, Plugins/Deps wieder hinzufügen, App-Datenschutz in App Store Connect anpassen.

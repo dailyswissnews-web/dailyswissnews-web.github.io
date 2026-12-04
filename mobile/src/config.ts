@@ -15,7 +15,7 @@ export const SOCIAL: [string, string][] = [
 // AdMob ad unit ids (from Lana's AdMob account). Empty = no ads in release builds.
 // Development builds always use Google's official test ads.
 export const AD_UNITS = {
-  iosBanner: "ca-app-pub-7851540491632888/2785940157",
+  iosBanner: "ca-app-pub-1187254754388148/5319557974",
   androidBanner: "",
 };
 // Show one small banner after every N news items in a list.
