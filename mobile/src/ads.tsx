@@ -14,6 +14,7 @@ const listeners = new Set<(v: boolean) => void>();
 export async function initAds(): Promise<void> {
   if (started) return;
   started = true;
+  if (!unitId()) return; // no ad units configured: no consent form, no tracking prompt, no ads
   try {
     const info = await AdsConsent.gatherConsent();
     if (Platform.OS === "ios") await requestTrackingPermissionsAsync().catch(() => null);
