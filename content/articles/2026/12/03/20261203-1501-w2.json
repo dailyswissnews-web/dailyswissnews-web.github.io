@@ -47,5 +47,13 @@
     "credit": "Foto: Kabelleger / David Gubler / Wikimedia Commons, Public domain",
     "symbolbild": true
   },
-  "og_image": "cards/20261203-1501-w2.jpg"
+  "og_image": "cards/20261203-1501-w2.jpg",
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/SBB_RABe_511_als_S12_in_Effretikon_%28cropped%29.jpg/1280px-SBB_RABe_511_als_S12_in_Effretikon_%28cropped%29.jpg",
+      "alt": "SBB-S-Bahn (RABe 511)",
+      "credit": "Foto: Kabelleger / David Gubler / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ]
 }
