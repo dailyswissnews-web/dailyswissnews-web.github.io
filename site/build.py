@@ -330,7 +330,7 @@ class Site:
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img class="brand-logo" src="/static/dsn-logo.png" width="32" height="32" alt="">{e(site)}</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/static/dsn-logo.png" width="32" height="32" alt="" style="margin-right:.4em;border-radius:5px;vertical-align:middle">{e(site)}</a>
     <p class="tagline">{e(self.cfg.get('tagline', ''))}</p>
     <p class="today" data-today></p>
   </div>
