@@ -96,6 +96,7 @@ class Article:
     slug: str = ""
     key_points: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
+    youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
 
     @property
     def path(self) -> str:
@@ -119,10 +120,30 @@ class Article:
 REQUIRED = ("id", "title", "summary", "body", "category", "published", "sources")
 
 
+YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+
+
+def load_videos(content_dir: Path = CONTENT_DIR) -> dict[str, str]:
+    """Article id -> YouTube video id. The bot writes 'videos/<article id>.video.json' ({"youtube": "<id>"}) after
+    the video of an article is online. A side file, so the article JSON (and its photo) is never rewritten."""
+    out: dict[str, str] = {}
+    for f in sorted(content_dir.rglob("*.video.json")):
+        try:
+            vid = str(json.loads(f.read_text(encoding="utf-8")).get("youtube") or "")
+        except (json.JSONDecodeError, AttributeError):
+            continue
+        if YOUTUBE_ID.fullmatch(vid):
+            out[f.name[:-len(".video.json")]] = vid
+    return out
+
+
 def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
     articles: list[Article] = []
     seen_paths: set[str] = set()
+    videos = load_videos(content_dir)
     for f in sorted(content_dir.rglob("*.json")):
+        if f.name.endswith(".video.json"):
+            continue        # side file of an article (see load_videos), not an article
         try:
             raw = json.loads(f.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
@@ -152,6 +173,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             slug=slugify(raw.get("slug") or raw["title"]),
             tags=raw.get("tags") or [],
             key_points=[str(x).strip() for x in raw.get("key_points") or [] if str(x).strip()],
+            youtube=videos.get(str(raw["id"]), ""),
         )
         if a.path in seen_paths:
             a.slug = f"{a.slug}-{slugify(a.id)[-8:]}"
@@ -439,6 +461,17 @@ class Site:
             img = (f'<figure class="hero art"><img src="/static/cat/{a.cat_slug}.svg" alt="{e(a.category)}" '
                    f'width="1600" height="900"></figure>')
 
+        video = ""
+        if a.youtube:
+            # No request to YouTube before the click (privacy): a button, the player loads on demand (site.js).
+            video = (f'<section class="video"><h2>Video zum Artikel</h2>'
+                     f'<div class="yt" data-yt="{e(a.youtube)}"><a class="yt-play" rel="noopener" target="_blank" '
+                     f'href="https://www.youtube.com/watch?v={e(a.youtube)}">▶ Video mit Ton abspielen</a></div>'
+                     f'<p class="yt-note">Mit dem Klick wird das Video von YouTube geladen. Dabei werden Daten an '
+                     f'YouTube (Google) übertragen. <a href="/datenschutz.html#video">Mehr dazu</a> · '
+                     f'<a href="https://www.youtube.com/watch?v={e(a.youtube)}" rel="noopener" target="_blank">'
+                     f'Auf YouTube ansehen</a></p></section>')
+
         keypts = ('<aside class="keypoints"><h2>Das Wichtigste in Kürze</h2><ul>'
                   + "".join(f"<li>{e(k)}</li>" for k in a.key_points) + "</ul></aside>") if a.key_points else ""
         meaning = (f'<aside class="meaning"><h2>Was bedeutet das für dich?</h2>'
@@ -503,6 +536,7 @@ class Site:
 <p class="meta">Von <a href="/ueber-uns/" rel="author">Redaktion {e(self.cfg["site_name"])}</a> · {e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
 <p class="lede">{e(a.summary)}</p>
 {img}
+{video}
 {keypts}
 <div class="text">{"".join(paras)}</div>
 {meaning}

@@ -83,3 +83,20 @@ document.addEventListener("click", function (ev) {
     document.body.appendChild(bar);
   });
 })();
+
+// Article video: the YouTube player is only loaded after a click (no request to YouTube before that).
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest ? ev.target.closest(".yt-play") : null;
+  if (!b) return;
+  var box = b.parentNode, id = box.getAttribute("data-yt");
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+  ev.preventDefault();   // without this script the link simply opens the video on YouTube
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+  f.title = "Video zum Artikel";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.loading = "lazy";
+  box.innerHTML = "";
+  box.appendChild(f);
+});

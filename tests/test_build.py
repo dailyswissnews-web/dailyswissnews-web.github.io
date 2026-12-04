@@ -202,3 +202,33 @@ def test_app_ads_txt_for_the_app_account(tmp_path, monkeypatch):
     out = tmp_path / "_site"
     assert (out / "app-ads.txt").read_text() == "google.com, pub-1187254754388148, DIRECT, f08c47fec0942fa0\n"
     assert (out / "ads.txt").read_text() == "google.com, pub-7851540491632888, DIRECT, f08c47fec0942fa0\n"
+
+
+def test_article_video_from_side_file(tmp_path, monkeypatch):
+    """The bot adds 'videos/<article id>.video.json'; the article page then offers the video below the photo.
+    Nothing is loaded from YouTube before the click, and the side file is never taken for an article."""
+    import shutil
+    fx = tmp_path / "content"
+    shutil.copytree(ROOT / "tests" / "fixtures", fx)
+    aid = json.loads((fx / "sample.json").read_text())["id"]
+    (fx / "videos").mkdir()
+    (fx / "videos" / f"{aid}.video.json").write_text('{"youtube": "lnDJWpcMuCA"}')
+    (fx / "videos" / "other.video.json").write_text('{"youtube": "x\\"><script>"}')       # invalid id: ignored
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    arts = build.load_articles(fx)
+    assert len(arts) == len(build.load_articles(ROOT / "tests" / "fixtures"))
+    assert [a.youtube for a in arts if a.id == aid] == ["lnDJWpcMuCA"]
+    build.build(cfg, arts)
+    page = (tmp_path / "_site" / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert 'data-yt="lnDJWpcMuCA"' in page and "Video mit Ton abspielen" in page
+    assert "<iframe" not in page and "youtube-nocookie" not in page and "ytimg" not in page
+    assert page.index('class="hero') < page.index('class="video"')                      # the photo stays, video below
+    assert 'id="video"' in (tmp_path / "_site" / "datenschutz.html").read_text()
+    assert "youtube-nocookie.com/embed/" in (tmp_path / "_site" / "static" / "site.js").read_text()
+
+
+def test_article_without_video_has_no_video_block(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)
+    page = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert 'class="video"' not in page
