@@ -20,3 +20,9 @@ npx expo start --web                  # preview in the browser (no ads on web)
 eas build -p ios --profile production # build on Expo's servers (needs Expo + Apple accounts)
 eas submit -p ios                     # upload to App Store Connect
 ```
+
+## AdMob (für Version 1.0.1)
+- AdMob-App (iOS): `ca-app-pub-7851540491632888~7897619857` → in app.json beim Plugin `react-native-google-mobile-ads` als `iosAppId` eintragen.
+- Banner-Anzeigenblock (iOS): `ca-app-pub-7851540491632888/2785940157` (bereits in src/config.ts).
+- DSGVO-Einwilligungsmeldung (UMP) ist in AdMob veröffentlicht (Deutsch + Englisch, mit „Nicht einwilligen“).
+- Aktivieren: src/ads.admob.tsx.txt → src/ads.tsx, Plugins/Deps wieder hinzufügen, App-Datenschutz in App Store Connect anpassen.
