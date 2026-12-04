@@ -9,7 +9,7 @@ built by `site/app.py`), so every new article on the site appears in the app at 
   Google consent form (UMP) + Apple tracking prompt, never full-screen ads.
   Real ad unit ids go in `src/config.ts` (`AD_UNITS`) and the AdMob app ids in `app.json`
   (currently Google's official test app ids). Without unit ids a release build shows no ads.
-* Store texts and screenshots (6.9" iPhone, 1290×2796): `store/`
+* Store texts and screenshots (iPhone, 1206×2622): `store/`
 
 ## Commands
 ```
