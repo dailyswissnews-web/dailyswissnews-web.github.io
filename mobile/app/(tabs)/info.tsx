@@ -1,7 +1,6 @@
 import { Linking, Pressable, ScrollView, Text } from "react-native";
 import Constants from "expo-constants";
 
-import { showPrivacyOptions } from "../../src/ads";
 import { CONTACT, SITE } from "../../src/config";
 import { FollowBox, s, useTheme } from "../../src/ui";
 
@@ -13,7 +12,6 @@ export default function Info() {
     ["Kontakt", () => Linking.openURL(`mailto:${CONTACT}`)],
     ["Impressum", () => Linking.openURL(`${SITE}/impressum/`)],
     ["Datenschutz", () => Linking.openURL(`${SITE}/datenschutz.html`)],
-    ["Datenschutz-Einstellungen (Werbung)", () => { showPrivacyOptions(); }],
     ["Website öffnen", () => Linking.openURL(SITE)],
   ];
   return (
