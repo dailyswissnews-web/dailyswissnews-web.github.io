@@ -24,7 +24,12 @@
       "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Campus/Wechsel-im-Eucor-Praesidium.html"
     }
   ],
-  "image": null,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+    "alt": "Hauptgebäude der ETH Zürich",
+    "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
   "og_image": "cards/20261204-0022-w8.jpg",
   "tags": [
     "Eucor",

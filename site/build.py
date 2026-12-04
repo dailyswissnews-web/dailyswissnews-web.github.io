@@ -251,7 +251,7 @@ class Site:
 
     def org_ld(self) -> str:
         org = {"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": self.cfg["site_name"],
-               "url": self.url("/"), "logo": self.url("/static/logo.png"), "email": self.cfg["contact_email"],
+               "url": self.url("/"), "logo": self.url("/static/dsn-logo.png"), "email": self.cfg["contact_email"],
                "sameAs": [u for _, u in self.socials()],
                "publishingPrinciples": self.url("/redaktion/"), "correctionsPolicy": self.url("/redaktion/"),
                "ethicsPolicy": self.url("/redaktion/")}
@@ -288,7 +288,7 @@ class Site:
         site = self.cfg["site_name"]
         full_title = title if title == site else f"{title} – {site}"
         canonical = self.url(path)
-        img = image or self.url("/static/og-default.png")
+        img = image or self.url("/static/og-default.png?v=3")
         card = img.startswith(self.url("/cards/"))
         robots = '<meta name="robots" content="noindex">' if noindex else \
             '<meta name="robots" content="index,follow,max-image-preview:large">'
@@ -309,7 +309,8 @@ class Site:
 <link rel="canonical" href="{e(canonical)}">{verify}
 <link rel="alternate" type="application/rss+xml" title="{e(site)}" href="/feed.xml">
 <link rel="stylesheet" href="/static/style.css">
-<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/dsn-icon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/static/dsn-icon-32.png" type="image/png" sizes="32x32">
 {app.head_tags()}
 <meta property="og:site_name" content="{e(site)}">
 <meta property="og:locale" content="de_CH">
@@ -329,7 +330,7 @@ class Site:
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="flag" aria-hidden="true">+</span>{e(site)}</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/static/dsn-logo.png" width="32" height="32" alt="" style="margin-right:.4em;border-radius:5px;vertical-align:middle">{e(site)}</a>
     <p class="tagline">{e(self.cfg.get('tagline', ''))}</p>
     <p class="today" data-today></p>
   </div>
@@ -467,7 +468,7 @@ class Site:
             "mainEntityOfPage": self.url(a.path),
             "author": {"@type": "Organization", "name": self.cfg["site_name"], "url": self.url("/ueber-uns/")},
             "publisher": {"@type": "Organization", "name": self.cfg["site_name"],
-                          "logo": {"@type": "ImageObject", "url": self.url("/static/logo.png")}},
+                          "logo": {"@type": "ImageObject", "url": self.url("/static/dsn-logo.png")}},
             "isBasedOn": [s["url"] for s in a.sources if s.get("url")],
         }
         tags = [t for t in (str(x).strip() for x in a.tags) if t][:8]
@@ -772,6 +773,11 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     if client.startswith("ca-pub-"):
         (OUT_DIR / "ads.txt").write_text(
             f"google.com, {client.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    # app-ads.txt: the AdMob account of the iOS app (Lana 4.12.2026: a different Google account than the
+    # website's AdSense, so it has its own publisher id). ads.txt above stays the website's file.
+    app_pub = str(cfg.get("ads", {}).get("admob_publisher", ""))
+    if re.fullmatch(r"pub-\d{10,20}", app_pub):
+        (OUT_DIR / "app-ads.txt").write_text(f"google.com, {app_pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     app.write_app(site, OUT_DIR, write)   # installable app (PWA) + JSON API for apps and push
     cname = cfg["base_url"].split("://", 1)[-1].strip("/")
     if not cname.endswith("github.io"):

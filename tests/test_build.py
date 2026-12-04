@@ -192,3 +192,13 @@ def test_article_tags_become_keywords(tmp_path, monkeypatch):
     assert "Themen:" in html and "<span class='tag'>Schengen &lt;b&gt;</span>" in html
     a.tags = []
     assert "Themen:" not in build.Site(cfg, arts).article_page(a, [])
+
+
+def test_app_ads_txt_for_the_app_account(tmp_path, monkeypatch):
+    """app-ads.txt names the app's AdMob publisher; ads.txt keeps the website's AdSense publisher."""
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    build.build(cfg, build.load_articles(ROOT / "tests" / "fixtures"))
+    out = tmp_path / "_site"
+    assert (out / "app-ads.txt").read_text() == "google.com, pub-1187254754388148, DIRECT, f08c47fec0942fa0\n"
+    assert (out / "ads.txt").read_text() == "google.com, pub-7851540491632888, DIRECT, f08c47fec0942fa0\n"

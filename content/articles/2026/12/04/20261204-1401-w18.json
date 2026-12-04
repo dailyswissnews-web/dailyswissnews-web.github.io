@@ -30,5 +30,11 @@
     "Kommando Cyber",
     "Bundesamt für Bevölkerungsschutz"
   ],
-  "og_image": "cards/20261204-1401-w18.jpg"
+  "og_image": "cards/20261204-1401-w18.jpg",
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Bundeshaus_in_Bern_2022.jpg/1280px-Bundeshaus_in_Bern_2022.jpg",
+    "alt": "Bundeshaus in Bern",
+    "credit": "Foto: August Geyler / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  }
 }
