@@ -40,5 +40,12 @@
       "name": "Blick",
       "url": "https://www.blick.ch/schweiz/fahrplanwechsel-2027-das-aendert-sich-fuer-pendler-in-der-schweiz/ctn7s30"
     }
-  ]
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Re_460_mit_IC2000_zwischen_Winterthur_und_Z%C3%BCrich.jpg/1280px-Re_460_mit_IC2000_zwischen_Winterthur_und_Z%C3%BCrich.jpg",
+    "alt": "SBB-Intercity mit Re 460",
+    "credit": "Foto: Kabelleger / David Gubler / Wikimedia Commons, Public domain",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261203-1501-w2.jpg"
 }

@@ -32,5 +32,12 @@
       "name": "zentralplus",
       "url": "https://www.zentralplus.ch/news/loehne-halten-nicht-mit-teuerung-mit-2915825/"
     }
-  ]
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Schweizerische_Nationalbank_Bern.jpg/1280px-Schweizerische_Nationalbank_Bern.jpg",
+    "alt": "Schweizerische Nationalbank in Bern",
+    "credit": "Foto: Baikonur / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261203-1025-w1.jpg"
 }

@@ -23,6 +23,11 @@
       "url": "https://www.admin.ch/de/newnsb/YWQisogBCJe0"
     }
   ],
-  "image": null,
+  "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Medikamente.jpg",
+    "alt": "Medikamente",
+    "credit": "Foto: Würfel / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
   "og_image": "cards/20261203-2345-w5.jpg"
 }
