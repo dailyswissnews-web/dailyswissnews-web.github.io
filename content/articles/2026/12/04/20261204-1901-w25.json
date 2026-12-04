@@ -31,5 +31,11 @@
     "Bundesamt für Zoll und Grenzsicherheit",
     "Luftraumüberwachung Lugano"
   ],
-  "og_image": "cards/20261204-1901-w25.jpg"
+  "og_image": "cards/20261204-1901-w25.jpg",
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Anflug_Meiringen_durch_eine_F-18.jpg/1280px-Anflug_Meiringen_durch_eine_F-18.jpg",
+    "alt": "F/A-18 der Schweizer Luftwaffe",
+    "credit": "Foto: Ossobe / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  }
 }
