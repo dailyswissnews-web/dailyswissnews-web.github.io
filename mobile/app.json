@@ -41,6 +41,12 @@
           "backgroundColor": "#e30613"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3dff1e4a-0086-489b-91ea-b21061d7dfba"
+      }
+    },
+    "owner": "dailyswissnews"
   }
 }
