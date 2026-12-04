@@ -96,6 +96,7 @@ class Article:
     slug: str = ""
     key_points: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
+    images: list[dict] = field(default_factory=list)   # further licensed photos, shown inside the text
     youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
 
     @property
@@ -184,6 +185,8 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             tags=raw.get("tags") or [],
             key_points=[str(x).strip() for x in raw.get("key_points") or [] if str(x).strip()],
             youtube=videos.get(str(raw["id"]), ""),
+            images=[x for x in (raw.get("images") or []) if isinstance(x, dict)
+                    and str(x.get("url") or "").startswith("https://") and x.get("credit")][:3],
         )
         if a.path in seen_paths:
             a.slug = f"{a.slug}-{slugify(a.id)[-8:]}"
@@ -454,8 +457,16 @@ class Site:
         every = max(1, int(cfg_ads.get("in_article_every_n_paragraphs", 2)))
         max_in = int(cfg_ads.get("max_in_article", 3))
         paras, placed = [], 0
+        # further photos (licensed, with credit) after every second paragraph, never after the last one
+        extra = list(a.images) if len(a.body) >= 3 else []
         for i, p in enumerate(a.body, start=1):
             paras.append(f"<p>{e(p)}</p>")
+            if extra and i % 2 == 0 and i < len(a.body):
+                x = extra.pop(0)
+                label = "Symbolbild · " if x.get("symbolbild", True) else ""
+                paras.append(f'<figure class="inline"><img src="{e(x["url"])}" alt="{e(x.get("alt") or a.title)}" '
+                             f'width="1600" height="900" loading="lazy">'
+                             f'<figcaption>{label}{e(x["credit"])}</figcaption></figure>')
             if i % every == 0 and i < len(a.body) and placed < max_in:
                 paras.append(self.ads.slot("in_article"))
                 placed += 1

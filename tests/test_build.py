@@ -232,3 +232,27 @@ def test_article_without_video_has_no_video_block(tmp_path, monkeypatch):
     out = make(tmp_path, monkeypatch)
     page = (out / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
     assert 'class="video"' not in page
+
+
+def test_further_photos_inside_the_text(tmp_path, monkeypatch):
+    """Optional 'images': up to 3 further licensed photos between the paragraphs, each with its credit;
+    entries without https address or without credit are never shown. The hero photo is untouched."""
+    import shutil
+    fx = tmp_path / "content"
+    shutil.copytree(ROOT / "tests" / "fixtures", fx)
+    rec = json.loads((fx / "sample.json").read_text())
+    rec["body"] = [f"Absatz {i} mit etwas Text." for i in range(1, 6)]
+    rec["images"] = [{"url": "https://upload.wikimedia.org/a.jpg", "credit": "Foto: A / Wikimedia Commons, CC BY-SA 4.0"},
+                     {"url": "http://insecure.example/b.jpg", "credit": "x"},
+                     {"url": "https://upload.wikimedia.org/c.jpg"},
+                     {"url": "https://upload.wikimedia.org/d.jpg", "credit": "Foto: D / Pexels", "symbolbild": False}]
+    (fx / "sample.json").write_text(json.dumps(rec, ensure_ascii=False))
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    build.build(cfg, build.load_articles(fx))
+    page = (tmp_path / "_site" / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert page.count('<figure class="inline">') == 2
+    assert "Symbolbild · Foto: A / Wikimedia Commons, CC BY-SA 4.0" in page and ">Foto: D / Pexels<" in page
+    assert "insecure.example" not in page and "c.jpg" not in page
+    assert page.index("Absatz 2") < page.index("a.jpg") < page.index("Absatz 3")
+    assert page.index("Absatz 4") < page.index("d.jpg") < page.index("Absatz 5")

@@ -17,6 +17,7 @@ rebuilds and redeploys the site (GitHub Actions, public repo = free minutes).
   "updated": null,                            // optional ISO time after a correction
   "sources": [{"name": "SRF", "url": "https://..."}, {"name": "NZZ", "url": "https://..."}],
   "image": {"url": "https://...", "alt": "…", "credit": "Foto: Name / Pexels", "symbolbild": true},
+  "images": [{"url": "https://...", "alt": "…", "credit": "Foto: Name / Wikimedia Commons, CC BY-SA 4.0", "symbolbild": true}],  // optional, up to 3 further licensed photos shown inside the text (credit required)
   "sponsored": false                          // true adds the «Werbung» label
 }
 ```
