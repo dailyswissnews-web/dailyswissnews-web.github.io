@@ -1,0 +1,22 @@
+// Central settings for the Daily Swiss News app.
+export const SITE = "https://dailyswissnews.ch";
+export const API = `${SITE}/api/v1`;
+export const RED = "#e30613";
+export const CONTACT = "dailyswissnews@gmail.com";
+
+export const SOCIAL: [string, string][] = [
+  ["X", "https://x.com/DailySwissNews"],
+  ["Facebook", "https://www.facebook.com/profile.php?id=61596727485662"],
+  ["Instagram", "https://www.instagram.com/dailyswissnews/"],
+  ["Telegram", "https://t.me/dailyswissnews"],
+  ["YouTube", "https://www.youtube.com/@DailySwissNewsCH"],
+];
+
+// AdMob ad unit ids (from Lana's AdMob account). Empty = no ads in release builds.
+// Development builds always use Google's official test ads.
+export const AD_UNITS = {
+  iosBanner: "",
+  androidBanner: "",
+};
+// Show one small banner after every N news items in a list.
+export const AD_EVERY = 6;

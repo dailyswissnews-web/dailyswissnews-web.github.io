@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Daily Swiss News",
+    "slug": "daily-swiss-news",
+    "scheme": "dailyswissnews",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "ch.dailyswissnews.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": { "CFBundleDevelopmentRegion": "de" }
+    },
+    "android": {
+      "package": "ch.dailyswissnews.app",
+      "versionCode": 1,
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#e30613" }
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/favicon.png" },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#e30613" }],
+      ["expo-tracking-transparency", { "userTrackingPermission": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos." }],
+      ["react-native-google-mobile-ads", {
+        "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+        "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+        "userTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos."
+      }]
+    ]
+  }
+}
