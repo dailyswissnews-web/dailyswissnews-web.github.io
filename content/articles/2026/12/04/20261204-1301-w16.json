@@ -1,0 +1,36 @@
+{
+  "id": "20261204-1301-w16",
+  "title": "Bundesrat will polizeilichen Informationsaustausch durch Gesetzesänderungen stärken",
+  "summary": "Der Bundesrat hat eine Botschaft verabschiedet, um den Datenaustausch zwischen Polizeibehörden zu vereinfachen. Dies erfordert Anpassungen der Bundesverfassung und des Bundesgesetzes über die polizeilichen Informationssysteme.",
+  "body": [
+    "Der Bundesrat hat am 4. Dezember 2026 die Botschaft zur Verbesserung des polizeilichen Informationsaustauschs verabschiedet. Die Vorlage sieht eine Änderung der Bundesverfassung sowie eine Teilrevision des Bundesgesetzes über die polizeilichen Informationssysteme des Bundes vor. Für die Verfassungsänderung beantragt der Bundesrat, Artikel 57 um eine Bestimmung zur Datenbekanntgabe im Bereich der inneren Sicherheit zu ergänzen.",
+    "Die seit August 2024 in Betrieb befindliche Abfrageplattform POLAP bildet einen zentralen Bestandteil der Pläne. Über diese Plattform sollen berechtigte Behörden in Zukunft mit einer einzigen Abfrage auf sämtliche angeschlossenen polizeilichen Datenbanken zugreifen können. Zudem umfasst die Vorlage den automatisierten Abgleich von Fahrzeugkennzeichen mit den Systemen RIPOL und N-SIS.",
+    "Im Vorfeld des Entscheids fand vom 18. Februar bis 26. Mai 2026 eine Vernehmlassung statt, zu der 49 Stellungnahmen eingingen. Aufgrund der Rückmeldungen verzichtet der Bundesrat auf die ursprünglich vorgesehene zentrale Anlaufstelle für Auskunftsgesuche.",
+    "Die geplanten Änderungen unterliegen unterschiedlichen demokratischen Prozessen. Die Anpassung der Bundesverfassung untersteht der obligatorischen Volksabstimmung, während die Änderung des Bundesgesetzes über die polizeilichen Informationssysteme dem fakultativen Referendum unterliegt."
+  ],
+  "key_points": [
+    "Anpassung der Bundesverfassung und des Bundesgesetzes über die polizeilichen Informationssysteme",
+    "Vereinfachter Zugriff auf Polizeidatenbanken über die Plattform POLAP",
+    "Automatisierter Abgleich von Fahrzeugkennzeichen mit RIPOL und N-SIS",
+    "Verzicht auf eine zentrale Anlaufstelle für Auskunftsgesuche"
+  ],
+  "what_it_means": "Die geplanten Massnahmen sollen den Behörden einen schnelleren und effizienteren Zugriff auf sicherheitsrelevante Daten ermöglichen. Bürgerinnen und Bürger werden über die Verfassungsänderung an der Urne entscheiden können.",
+  "category": "Politik",
+  "region": "",
+  "published": "2026-12-04T13:01:28+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/3kAxwVQWDm5h"
+    }
+  ],
+  "tags": [
+    "Bundesrat",
+    "Informationsaustausch",
+    "Bundesverfassung",
+    "POLAP",
+    "RIPOL",
+    "N-SIS"
+  ],
+  "og_image": "cards/20261204-1301-w16.jpg"
+}
