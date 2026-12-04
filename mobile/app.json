@@ -3,7 +3,7 @@
     "name": "Daily Swiss News",
     "slug": "daily-swiss-news",
     "scheme": "dailyswissnews",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -15,7 +15,8 @@
         "usesNonExemptEncryption": false
       },
       "infoPlist": {
-        "CFBundleDevelopmentRegion": "de"
+        "CFBundleDevelopmentRegion": "de",
+        "NSUserTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos."
       }
     },
     "android": {
@@ -39,6 +40,23 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "backgroundColor": "#d52b1e"
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-1187254754388148~7945721314",
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "userTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
         }
       ]
     ],
