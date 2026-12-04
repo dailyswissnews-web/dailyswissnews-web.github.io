@@ -201,7 +201,8 @@ self.addEventListener("fetch", (ev) => {
       const hit = await cache.match(req);
       const net = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; });
       if (hit) { ev.waitUntil(net.catch(() => {})); return hit; }
-      return net;
+      // "/static/style.css?v=<hash>" offline: fall back to the precached copy without the version
+      return net.catch(async () => (await cache.match(req, { ignoreSearch: true })) || Response.error());
     }));
   }
 });

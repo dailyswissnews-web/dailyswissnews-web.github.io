@@ -117,6 +117,16 @@ class Article:
         return slugify(self.category)
 
 
+def asset_version(name: str) -> str:
+    """Short content hash for /static/<name>?v=…: a changed stylesheet or script reaches readers at once instead
+    of after the 10-minute browser cache (4.12.2026: new HTML was shown with the old CSS/JS)."""
+    import hashlib
+    try:
+        return hashlib.sha1((STATIC_DIR / name).read_bytes()).hexdigest()[:8]
+    except OSError:
+        return "0"
+
+
 REQUIRED = ("id", "title", "summary", "body", "category", "published", "sources")
 
 
@@ -330,7 +340,7 @@ class Site:
 {robots}
 <link rel="canonical" href="{e(canonical)}">{verify}
 <link rel="alternate" type="application/rss+xml" title="{e(site)}" href="/feed.xml">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v={asset_version("style.css")}">
 <link rel="icon" href="/static/dsn-icon-48.png" type="image/png" sizes="48x48">
 <link rel="icon" href="/static/dsn-icon-32.png" type="image/png" sizes="32x32">
 {app.head_tags()}
@@ -346,7 +356,7 @@ class Site:
 <meta name="twitter:image" content="{e(img)}">
 {extra_head}
 {self.ads.head()}
-<script src="/static/site.js" defer></script>
+<script src="/static/site.js?v={asset_version("site.js")}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
