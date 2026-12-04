@@ -24,7 +24,12 @@
       "url": "https://www.admin.ch/de/newnsb/gXb7lFdBlfQz"
     }
   ],
-  "image": null,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Palais_des_Nations_unies%2C_%C3%A0_Gen%C3%A8ve_%28cropped%29.jpg/1280px-Palais_des_Nations_unies%2C_%C3%A0_Gen%C3%A8ve_%28cropped%29.jpg",
+    "alt": "Palais des Nations in Genf",
+    "credit": "Foto: Groov3 / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
   "og_image": "cards/20261204-0009-w7.jpg",
   "tags": [
     "Mission Innovation",

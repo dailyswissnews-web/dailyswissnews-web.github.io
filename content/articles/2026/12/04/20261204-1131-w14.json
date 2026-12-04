@@ -33,5 +33,11 @@
     "Energiekrise",
     "Spotbörse"
   ],
-  "og_image": "cards/20261204-1131-w14.jpg"
+  "og_image": "cards/20261204-1131-w14.jpg",
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Grande_Dixence_Staumauer.jpg/1280px-Grande_Dixence_Staumauer.jpg",
+    "alt": "Staumauer Grande Dixence",
+    "credit": "Foto: Daniel Reust / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  }
 }
