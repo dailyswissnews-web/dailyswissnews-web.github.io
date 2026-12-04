@@ -168,3 +168,13 @@ def test_static_texts_have_no_spelling_slips():
         plain = re.sub(r"<[^>]+>", " ", t)
         assert not bad.search(plain), bad.search(plain).group(0)
         assert "  ," not in plain and " ." not in plain.replace(" . ", "")
+
+
+def test_news_sitemap_is_never_empty_when_an_indexable_article_exists():
+    from datetime import timedelta
+    cfg = json.loads((ROOT / "site" / "config.json").read_text(encoding="utf-8"))
+    arts = build.load_articles(ROOT / "content" / "articles")
+    site = build.Site(cfg, arts)
+    site.now = max(a.published for a in arts) + timedelta(days=30)     # nothing from the last 48 hours
+    assert any(a.indexable for a in arts)
+    assert build.news_sitemap(site).count("<url>") == 1

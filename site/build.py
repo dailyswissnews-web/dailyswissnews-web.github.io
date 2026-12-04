@@ -625,9 +625,10 @@ def sitemap(site: Site, extra_paths: list[str]) -> str:
 def news_sitemap(site: Site) -> str:
     cutoff = site.now - timedelta(days=2)
     items = []
-    for a in site.articles:
-        if a.published < cutoff or not a.indexable:
-            continue
+    recent = [a for a in site.articles if a.indexable and a.published >= cutoff]
+    if not recent:      # never an empty <urlset> (Search Console reports it as an error): keep the newest article
+        recent = sorted((a for a in site.articles if a.indexable), key=lambda a: a.published, reverse=True)[:1]
+    for a in recent:
         items.append(
             f"<url><loc>{e(site.url(a.path))}</loc><news:news><news:publication>"
             f"<news:name>{e(site.cfg['site_name'])}</news:name><news:language>de</news:language>"
