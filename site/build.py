@@ -772,6 +772,11 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     if client.startswith("ca-pub-"):
         (OUT_DIR / "ads.txt").write_text(
             f"google.com, {client.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    # app-ads.txt: the AdMob account of the iOS app (Lana 4.12.2026: a different Google account than the
+    # website's AdSense, so it has its own publisher id). ads.txt above stays the website's file.
+    app_pub = str(cfg.get("ads", {}).get("admob_publisher", ""))
+    if re.fullmatch(r"pub-\d{10,20}", app_pub):
+        (OUT_DIR / "app-ads.txt").write_text(f"google.com, {app_pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     app.write_app(site, OUT_DIR, write)   # installable app (PWA) + JSON API for apps and push
     cname = cfg["base_url"].split("://", 1)[-1].strip("/")
     if not cname.endswith("github.io"):

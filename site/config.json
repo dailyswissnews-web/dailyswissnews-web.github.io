@@ -32,6 +32,7 @@
   ],
   "ads": {
     "adsense_client": "ca-pub-7851540491632888",
+    "admob_publisher": "pub-1187254754388148",
     "enabled": false,
     "auto_ads": true,
     "slots": {
