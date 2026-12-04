@@ -470,6 +470,13 @@ class Site:
                           "logo": {"@type": "ImageObject", "url": self.url("/static/logo.png")}},
             "isBasedOn": [s["url"] for s in a.sources if s.get("url")],
         }
+        tags = [t for t in (str(x).strip() for x in a.tags) if t][:8]
+        # same set as the YouTube uploads: story terms, category, "<Kategorie> Schweiz", region
+        meta_kw = list(tags)
+        for extra in (a.category, f"{a.category} Schweiz", a.region, f"{a.region} News" if a.region else ""):
+            if extra and extra.lower() not in {k.lower() for k in meta_kw}:
+                meta_kw.append(extra)
+        ld["keywords"] = ", ".join(meta_kw)
         if a.image and a.image.get("url"):
             ld["image"] = [a.image["url"]]
         crumbs = {
@@ -483,7 +490,9 @@ class Site:
                 + "</script>\n<script type=\"application/ld+json\">"
                 + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
                 + f'<meta property="article:published_time" content="{a.published.isoformat()}">\n'
-                + f'<meta property="article:section" content="{e(a.category)}">')
+                + f'<meta property="article:section" content="{e(a.category)}">'
+                + f'\n<meta name="news_keywords" content="{e(", ".join(meta_kw))}">'
+                + "".join(f'\n<meta property="article:tag" content="{e(t)}">' for t in tags))
 
         body = f"""<div class="cols">
 <article class="story">
@@ -497,6 +506,7 @@ class Site:
 <div class="text">{"".join(paras)}</div>
 {meaning}
 {sources}
+{('<p class="tags"><span>Themen:</span> ' + " ".join(f"<span class='tag'>{e(t)}</span>" for t in tags) + "</p>") if tags else ""}
 <p class="note">Dieser Beitrag wurde mit Unterstützung automatisierter Werkzeuge {"aus mehreren Quellen" if len(a.sources) > 1 else "aus einer offiziellen Quelle"} zusammengefasst und geprüft. <a href="/redaktion/">So arbeiten wir</a>.</p>
 {self.follow_box()}
 {self.ads.slot("bottom")}
@@ -629,9 +639,10 @@ def sitemap(site: Site, extra_paths: list[str]) -> str:
 def news_sitemap(site: Site) -> str:
     cutoff = site.now - timedelta(days=2)
     items = []
-    for a in site.articles:
-        if a.published < cutoff or not a.indexable:
-            continue
+    recent = [a for a in site.articles if a.indexable and a.published >= cutoff]
+    if not recent:      # never an empty <urlset> (Search Console reports it as an error): keep the newest article
+        recent = sorted((a for a in site.articles if a.indexable), key=lambda a: a.published, reverse=True)[:1]
+    for a in recent:
         items.append(
             f"<url><loc>{e(site.url(a.path))}</loc><news:news><news:publication>"
             f"<news:name>{e(site.cfg['site_name'])}</news:name><news:language>de</news:language>"

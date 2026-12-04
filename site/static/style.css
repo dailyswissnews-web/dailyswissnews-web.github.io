@@ -117,3 +117,5 @@ main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .app-bar button span{font-size:1.25rem;line-height:1}
 .is-app body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .is-app .top{padding-top:env(safe-area-inset-top)}
+
+.tags{font-size:.85rem;color:var(--muted);margin:1rem 0 0}.tags .tag{display:inline-block;border:1px solid var(--line,#8884);border-radius:999px;padding:.1rem .6rem;margin:.15rem .2rem .15rem 0}

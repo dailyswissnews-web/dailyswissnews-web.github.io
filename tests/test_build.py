@@ -168,3 +168,27 @@ def test_static_texts_have_no_spelling_slips():
         plain = re.sub(r"<[^>]+>", " ", t)
         assert not bad.search(plain), bad.search(plain).group(0)
         assert "  ," not in plain and " ." not in plain.replace(" . ", "")
+
+
+def test_news_sitemap_is_never_empty_when_an_indexable_article_exists():
+    from datetime import timedelta
+    cfg = json.loads((ROOT / "site" / "config.json").read_text(encoding="utf-8"))
+    arts = build.load_articles(ROOT / "content" / "articles")
+    site = build.Site(cfg, arts)
+    site.now = max(a.published for a in arts) + timedelta(days=30)     # nothing from the last 48 hours
+    assert any(a.indexable for a in arts)
+    assert build.news_sitemap(site).count("<url>") == 1
+
+
+def test_article_tags_become_keywords(tmp_path, monkeypatch):
+    cfg = json.loads((ROOT / "site" / "config.json").read_text(encoding="utf-8"))
+    arts = build.load_articles(ROOT / "content" / "articles")
+    a = next(x for x in arts if x.indexable)
+    a.tags = ["Bundesrat Visa Russland", "Schengen <b>"]
+    html = build.Site(cfg, arts).article_page(a, [])
+    assert '"keywords": "Bundesrat Visa Russland, Schengen <b>"' in html.replace("<\\/", "</") or "Bundesrat Visa Russland, Schengen" in html
+    assert 'name="news_keywords" content="Bundesrat Visa Russland, Schengen &lt;b&gt;, ' + a.category in html
+    assert f"{a.category} Schweiz" in html
+    assert "Themen:" in html and "<span class='tag'>Schengen &lt;b&gt;</span>" in html
+    a.tags = []
+    assert "Themen:" not in build.Site(cfg, arts).article_page(a, [])
