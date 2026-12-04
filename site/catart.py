@@ -26,7 +26,10 @@ ART = {
     "Gesundheit": ("#0a8f8f", "#044848",
                    '<path d="M40 16h20v24h24v20H60v24H40V60H16V40h24z"/>'),
 }
-DEFAULT = ("#e30613", "#6b0309", '<path d="M42 18h16v24h24v16H58v24H42V58H18V42h24z"/>')
+# default = the Daily Swiss News logo (mountains + signal arcs), not the Swiss cross (Lana, 4.12.2026)
+DEFAULT = ("#d52b1e", "#6b0309", '<g transform="translate(2 6) scale(.88)"><path d="M10 80 37 40 51 58 62 45 89 80z"/><circle cx="67.5" cy="38" r="3.75"/>'
+           '<path d="M66 28.5a11 11 0 0 1 11 11M66.5 15a24 24 0 0 1 24 24" fill="none" stroke="#fff" '
+           'stroke-width="5.4" stroke-linecap="round"/></g>')
 
 
 def svg(category: str, slug: str) -> str:
