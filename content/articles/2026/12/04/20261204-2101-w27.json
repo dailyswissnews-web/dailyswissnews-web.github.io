@@ -38,5 +38,13 @@
     "alt": "Paradeplatz in Zürich",
     "credit": "Foto: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0",
     "symbolbild": true
-  }
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+      "alt": "Hauptgebäude der ETH Zürich",
+      "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+      "symbolbild": true
+    }
+  ]
 }
