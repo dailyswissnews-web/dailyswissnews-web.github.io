@@ -8,7 +8,7 @@ a{color:inherit}
 .top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .top .wrap:first-child{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-top:12px}
 .brand{font-weight:800;font-size:1.45rem;text-decoration:none;letter-spacing:-.01em}
-.flag{display:inline-grid;place-items:center;width:1.3em;height:1.3em;background:var(--red);color:#fff;border-radius:4px;margin-right:.35em;font-weight:900}
+.brand{display:inline-flex;align-items:center}.brand-logo{width:1.4em;height:1.4em;border-radius:5px;margin-right:.4em;display:block}
 .tagline{margin:0;color:var(--muted);font-size:.9rem}
 .cats{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
 .cats a{white-space:nowrap;text-decoration:none;padding:6px 10px;border-radius:999px;font-size:.92rem;font-weight:600}

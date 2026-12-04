@@ -25,10 +25,10 @@ from pathlib import Path
 
 API = "/api/v1"
 LATEST_N = 100
-THEME = "#e30613"
+THEME = "#d52b1e"
 
-PRECACHE = ["/", "/offline/", "/static/style.css", "/static/site.js", "/static/favicon.svg",
-            "/static/logo.png", "/static/app/icon-192.png", "/manifest.webmanifest"]
+PRECACHE = ["/", "/offline/", "/static/style.css", "/static/site.js", "/static/dsn-icon-48.png",
+            "/static/dsn-logo.png", "/static/app/dsn-192.png", "/manifest.webmanifest"]
 
 
 def safe_id(value: str) -> str:
@@ -40,7 +40,7 @@ def head_tags() -> str:
     """Tags for every page <head>: manifest, theme colour, iOS home-screen icon."""
     return (f'<link rel="manifest" href="/manifest.webmanifest">\n'
             f'<meta name="theme-color" content="{THEME}">\n'
-            '<link rel="apple-touch-icon" href="/static/app/apple-touch-icon.png">\n'
+            '<link rel="apple-touch-icon" href="/static/app/dsn-touch-180.png">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n'
             '<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Swiss News">\n'
@@ -55,7 +55,7 @@ def manifest(site) -> dict:
         if c in used and len(shortcuts) < 4:
             from build import slugify
             shortcuts.append({"name": c, "short_name": c, "url": f"/kategorie/{slugify(c)}/?source=app",
-                              "icons": [{"src": "/static/app/icon-192.png", "sizes": "192x192"}]})
+                              "icons": [{"src": "/static/app/dsn-192.png", "sizes": "192x192"}]})
     return {
         "id": "/?source=app",
         "name": cfg["site_name"],
@@ -71,9 +71,9 @@ def manifest(site) -> dict:
         "theme_color": THEME,
         "categories": ["news"],
         "icons": [
-            {"src": "/static/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": "/static/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": "/static/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png",
+            {"src": "/static/app/dsn-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/static/app/dsn-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/static/app/dsn-maskable-512.png", "sizes": "512x512", "type": "image/png",
              "purpose": "maskable"},
         ],
         "shortcuts": shortcuts,
@@ -213,8 +213,8 @@ self.addEventListener("push", (ev) => {
   const title = d.title || "Daily Swiss News";
   const opts = {
     body: d.body || "",
-    icon: "/static/app/icon-192.png",
-    badge: "/static/app/icon-192.png",
+    icon: "/static/app/dsn-192.png",
+    badge: "/static/app/dsn-192.png",
     data: { url: d.url || "/" },
     tag: d.tag || undefined,
   };
