@@ -466,6 +466,9 @@ class Site:
                           "logo": {"@type": "ImageObject", "url": self.url("/static/logo.png")}},
             "isBasedOn": [s["url"] for s in a.sources if s.get("url")],
         }
+        tags = [t for t in (str(x).strip() for x in a.tags) if t][:8]
+        if tags:
+            ld["keywords"] = ", ".join(tags)
         if a.image and a.image.get("url"):
             ld["image"] = [a.image["url"]]
         crumbs = {
@@ -479,7 +482,9 @@ class Site:
                 + "</script>\n<script type=\"application/ld+json\">"
                 + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
                 + f'<meta property="article:published_time" content="{a.published.isoformat()}">\n'
-                + f'<meta property="article:section" content="{e(a.category)}">')
+                + f'<meta property="article:section" content="{e(a.category)}">'
+                + (f'\n<meta name="news_keywords" content="{e(", ".join(tags))}">'
+                   + "".join(f'\n<meta property="article:tag" content="{e(t)}">' for t in tags) if tags else ""))
 
         body = f"""<div class="cols">
 <article class="story">
@@ -493,6 +498,7 @@ class Site:
 <div class="text">{"".join(paras)}</div>
 {meaning}
 {sources}
+{('<p class="tags"><span>Themen:</span> ' + " ".join(f"<span class='tag'>{e(t)}</span>" for t in tags) + "</p>") if tags else ""}
 <p class="note">Dieser Beitrag wurde mit Unterstützung automatisierter Werkzeuge {"aus mehreren Quellen" if len(a.sources) > 1 else "aus einer offiziellen Quelle"} zusammengefasst und geprüft. <a href="/redaktion/">So arbeiten wir</a>.</p>
 {self.follow_box()}
 {self.ads.slot("bottom")}

@@ -109,3 +109,5 @@ main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .rubriken h2{font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 /* category artwork is never cropped (its text was cut on phones) */
 .card .thumb img[src$=".svg"],.latest img[src$=".svg"]{aspect-ratio:16/9 !important;object-fit:contain;background:transparent}
+
+.tags{font-size:.85rem;color:var(--muted);margin:1rem 0 0}.tags .tag{display:inline-block;border:1px solid var(--line,#8884);border-radius:999px;padding:.1rem .6rem;margin:.15rem .2rem .15rem 0}
