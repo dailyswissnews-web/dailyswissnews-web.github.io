@@ -6,6 +6,6 @@
     "production": { "autoIncrement": false }
   },
   "submit": {
-    "production": { "ios": { "ascAppId": "" } }
+    "production": { "ios": { "ascAppId": "6842919928" } }
   }
 }

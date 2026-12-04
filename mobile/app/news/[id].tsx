@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Stack, useLocalSearchParams } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
+import { Linking } from "react-native";
 import { FullItem, article, fmtDate } from "../../src/api";
 import { AdBanner } from "../../src/ads";
 import { RED } from "../../src/config";
@@ -33,7 +33,7 @@ export default function ArticleScreen() {
       </View>
     );
   }
-  const open = (url: string) => WebBrowser.openBrowserAsync(url);
+  const open = (url: string) => Linking.openURL(url); // Safari, not an in-app browser
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={st.wrap}>
       {header}

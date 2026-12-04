@@ -1,6 +1,6 @@
 import { Linking, Pressable, ScrollView, Text } from "react-native";
 import Constants from "expo-constants";
-import * as WebBrowser from "expo-web-browser";
+
 import { showPrivacyOptions } from "../../src/ads";
 import { CONTACT, SITE } from "../../src/config";
 import { FollowBox, s, useTheme } from "../../src/ui";
@@ -8,13 +8,13 @@ import { FollowBox, s, useTheme } from "../../src/ui";
 export default function Info() {
   const t = useTheme();
   const rows: [string, () => void][] = [
-    ["Über uns", () => WebBrowser.openBrowserAsync(`${SITE}/ueber-uns/`)],
-    ["Redaktionelle Grundsätze", () => WebBrowser.openBrowserAsync(`${SITE}/redaktion/`)],
+    ["Über uns", () => Linking.openURL(`${SITE}/ueber-uns/`)],
+    ["Redaktionelle Grundsätze", () => Linking.openURL(`${SITE}/redaktion/`)],
     ["Kontakt", () => Linking.openURL(`mailto:${CONTACT}`)],
-    ["Impressum", () => WebBrowser.openBrowserAsync(`${SITE}/impressum/`)],
-    ["Datenschutz", () => WebBrowser.openBrowserAsync(`${SITE}/datenschutz.html`)],
+    ["Impressum", () => Linking.openURL(`${SITE}/impressum/`)],
+    ["Datenschutz", () => Linking.openURL(`${SITE}/datenschutz.html`)],
     ["Datenschutz-Einstellungen (Werbung)", () => { showPrivacyOptions(); }],
-    ["Website öffnen", () => WebBrowser.openBrowserAsync(SITE)],
+    ["Website öffnen", () => Linking.openURL(SITE)],
   ];
   return (
     <ScrollView style={{ backgroundColor: t.bg }}>
