@@ -187,7 +187,8 @@ def test_article_tags_become_keywords(tmp_path, monkeypatch):
     a.tags = ["Bundesrat Visa Russland", "Schengen <b>"]
     html = build.Site(cfg, arts).article_page(a, [])
     assert '"keywords": "Bundesrat Visa Russland, Schengen <b>"' in html.replace("<\\/", "</") or "Bundesrat Visa Russland, Schengen" in html
-    assert 'name="news_keywords" content="Bundesrat Visa Russland, Schengen &lt;b&gt;"' in html
+    assert 'name="news_keywords" content="Bundesrat Visa Russland, Schengen &lt;b&gt;, ' + a.category in html
+    assert f"{a.category} Schweiz" in html
     assert "Themen:" in html and "<span class='tag'>Schengen &lt;b&gt;</span>" in html
     a.tags = []
     assert "Themen:" not in build.Site(cfg, arts).article_page(a, [])

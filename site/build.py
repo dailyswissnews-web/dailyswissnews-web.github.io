@@ -467,8 +467,12 @@ class Site:
             "isBasedOn": [s["url"] for s in a.sources if s.get("url")],
         }
         tags = [t for t in (str(x).strip() for x in a.tags) if t][:8]
-        if tags:
-            ld["keywords"] = ", ".join(tags)
+        # same set as the YouTube uploads: story terms, category, "<Kategorie> Schweiz", region
+        meta_kw = list(tags)
+        for extra in (a.category, f"{a.category} Schweiz", a.region, f"{a.region} News" if a.region else ""):
+            if extra and extra.lower() not in {k.lower() for k in meta_kw}:
+                meta_kw.append(extra)
+        ld["keywords"] = ", ".join(meta_kw)
         if a.image and a.image.get("url"):
             ld["image"] = [a.image["url"]]
         crumbs = {
@@ -483,8 +487,8 @@ class Site:
                 + json.dumps(crumbs, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
                 + f'<meta property="article:published_time" content="{a.published.isoformat()}">\n'
                 + f'<meta property="article:section" content="{e(a.category)}">'
-                + (f'\n<meta name="news_keywords" content="{e(", ".join(tags))}">'
-                   + "".join(f'\n<meta property="article:tag" content="{e(t)}">' for t in tags) if tags else ""))
+                + f'\n<meta name="news_keywords" content="{e(", ".join(meta_kw))}">'
+                + "".join(f'\n<meta property="article:tag" content="{e(t)}">' for t in tags))
 
         body = f"""<div class="cols">
 <article class="story">
