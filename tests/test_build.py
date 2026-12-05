@@ -290,3 +290,18 @@ def test_sport_always_in_menu(tmp_path, monkeypatch):
     out = make(tmp_path, monkeypatch)
     assert 'href="/kategorie/sport/"' in (out / "index.html").read_text()
     assert (out / "kategorie/sport/index.html").exists()
+
+
+def test_region_category_is_shown_under_gesellschaft(tmp_path, monkeypatch):
+    import shutil
+    fx = tmp_path / "content"
+    shutil.copytree(ROOT / "tests" / "fixtures", fx)
+    rec = json.loads((fx / "sample.json").read_text())
+    (fx / "sample.json").write_text(json.dumps(dict(rec, category="Region"), ensure_ascii=False))
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    arts = build.load_articles(fx)
+    assert [a.category for a in arts] == ["Gesellschaft"]
+    build.build(cfg, arts)
+    assert not (tmp_path / "_site" / "kategorie" / "region").exists()
+    assert ">Region<" not in (tmp_path / "_site" / "index.html").read_text()

@@ -129,6 +129,10 @@ def asset_version(name: str) -> str:
         return "0"
 
 
+# Lana 5.12.2026: no region split – an article filed under "Region" is shown under Gesellschaft
+CATEGORY_ALIAS = {"Region": "Gesellschaft"}
+
+
 REQUIRED = ("id", "title", "summary", "body", "category", "published", "sources")
 
 
@@ -190,7 +194,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             title=raw["title"].strip(),
             summary=raw["summary"].strip(),
             body=body,
-            category=raw["category"].strip(),
+            category=CATEGORY_ALIAS.get(raw["category"].strip(), raw["category"].strip()),
             published=parse_dt(raw["published"]),
             updated=parse_dt(raw["updated"]) if raw.get("updated") else None,
             sources=raw["sources"],
