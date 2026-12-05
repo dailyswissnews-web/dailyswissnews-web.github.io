@@ -282,3 +282,21 @@ def test_region_pages(tmp_path, monkeypatch):
     assert not (out / "region/bern").exists()
     assert "/region/zuerich/" in (out / "sitemap.xml").read_text()
     assert 'href="/region/zuerich/"' in (out / "index.html").read_text()
+
+
+def test_official_video_block(tmp_path, monkeypatch):
+    import shutil
+    fx = tmp_path / "content"
+    shutil.copytree(ROOT / "tests" / "fixtures", fx)
+    aid = json.loads((fx / "sample.json").read_text())["id"]
+    (fx / "videos").mkdir()
+    (fx / "videos" / f"{aid}.official.json").write_text(
+        '{"youtube": "BBBBBBBBBBB", "channel": "ETH Zürich", "title": "Arbosat"}')
+    (fx / "videos" / "x.official.json").write_text('{"youtube": "BBBBBBBBBBB"}')          # no channel: ignored
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    arts = build.load_articles(fx)
+    assert len(arts) == 1
+    build.build(cfg, arts)
+    page = (tmp_path / "_site" / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
+    assert "Video: ETH Zürich" in page and 'data-yt="BBBBBBBBBBB"' in page and "<iframe" not in page

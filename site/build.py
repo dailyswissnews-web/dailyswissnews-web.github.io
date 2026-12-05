@@ -97,6 +97,7 @@ class Article:
     key_points: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
     images: list[dict] = field(default_factory=list)   # further licensed photos, shown inside the text
+    official_video: dict | None = None   # an authority's own video from the official release (YouTube player)
     youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
 
     @property
@@ -134,6 +135,22 @@ REQUIRED = ("id", "title", "summary", "body", "category", "published", "sources"
 YOUTUBE_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 
 
+def load_official_videos(content_dir: Path = CONTENT_DIR) -> dict[str, dict]:
+    """Article id -> {"youtube", "channel", "title"}: an official institution's own video, linked from the
+    story's official release (the bot checked the channel against an approved list). Side file
+    'videos/<article id>.official.json'."""
+    out: dict[str, dict] = {}
+    for f in sorted(content_dir.rglob("*.official.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(d, dict) and YOUTUBE_ID.fullmatch(str(d.get("youtube") or "")) and d.get("channel"):
+            out[f.name[:-len(".official.json")]] = {"youtube": d["youtube"], "channel": str(d["channel"])[:80],
+                                                    "title": str(d.get("title") or "")[:150]}
+    return out
+
+
 def load_videos(content_dir: Path = CONTENT_DIR) -> dict[str, str]:
     """Article id -> YouTube video id. The bot writes 'videos/<article id>.video.json' ({"youtube": "<id>"}) after
     the video of an article is online. A side file, so the article JSON (and its photo) is never rewritten."""
@@ -152,8 +169,9 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
     articles: list[Article] = []
     seen_paths: set[str] = set()
     videos = load_videos(content_dir)
+    official = load_official_videos(content_dir)
     for f in sorted(content_dir.rglob("*.json")):
-        if f.name.endswith(".video.json"):
+        if f.name.endswith((".video.json", ".official.json")):
             continue        # side file of an article (see load_videos), not an article
         try:
             raw = json.loads(f.read_text(encoding="utf-8"))
@@ -185,6 +203,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             tags=raw.get("tags") or [],
             key_points=[str(x).strip() for x in raw.get("key_points") or [] if str(x).strip()],
             youtube=videos.get(str(raw["id"]), ""),
+            official_video=official.get(str(raw["id"])),
             images=[x for x in (raw.get("images") or []) if isinstance(x, dict)
                     and str(x.get("url") or "").startswith("https://") and x.get("credit")][:3],
         )
@@ -531,6 +550,15 @@ class Site:
                      f'YouTube (Google) übertragen. <a href="/datenschutz.html#video">Mehr dazu</a> · '
                      f'<a href="https://www.youtube.com/watch?v={e(a.youtube)}" rel="noopener" target="_blank">'
                      f'Auf YouTube ansehen</a></p></section>')
+
+        if a.official_video:
+            ov = a.official_video
+            video += (f'<section class="video"><h2>Video: {e(ov["channel"])}</h2>'
+                      f'<div class="yt yt-wide" data-yt="{e(ov["youtube"])}"><a class="yt-play" rel="noopener" '
+                      f'target="_blank" href="https://www.youtube.com/watch?v={e(ov["youtube"])}">▶ Video abspielen</a></div>'
+                      f'<p class="yt-note">{e(ov["title"])} – Video von {e(ov["channel"])} auf YouTube, verlinkt in der '
+                      f'offiziellen Mitteilung. Mit dem Klick wird es von YouTube geladen. '
+                      f'<a href="/datenschutz.html#video">Mehr dazu</a></p></section>')
 
         keypts = ('<aside class="keypoints"><h2>Das Wichtigste in Kürze</h2><ul>'
                   + "".join(f"<li>{e(k)}</li>" for k in a.key_points) + "</ul></aside>") if a.key_points else ""
