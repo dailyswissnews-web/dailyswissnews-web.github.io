@@ -1,0 +1,48 @@
+{
+  "id": "20261205-1131-w38",
+  "title": "Verkehrsunfälle in Bern und Freiburg: Kollisionen auf Autobahn und Radweg",
+  "summary": "Am 3. Dezember 2026 kam es zu einem Velounfall in Bern sowie zu einer folgenschweren Falschfahrt auf der Autobahn A1 zwischen Estavayer-le-Lac und Payerne.",
+  "body": [
+    "Am 4. Dezember 2026 wurden Informationen zu zwei separaten Verkehrsunfällen in den Kantonen Bern und Freiburg veröffentlicht. Am Donnerstagmorgen ereignete sich in Bern ein Velounfall zwischen zwei Velofahrenden. Bei diesem Vorfall in der Stadt Bern wurde ein Mann verletzt.",
+    "Ein weiterer schwerer Vorfall ereignete sich am Donnerstag, 3. Dezember 2026, auf der Autobahn A1. Eine 58-jährige Frau fuhr als Falschfahrerin auf dem Autobahnabschnitt zwischen Estavayer-le-Lac und Payerne. Auf dem Gemeindegebiet von Cugy kam es zu einer Kollision zwischen ihrem Fahrzeug und einem 36-jährigen Autofahrer.",
+    "Nach dem Zusammenstoss war die 58-jährige Frau in ihrem Fahrzeug eingeklemmt. Die Feuerwehr musste ausrücken, um die Frau aus dem Wrack zu befreien. Der 36-jährige Autofahrer erlitt bei der Kollision leichte Verletzungen.",
+    "Die Unfallstelle auf der Autobahn A1 war infolge der Rettungs- und Bergungsarbeiten für eine Dauer von rund eineinhalb Stunden gesperrt. Die Behörden gaben diese Details zu den Ereignissen am 4. Dezember 2026 bekannt.",
+    "Die Vorfälle zeigen die unterschiedlichen Gefahren im Strassenverkehr auf, die sowohl innerorts als auch auf Autobahnen auftreten können. Während in Bern die Beteiligten auf dem Velo verunfallten, erforderte der Vorfall auf der Autobahn A1 einen grösseren Einsatz von Rettungskräften zur Befreiung einer eingeklemmten Person."
+  ],
+  "key_points": [
+    "Velounfall mit einem verletzten Mann in Bern am Donnerstagmorgen.",
+    "Falschfahrt einer 58-jährigen Frau auf der Autobahn A1 am 3. Dezember 2026.",
+    "Kollision der Falschfahrerin mit einem 36-jährigen Autofahrer in Cugy.",
+    "Feuerwehr befreite die eingeklemmte Frau aus ihrem Fahrzeug.",
+    "Autobahnabschnitt war für rund eineinhalb Stunden gesperrt."
+  ],
+  "what_it_means": "Die Vorfälle verdeutlichen die Risiken im Strassenverkehr, insbesondere durch Falschfahrten auf Autobahnen, die zu schweren Kollisionen und längeren Sperrungen führen können.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-05T11:31:18+01:00",
+  "sources": [
+    {
+      "name": "Kanton Bern",
+      "url": "https://www.api.news.apps.be.ch/api/atom/news/fd694fcd-7f57-45e5-9164-54245f7fe5a3"
+    },
+    {
+      "name": "Kanton Freiburg",
+      "url": "https://www.fr.ch/de/sjsd/pol/news/falschfahrerin-auf-der-a1-zwei-personen-verletzt-zeugenaufruf"
+    }
+  ],
+  "tags": [
+    "Autobahn A1",
+    "Falschfahrerin",
+    "Cugy",
+    "Estavayer-le-Lac",
+    "Payerne",
+    "Velounfall"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-7642285.jpg",
+    "alt": "Verkehrsunfälle in Bern und Freiburg: Kollisionen auf Autobahn und Radweg",
+    "credit": "Foto: MarcinZ83 / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261205-1131-w38.jpg"
+}
