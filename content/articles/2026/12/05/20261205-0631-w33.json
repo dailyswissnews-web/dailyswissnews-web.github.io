@@ -1,0 +1,44 @@
+{
+  "id": "20261205-0631-w33",
+  "title": "ETH-Experiment Arbosat: Schweizer Holz als Material für Satelliten im Weltraum",
+  "summary": "Das ETH-Projekt Arbosat untersucht, ob verdichtetes Schweizer Holz als nachhaltige Alternative zu Aluminium in Satelliten dienen kann. Die Proben befinden sich nun für einen Test an der Aussenseite der ISS.",
+  "body": [
+    "Das ETH-Experiment Arbosat testet verdichtetes Schweizer Holz an der Aussenseite der Internationalen Raumstation ISS. Die entsprechende Mitteilung zu diesem Forschungsprojekt wurde am 30. November 2026 veröffentlicht.",
+    "Der Start des Experiments erfolgte am 29. November um 16.47 Uhr Schweizer Zeit in Cape Canaveral. Die Fracht gelangte mit einer Versorgungsmission der Nasa an Bord des Frachters Cygnus XL in den Weltraum.",
+    "Das für den Test verwendete Holz wurde vom ETH-Spin-off Swiss Wood Solutions entwickelt. Um die mechanischen Eigenschaften des Materials zu verbessern, wurde das Holz in einem speziellen Verfahren verdichtet.",
+    "Zudem wurde das Holz so behandelt, dass es im Vakuum keine Gase freisetzt. Diese Eigenschaft ist entscheidend für den Einsatz in der Umgebung ausserhalb der Erdatmosphäre.",
+    "Das Ziel des Experiments ist es, Aluminium als tragendes Material in Satelliten durch Holz zu ersetzen. Die technische Leitung des Projekts liegt bei Michael Gschweitl und Deborah Müller.",
+    "Die Holzproben verbleiben nun sechs Monate lang an der Aussenseite der ISS, um den Bedingungen im Weltraum ausgesetzt zu sein. Die Rückkehr der Proben zur Erde ist für den Sommer 2027 vorgesehen."
+  ],
+  "key_points": [
+    "Das ETH-Experiment Arbosat testet verdichtetes Holz als Satellitenmaterial.",
+    "Die Proben befinden sich für sechs Monate an der Aussenseite der ISS.",
+    "Das Holz soll Aluminium als tragendes Material in Satelliten ersetzen.",
+    "Die Rückkehr der Proben zur Erde ist für den Sommer 2027 geplant."
+  ],
+  "what_it_means": "Das Projekt könnte den Bau von Satelliten nachhaltiger gestalten, indem herkömmliche Metalle wie Aluminium durch speziell behandeltes Holz ersetzt werden.",
+  "category": "Wetter",
+  "region": "",
+  "published": "2026-12-05T06:31:16+01:00",
+  "sources": [
+    {
+      "name": "ETH",
+      "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2026/11/schweizer-holz-fliegt-sechs-monate-lang-durchs-all.html"
+    }
+  ],
+  "tags": [
+    "ETH",
+    "Arbosat",
+    "ISS",
+    "Satelliten",
+    "Schweizer Holz",
+    "Swiss Wood Solutions"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+    "alt": "ETH-Experiment Arbosat: Schweizer Holz als Material für Satelliten im Weltraum",
+    "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261205-0631-w33.jpg"
+}
