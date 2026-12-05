@@ -36,7 +36,8 @@
       [
         "onesignal-expo-plugin",
         {
-          "mode": "production"
+          "mode": "production",
+          "disableNSE": true
         }
       ],
       "expo-router",
