@@ -84,7 +84,7 @@ def test_kontakt_newsletter_and_menu(tmp_path, monkeypatch):
     assert (out / "kontakt" / "index.html").exists() and 'href="/kontakt/"' in home
     assert "startet in Kürze" not in home and 'href="/newsletter/"' not in home   # no form yet
     assert "/newsletter/" not in (out / "sitemap.xml").read_text()
-    assert 'href="/kategorie/verkehr/"' in home and 'href="/kategorie/sport/"' not in home
+    assert 'href="/kategorie/verkehr/"' in home and 'href="/kategorie/wetter/"' not in home   # Sport: always_in_menu
     assert '<meta name="google-site-verification" content="lWcQakJCf1vj5NQHa_LxfgfLW2HE9uFqrdurahZiCQM">' in home
 
 
@@ -261,32 +261,6 @@ def test_further_photos_inside_the_text(tmp_path, monkeypatch):
     assert page.index("Absatz 4") < page.index("d.jpg") < page.index("Absatz 5")
 
 
-def test_region_pages(tmp_path, monkeypatch):
-    """Region pages: an article counts for a region when its title/summary/region names a place of it
-    (whole words: 'Bernina' is not Bern). Indexable regions go into the sitemap; regions without articles
-    get no page."""
-    import shutil
-    fx = tmp_path / "content"
-    shutil.copytree(ROOT / "tests" / "fixtures", fx)
-    rec = json.loads((fx / "sample.json").read_text())
-    rec["title"] = "Winterthur: Neue Fahrplanregel ab Dezember"
-    rec["body"] = ["Wort " * 130]
-    (fx / "sample.json").write_text(json.dumps(rec, ensure_ascii=False))
-    (fx / "b.json").write_text(json.dumps(dict(rec, id="b2", title="Bernina-Express fährt wieder",
-                                               summary="Kurz.", slug="bernina", region=""), ensure_ascii=False))
-    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
-    cfg = json.loads((ROOT / "site" / "config.json").read_text())
-    arts = build.load_articles(fx)
-    assert {a.id: build.region_of(a) for a in arts}["b2"] == []
-    build.build(cfg, arts)
-    out = tmp_path / "_site"
-    page = (out / "region/zuerich/index.html").read_text()
-    assert "Winterthur: Neue Fahrplanregel" in page and "Bernina" not in page
-    assert not (out / "region/bern").exists()
-    assert "/region/zuerich/" in (out / "sitemap.xml").read_text()
-    assert 'href="/region/zuerich/"' in (out / "index.html").read_text()
-
-
 def test_official_video_block(tmp_path, monkeypatch):
     import shutil
     fx = tmp_path / "content"
@@ -303,3 +277,16 @@ def test_official_video_block(tmp_path, monkeypatch):
     build.build(cfg, arts)
     page = (tmp_path / "_site" / "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html").read_text()
     assert "Video: ETH Zürich" in page and 'data-yt="BBBBBBBBBBB"' in page and "<iframe" not in page
+
+
+def test_no_region_pages(tmp_path, monkeypatch):
+    """Lana 5.12.2026: no region pages (Zürich, Tessin …) – only the categories."""
+    out = make(tmp_path, monkeypatch)
+    assert not (out / "region").exists()
+    assert "/region/" not in (out / "sitemap.xml").read_text() and "/region/" not in (out / "index.html").read_text()
+
+
+def test_sport_always_in_menu(tmp_path, monkeypatch):
+    out = make(tmp_path, monkeypatch)
+    assert 'href="/kategorie/sport/"' in (out / "index.html").read_text()
+    assert (out / "kategorie/sport/index.html").exists()

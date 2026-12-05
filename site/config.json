@@ -55,5 +55,8 @@
     "url": ""
   },
   "per_page": 30,
-  "google_site_verification": "lWcQakJCf1vj5NQHa_LxfgfLW2HE9uFqrdurahZiCQM"
+  "google_site_verification": "lWcQakJCf1vj5NQHa_LxfgfLW2HE9uFqrdurahZiCQM",
+  "always_in_menu": [
+    "Sport"
+  ]
 }
