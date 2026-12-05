@@ -124,6 +124,8 @@ def test_social_card_from_the_bot_is_used_for_link_previews(tmp_path, monkeypatc
     content = tmp_path / "content"
     (content / "cards").mkdir(parents=True)
     (content / "cards" / "20261203-1355-w7.jpg").write_bytes(b"\xff\xd8jpg")
+    (content / "photos").mkdir()
+    (content / "photos" / "pixabay-123.jpg").write_bytes(b"\xff\xd8pix")
     raw = {"id": "20261203-1355-w7", "title": "Nationalrat lehnt Bundesbudget ab", "summary": "Kurz.",
            "body": ["Absatz eins.", "Absatz zwei."], "category": "Politik", "published": "2026-12-03T13:55:00+01:00",
            "sources": [{"name": "SRF", "url": "https://www.srf.ch/a"}], "og_image": "cards/20261203-1355-w7.jpg"}
@@ -137,6 +139,7 @@ def test_social_card_from_the_bot_is_used_for_link_previews(tmp_path, monkeypatc
     build.build(cfg, build.load_articles(content))
     out = tmp_path / "_site"
     assert (out / "cards" / "20261203-1355-w7.jpg").read_bytes() == b"\xff\xd8jpg"
+    assert (out / "photos" / "pixabay-123.jpg").read_bytes() == b"\xff\xd8pix"   # self-hosted free photo
     html = (out / "news/2026/12/03/nationalrat-lehnt-bundesbudget-ab/index.html").read_text()
     card = "https://dailyswissnews.ch/cards/20261203-1355-w7.jpg"
     assert f'<meta property="og:image" content="{card}">' in html
