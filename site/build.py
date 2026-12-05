@@ -227,6 +227,38 @@ class Ads:
 
 # ---------------------------------------------------------------- layout
 
+# Region pages (SEO, Lana 4./5.12.2026): an article belongs to a region when its region field or its title /
+# summary names the canton or one of its main places (whole words only).
+REGIONS = [
+    ("Zürich", ["Zürich", "Winterthur", "Uster", "Dübendorf", "Dietikon", "Kloten", "Wädenswil"]),
+    ("Bern", ["Bern", "Biel", "Thun", "Köniz", "Burgdorf", "Langenthal", "Interlaken", "Emmental", "Oberaargau"]),
+    ("Basel", ["Basel", "Basel-Stadt", "Basel-Landschaft", "Baselland", "Liestal", "Allschwil", "Riehen"]),
+    ("Luzern", ["Luzern", "Kriens", "Emmen", "Sursee"]),
+    ("St. Gallen", ["St. Gallen", "St.Gallen", "Rapperswil-Jona", "Wil", "Gossau", "Rorschach", "Widnau"]),
+    ("Aargau", ["Aargau", "Aarau", "Baden", "Wettingen", "Brugg", "Zofingen"]),
+    ("Zentralschweiz", ["Zug", "Schwyz", "Uri", "Obwalden", "Nidwalden", "Altdorf", "Stans", "Sarnen"]),
+    ("Ostschweiz", ["Thurgau", "Frauenfeld", "Kreuzlingen", "Schaffhausen", "Appenzell", "Herisau", "Glarus"]),
+    ("Graubünden", ["Graubünden", "Chur", "Davos", "St. Moritz", "Engadin"]),
+    ("Solothurn", ["Solothurn", "Olten", "Grenchen"]),
+    ("Westschweiz", ["Genf", "Lausanne", "Waadt", "Freiburg", "Fribourg", "Bulle", "Neuenburg", "Wallis", "Sitten",
+                     "Jura", "Delsberg", "Montreux"]),
+    ("Tessin", ["Tessin", "Lugano", "Bellinzona", "Locarno", "Mendrisio", "Tenero"]),
+]
+
+
+def region_of(a: "Article") -> list[str]:
+    text = f"{a.region} {a.title} {a.summary}"
+    # institutions named after a city are not news from that region ("ETH Zürich" research about Zug)
+    text = re.sub(r"\b(?:ETH|Universität|Uni|Hochschule|Fachhochschule|Zürcher Hochschule|Kantonsspital|"
+                  r"Universitätsspital|Inselspital|Flughafen)\s+(?:Zürich|Bern|Basel|Luzern|St\.\s?Gallen|Genf|"
+                  r"Lausanne|Freiburg|Lugano)\b", " ", text)
+    out = []
+    for name, places in REGIONS:
+        if any(re.search(r"(?<![\wÀ-ÿ-])" + re.escape(p) + r"(?![\wÀ-ÿ-])", text) for p in places):
+            out.append(name)
+    return out
+
+
 class Site:
     def __init__(self, cfg: dict, articles: list[Article]):
         self.cfg = cfg
@@ -276,6 +308,13 @@ class Site:
         """'10:25' for today's articles, '2.12.' for older ones (pages are rebuilt with every new article)."""
         local, today = dt.astimezone(ZURICH), self.now.astimezone(ZURICH)
         return f"{local:%H:%M}" if local.date() == today.date() else f"{local.day}.{local.month}."
+
+    def regionen(self) -> str:
+        used = [n for n, _ in REGIONS if any(n in region_of(a) for a in self.articles)]
+        if not used:
+            return ""
+        lis = "".join(f'<li><a href="/region/{slugify(n)}/">{e(n)}</a></li>' for n in used)
+        return f'<section class="rubriken"><h2>Regionen</h2><ul>{lis}</ul></section>'
 
     def rubriken(self) -> str:
         used = [c for c in self.categories if any(a.category == c for a in self.articles)]
@@ -767,7 +806,7 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
                     f'<h1 class="{"sr" if prefix == "/" else ""}">{e(title)}</h1>'
                     f'{content}{site.pager(prefix, n, pages)}</section>'
                     f'<aside class="side">{site.ads.slot("sidebar")}{site.newsletter_box() if chunk else ""}'
-                    f'{site.rubriken()}{site.follow_box() if chunk else ""}</aside></div>')
+                    f'{site.rubriken()}{site.regionen()}{site.follow_box() if chunk else ""}</aside></div>')
             t = title if n == 1 else f"{title} – Seite {n}"
             # thin pages (empty category, page beyond the end) stay out of Google (AdSense quality)
             thin = prefix != "/" and not any(a.indexable for a in items)
@@ -782,6 +821,12 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
         items = [a for a in articles if a.category == c]
         paginate(items, f"/kategorie/{s}/", f"{c}: Schweizer News",
                  f"Aktuelle Schweizer News aus dem Bereich {c} – kurz erklärt, mit Quellen.", s)
+
+    for name, _ in REGIONS:
+        items = [a for a in articles if name in region_of(a)]
+        if items:
+            paginate(items, f"/region/{slugify(name)}/", f"{name}: News aus der Region",
+                     f"Aktuelle News aus der Region {name} – geprüft, mit Quellen.", "")
 
     for a in articles:
         related = [r for r in articles if r.category == a.category and r is not a][:5]
@@ -818,6 +863,8 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
         static_paths.append("/newsletter/")
     static_paths += [f"/kategorie/{slugify(c)}/" for c in site.categories
                      if any(a.indexable and a.category == c for a in articles)]
+    static_paths += [f"/region/{slugify(n)}/" for n, _ in REGIONS
+                     if any(a.indexable and n in region_of(a) for a in articles)]
     (OUT_DIR / "sitemap.xml").write_text(sitemap(site, static_paths), encoding="utf-8")
     (OUT_DIR / "news-sitemap.xml").write_text(news_sitemap(site), encoding="utf-8")
     (OUT_DIR / "feed.xml").write_text(rss(site), encoding="utf-8")

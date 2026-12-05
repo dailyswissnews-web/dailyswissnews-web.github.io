@@ -256,3 +256,29 @@ def test_further_photos_inside_the_text(tmp_path, monkeypatch):
     assert "insecure.example" not in page and "c.jpg" not in page
     assert page.index("Absatz 2") < page.index("a.jpg") < page.index("Absatz 3")
     assert page.index("Absatz 4") < page.index("d.jpg") < page.index("Absatz 5")
+
+
+def test_region_pages(tmp_path, monkeypatch):
+    """Region pages: an article counts for a region when its title/summary/region names a place of it
+    (whole words: 'Bernina' is not Bern). Indexable regions go into the sitemap; regions without articles
+    get no page."""
+    import shutil
+    fx = tmp_path / "content"
+    shutil.copytree(ROOT / "tests" / "fixtures", fx)
+    rec = json.loads((fx / "sample.json").read_text())
+    rec["title"] = "Winterthur: Neue Fahrplanregel ab Dezember"
+    rec["body"] = ["Wort " * 130]
+    (fx / "sample.json").write_text(json.dumps(rec, ensure_ascii=False))
+    (fx / "b.json").write_text(json.dumps(dict(rec, id="b2", title="Bernina-Express fährt wieder",
+                                               summary="Kurz.", slug="bernina", region=""), ensure_ascii=False))
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    arts = build.load_articles(fx)
+    assert {a.id: build.region_of(a) for a in arts}["b2"] == []
+    build.build(cfg, arts)
+    out = tmp_path / "_site"
+    page = (out / "region/zuerich/index.html").read_text()
+    assert "Winterthur: Neue Fahrplanregel" in page and "Bernina" not in page
+    assert not (out / "region/bern").exists()
+    assert "/region/zuerich/" in (out / "sitemap.xml").read_text()
+    assert 'href="/region/zuerich/"' in (out / "index.html").read_text()
