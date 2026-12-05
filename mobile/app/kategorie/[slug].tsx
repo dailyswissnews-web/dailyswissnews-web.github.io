@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { category } from "../../src/api";
+import { AdFrame } from "../../src/ads";
 import { Feed } from "../../src/ui";
 
 export default function CategoryScreen() {
@@ -9,7 +10,7 @@ export default function CategoryScreen() {
   return (
     <>
       <Stack.Screen options={{ title: name ? String(name) : "Rubrik" }} />
-      <Feed load={load} />
+      <AdFrame safeBottom><Feed load={load} /></AdFrame>
     </>
   );
 }

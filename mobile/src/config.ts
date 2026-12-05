@@ -14,9 +14,11 @@ export const SOCIAL: [string, string][] = [
 
 // AdMob ad unit ids (from Lana's AdMob account). Empty = no ads in release builds.
 // Development builds always use Google's official test ads.
+// Two fixed banners: one at the top and one at the bottom of news screens,
+// each with its own ad unit. No ads inside lists (AdMob placement rules).
 export const AD_UNITS = {
-  iosBanner: "ca-app-pub-1187254754388148/5319557974",
-  androidBanner: "",
+  iosTop: "ca-app-pub-1187254754388148/1066587815",
+  iosBottom: "ca-app-pub-1187254754388148/5319557974",
+  androidTop: "",
+  androidBottom: "",
 };
-// Show one small banner after every N news items in a list.
-export const AD_EVERY = 6;

@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { Linking } from "react-native";
 import { FullItem, article, fmtDate } from "../../src/api";
-import { AdBanner } from "../../src/ads";
+import { AdFrame } from "../../src/ads";
 import { RED } from "../../src/config";
 import { FollowBox, s as ui, useTheme } from "../../src/ui";
 
@@ -35,6 +35,7 @@ export default function ArticleScreen() {
   }
   const open = (url: string) => Linking.openURL(url); // Safari, not an in-app browser
   return (
+    <AdFrame safeBottom>
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={st.wrap}>
       {header}
       {a.sponsored ? <Text style={st.ad}>Werbung – bezahlter Inhalt</Text> : null}
@@ -57,7 +58,6 @@ export default function ArticleScreen() {
           <Text style={[st.p, { color: t.ink, marginBottom: 0 }]}>{a.what_it_means}</Text>
         </View>
       ) : null}
-      <AdBanner inline />
       <Text style={[st.h2, { color: t.ink, marginTop: 16 }]}>Quellen</Text>
       {a.sources.map((src, i) => (
         <Text key={i} style={[st.src, { color: src.url ? RED : t.ink }]} onPress={src.url ? () => open(src.url) : undefined}>
@@ -71,6 +71,7 @@ export default function ArticleScreen() {
       <Pressable onPress={share} style={[ui.btn, { alignSelf: "flex-start", marginTop: 12 }]}><Text style={ui.btnText}>Beitrag teilen</Text></Pressable>
       <View style={{ marginHorizontal: -16 }}><FollowBox /></View>
     </ScrollView>
+    </AdFrame>
   );
 }
 

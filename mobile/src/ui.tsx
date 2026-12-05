@@ -3,8 +3,7 @@ import { ActivityIndicator, FlatList, Linking, Pressable, RefreshControl, StyleS
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { Item, fmtDate, itemKey } from "./api";
-import { AdBanner } from "./ads";
-import { AD_EVERY, CONTACT, RED, SOCIAL } from "./config";
+import { CONTACT, RED, SOCIAL } from "./config";
 
 export function useTheme() {
   const dark = useColorScheme() === "dark";
@@ -42,9 +41,9 @@ export function NewsCard({ item, lead }: { item: Item; lead?: boolean }) {
   );
 }
 
-type Row = { kind: "news"; item: Item; lead: boolean } | { kind: "ad"; key: string };
+type Row = { kind: "news"; item: Item; lead: boolean };
 
-/** News list with pull-to-refresh, offline notice and a small ad after every AD_EVERY items. */
+/** News list with pull-to-refresh and offline notice (banners are placed around it by AdFrame). */
 export function Feed({ load }: { load: () => Promise<{ data: { items: Item[] }; offline: boolean }> }) {
   const t = useTheme();
   const [items, setItems] = useState<Item[] | null>(null);
@@ -78,14 +77,13 @@ export function Feed({ load }: { load: () => Promise<{ data: { items: Item[] }; 
   const rows: Row[] = [];
   items.forEach((it, i) => {
     rows.push({ kind: "news", item: it, lead: i === 0 });
-    if (i > 0 && i % AD_EVERY === 0 && i < items.length - 1) rows.push({ kind: "ad", key: "ad-" + i });
   });
   return (
     <FlatList
       style={{ backgroundColor: t.bg }}
       data={rows}
-      keyExtractor={(r) => (r.kind === "ad" ? r.key : r.item.id)}
-      renderItem={({ item: r }) => (r.kind === "ad" ? <AdBanner inline /> : <NewsCard item={r.item} lead={r.lead} />)}
+      keyExtractor={(r) => r.item.id}
+      renderItem={({ item: r }) => <NewsCard item={r.item} lead={r.lead} />}
       ListHeaderComponent={offline ? <Text style={[s.offline, { backgroundColor: t.soft, color: t.muted }]}>Offline: gespeicherte Beiträge</Text> : undefined}
       ListEmptyComponent={<Text style={{ color: t.muted, padding: 16 }}>Hier erscheinen bald die ersten Beiträge.</Text>}
       ListFooterComponent={<FollowBox />}

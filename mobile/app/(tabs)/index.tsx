@@ -1,6 +1,7 @@
 import { latest } from "../../src/api";
+import { AdFrame } from "../../src/ads";
 import { Feed } from "../../src/ui";
 
 export default function Home() {
-  return <Feed load={latest} />;
+  return <AdFrame><Feed load={latest} /></AdFrame>;
 }
