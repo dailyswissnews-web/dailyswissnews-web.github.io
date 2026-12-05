@@ -815,9 +815,10 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     for c in site.categories:
         (OUT_DIR / "static" / "cat" / f"{slugify(c)}.svg").write_text(catart.svg(c, slugify(c)), encoding="utf-8")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
-    cards = CONTENT_DIR / "cards"   # social cards written by the bot next to the article JSON
-    if cards.is_dir():
-        shutil.copytree(cards, OUT_DIR / "cards")
+    for folder in ("cards", "photos"):   # social cards and self-hosted free photos (Pixabay) from the bot
+        src = CONTENT_DIR / folder
+        if src.is_dir():
+            shutil.copytree(src, OUT_DIR / folder, dirs_exist_ok=True)
 
     per_page = int(cfg.get("per_page", 30))
 
