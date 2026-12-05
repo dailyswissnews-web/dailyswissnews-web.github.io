@@ -17,7 +17,7 @@
     "Die Rückkehr der Proben zur Erde ist für den Sommer 2027 geplant."
   ],
   "what_it_means": "Das Projekt könnte den Bau von Satelliten nachhaltiger gestalten, indem herkömmliche Metalle wie Aluminium durch speziell behandeltes Holz ersetzt werden.",
-  "category": "Wetter",
+  "category": "Gesellschaft",
   "region": "",
   "published": "2026-12-05T06:31:16+01:00",
   "sources": [
@@ -35,10 +35,18 @@
     "Swiss Wood Solutions"
   ],
   "image": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/JAXA%E2%80%99s_First_Wooden_Satellite_Deploys_from_Space_Station_%28iss072e352043%29.jpg/1920px-JAXA%E2%80%99s_First_Wooden_Satellite_Deploys_from_Space_Station_%28iss072e352043%29.jpg",
     "alt": "ETH-Experiment Arbosat: Schweizer Holz als Material für Satelliten im Weltraum",
-    "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+    "credit": "Foto: NASA / Wikimedia Commons, Public domain",
     "symbolbild": true
   },
-  "og_image": "cards/20261205-0631-w33.jpg"
+  "og_image": "cards/20261205-0631-w33.jpg",
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+      "alt": "Hauptgebäude der ETH Zürich",
+      "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+      "symbolbild": true
+    }
+  ]
 }
