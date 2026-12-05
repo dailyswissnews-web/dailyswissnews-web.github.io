@@ -22,3 +22,7 @@ export const AD_UNITS = {
   androidTop: "",
   androidBottom: "",
 };
+
+// Push notifications (OneSignal, free plan). Public app id, not a secret.
+// The news bot sends one push per new article with data { key } -> /news/<key>.
+export const ONESIGNAL_APP_ID = "d9646e41-c496-4a2d-a589-d3bd22833027";

@@ -33,6 +33,12 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
@@ -63,7 +69,8 @@
     "extra": {
       "eas": {
         "projectId": "3dff1e4a-0086-489b-91ea-b21061d7dfba"
-      }
+      },
+      "oneSignalAppId": "d9646e41-c496-4a2d-a589-d3bd22833027"
     },
     "owner": "dailyswissnews"
   }
