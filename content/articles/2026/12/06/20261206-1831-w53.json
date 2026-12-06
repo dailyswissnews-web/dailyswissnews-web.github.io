@@ -39,13 +39,6 @@
     "credit": "Foto: EtschPat / Wikimedia Commons, CC BY-SA 4.0",
     "symbolbild": true
   },
-  "images": [
-    {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Fu%C3%9Fball_auf_Rasen_%2840259829870%29.jpg/1280px-Fu%C3%9Fball_auf_Rasen_%2840259829870%29.jpg",
-      "alt": "Fussball auf dem Rasen eines Stadions",
-      "credit": "Foto: Tim Reckmann / Wikimedia Commons, CC BY 2.0",
-      "symbolbild": true
-    }
-  ],
-  "og_image": "cards/20261206-1831-w53.jpg"
+  "og_image": "cards/20261206-1831-w53.jpg",
+  "sources_n": 1
 }
