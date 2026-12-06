@@ -1,0 +1,43 @@
+{
+  "id": "20261206-0631-w51",
+  "title": "SkinMap: Neuer digitaler Atlas für Hautbilder in der Dermatologie veröffentlicht",
+  "summary": "Forschende aus der Schweiz und den USA haben den digitalen Atlas SkinMap vorgestellt. Das Projekt umfasst mehr als 1,1 Millionen Hautbilder zur Analyse in der Dermatologie.",
+  "body": [
+    "Forschende der Universität Basel und des Universitätsspitals Basel haben am 3. Dezember 2026 den digitalen Atlas SkinMap veröffentlicht. Das Projekt dient der Analyse von Hautbildern in der Dermatologie. Die Ergebnisse der dazugehörigen Studie wurden in der Fachzeitschrift Nature Communications publiziert.",
+    "Der digitale Atlas SkinMap umfasst mehr als 1,1 Millionen Hautbilder. Diese Aufnahmen stammen aus 29 öffentlich zugänglichen Sammlungen. An der Entwicklung der Studie waren Forschende aus der Schweiz und den USA beteiligt. Die Arbeit entstand in einer Zusammenarbeit der Universität Basel, des Universitätsspitals Basel, der Hochschule Luzern und der Northwestern University.",
+    "Die Analyse der Daten zeigt eine geografische Konzentration der Bildquellen. Viele der verwendeten Bildsammlungen stammen aus Westeuropa, Nordamerika und Australien. Dies deutet auf eine ungleiche Verteilung der Datenquellen hin, die in der dermatologischen Forschung berücksichtigt werden muss.",
+    "Zudem weist die Studie auf Lücken in der Repräsentation bestimmter Personengruppen hin. In den untersuchten Bildsammlungen sind Aufnahmen von Kindern, Jugendlichen und Menschen mit dunkler Haut unterrepräsentiert. Diese Erkenntnisse sind für die zukünftige Entwicklung und Anwendung digitaler dermatologischer Werkzeuge von Bedeutung."
+  ],
+  "key_points": [
+    "Veröffentlichung des digitalen Atlas SkinMap mit mehr als 1,1 Millionen Hautbildern.",
+    "Zusammenarbeit von Institutionen aus der Schweiz und den USA.",
+    "Publikation der Ergebnisse in der Fachzeitschrift Nature Communications.",
+    "Identifikation von Lücken bei der Repräsentation von Kindern, Jugendlichen und Menschen mit dunkler Haut."
+  ],
+  "what_it_means": "Der Atlas SkinMap bietet eine neue Grundlage für die dermatologische Forschung, zeigt jedoch gleichzeitig auf, dass bestimmte Bevölkerungsgruppen in aktuellen Bilddatenbanken unterrepräsentiert sind.",
+  "category": "Gesundheit",
+  "region": "",
+  "published": "2026-12-06T06:31:15+01:00",
+  "sources": [
+    {
+      "name": "Universität Basel",
+      "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Research/Dermatologie-KI-Diagnostik-Trainingsdaten-SkinMap.html"
+    }
+  ],
+  "event": "2026-12-03T07:30:00+00:00",
+  "tags": [
+    "SkinMap",
+    "Universität Basel",
+    "Dermatologie",
+    "Hautbilder",
+    "Nature Communications",
+    "Hochschule Luzern"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-4386497.jpg",
+    "alt": "SkinMap: Neuer digitaler Atlas für Hautbilder in der Dermatologie veröffentlicht",
+    "credit": "Foto: Nordseher / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261206-0631-w51.jpg"
+}
