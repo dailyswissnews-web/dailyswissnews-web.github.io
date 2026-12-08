@@ -1,0 +1,53 @@
+{
+  "id": "20261208-1602-w64",
+  "title": "Universität Basel: Neuer Covid-19-Nasenimpfstoff im Tierversuch erfolgreich",
+  "summary": "Forschende der Universität Basel haben einen anpassbaren Covid-19-Nasenimpfstoff entwickelt und in Tierversuchen erfolgreich getestet. Das Vakzin schützte vor Erkrankung und verhinderte die Übertragung.",
+  "body": [
+    "Ein an der Universität Basel entwickelter Nasenimpfstoff gegen Covid-19 verhinderte im Tierversuch die Erkrankung und unterband die Übertragung. Forschende der Universität Basel und des Friedrich-Loeffler-Instituts in Deutschland arbeiten an dem neuen Impfstoffkonzept.",
+    "Das Vakzin kann über die Nase verabreicht werden. Das Impfvirus kann in Zellen eindringen und eine Immunantwort auslösen, erzeugt jedoch keine neuen infektiösen Viren.",
+    "In der ersten im Journal «eBioMedicine» veröffentlichten Studie ersetzten Forschende einen zentralen Impfstoffbaustein durch den der Omikron-Variante XBB.1.5. Geimpfte Hamster waren nach einer Infektion mit XBB.1.5 vor Erkrankung geschützt und schieden deutlich weniger Virusmaterial aus.",
+    "Bei keinem von sechs ungeimpften Kontakthamstern, die mit den geimpften Tieren zusammenlebten, gab es Hinweise auf eine Virusvermehrung. Bei mRNA-geimpften und infizierten Hamstern im Kontrollversuch steckten sich die Kontakttiere an.",
+    "In einer zweiten Studie in «iScience» wurde geprüft, ob der Impfstoffansatz eine Immunantwort gegen einen Bestandteil des Vesikulären Stomatitisvirus auslösen kann. Mäuse und Hamster bildeten nach der Impfung Antikörper gegen den eingebauten Baustein.",
+    "Studien am Menschen stehen noch aus."
+  ],
+  "key_points": [
+    "Entwicklung eines anpassbaren Covid-19-Nasenimpfstoffs an der Universität Basel",
+    "Erfolgreiche Tests im Tierversuch mit Hamstern und Mäusen",
+    "Verhinderung von Erkrankung und Übertragung bei Tieren",
+    "Noch keine Studien am Menschen durchgeführt"
+  ],
+  "what_it_means": "Die erfolgreichen Tierversuche zeigen ein neues Konzept für einen anpassbaren Nasenimpfstoff, der vor Erkrankungen schützen und die Übertragung von Viren unterbinden kann. Studien am Menschen stehen jedoch noch aus.",
+  "category": "Gesundheit",
+  "region": "",
+  "published": "2026-12-08T16:02:26+01:00",
+  "sources": [
+    {
+      "name": "Universität Basel",
+      "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Research/Nasaler-Impfstoff-Covid-19-sars-cov-2-1-zyklus-viren.html"
+    }
+  ],
+  "event": "2026-12-08T07:00:00+00:00",
+  "tags": [
+    "Universität Basel",
+    "Nasenimpfstoff",
+    "Covid-19",
+    "Tierversuch",
+    "Omikron"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+    "alt": "Universität Basel: Neuer Covid-19-Nasenimpfstoff im Tierversuch erfolgreich",
+    "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Basel_Rhein_M%C3%BCnster_0199-dk.jpg/1280px-Basel_Rhein_M%C3%BCnster_0199-dk.jpg",
+      "alt": "Rhein und Münster in Basel",
+      "credit": "Foto: Pedelecs / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "og_image": "cards/20261208-1602-w64.jpg"
+}
