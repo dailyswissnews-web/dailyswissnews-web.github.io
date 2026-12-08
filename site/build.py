@@ -99,6 +99,7 @@ class Article:
     images: list[dict] = field(default_factory=list)   # further licensed photos, shown inside the text
     official_video: dict | None = None   # an authority's own video from the official release (YouTube player)
     youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
+    noindex: bool = False    # Lana 8.12.2026: a shorter article that keeps an hour from staying empty: readers yes, Google no
 
     @property
     def path(self) -> str:
@@ -112,7 +113,7 @@ class Article:
     @property
     def indexable(self) -> bool:
         """Short articles are shown to readers but kept out of Google's index (thin content)."""
-        return self.words >= MIN_INDEX_WORDS
+        return self.words >= MIN_INDEX_WORDS and not self.noindex
 
     @property
     def cat_slug(self) -> str:
@@ -203,6 +204,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             image=raw.get("image") or None,
             og_image=_card_path(raw.get("og_image")),
             sponsored=bool(raw.get("sponsored")),
+            noindex=bool(raw.get("noindex")),
             slug=slugify(raw.get("slug") or raw["title"]),
             tags=raw.get("tags") or [],
             key_points=[str(x).strip() for x in raw.get("key_points") or [] if str(x).strip()],

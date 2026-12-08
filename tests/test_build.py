@@ -305,3 +305,19 @@ def test_region_category_is_shown_under_gesellschaft(tmp_path, monkeypatch):
     build.build(cfg, arts)
     assert not (tmp_path / "_site" / "kategorie" / "region").exists()
     assert ">Region<" not in (tmp_path / "_site" / "index.html").read_text()
+
+
+def test_article_marked_noindex_stays_out_of_google_even_when_long(tmp_path):
+    """Lana 8.12.2026: shorter articles that keep an hour from staying empty are for readers, not for Google."""
+    import shutil
+    src = next((ROOT / "tests" / "fixtures").rglob("*.json"))
+    d = tmp_path / "c"
+    d.mkdir()
+    raw = json.loads(src.read_text())
+    raw["body"] = [" ".join(["Wort"] * 80)] * 3          # 240 words: long enough to be indexed
+    (d / "a.json").write_text(json.dumps(raw))
+    assert build.load_articles(d)[0].indexable
+    raw["noindex"] = True
+    (d / "a.json").write_text(json.dumps(raw))
+    assert not build.load_articles(d)[0].indexable
+    shutil.rmtree(d)
