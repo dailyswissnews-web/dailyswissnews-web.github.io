@@ -3,7 +3,8 @@
 Expo / React Native app. Reads the website's JSON API (`https://dailyswissnews.ch/api/v1/`,
 built by `site/app.py`), so every new article on the site appears in the app at once.
 
-* Screens: Aktuell (feed), Rubriken → category feed, Beitrag (article), Info (links, privacy, follow box)
+* Screens: Aktuell (feed + search), Für dich (topics + canton), Gespeichert (saved, offline), Rubriken → category feed, Beitrag (article: Merken, Teilen), Mehr (Einstellungen: topics, canton, push on/off, text size, offline download; links, privacy)
+* Version 1.1.0: native features added after Apple 4.2.2 (minimum functionality) rejection. Data stays on the phone (src/store.ts); push topics are OneSignal tags topic_<x>/canton_<x>.
 * Offline: last loaded feeds and articles are kept on the device (AsyncStorage)
 * Ads: Google AdMob banners only (one in the list every 6 items, one at the end of an article),
   Google consent form (UMP) + Apple tracking prompt, never full-screen ads.

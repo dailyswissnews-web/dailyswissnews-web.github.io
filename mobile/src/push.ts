@@ -31,3 +31,46 @@ export async function askPushPermission(): Promise<void> {
     }
   } catch { /* ignore */ }
 }
+
+/** Whether this phone currently receives news pushes. */
+export async function getPushEnabled(): Promise<boolean> {
+  try {
+    if (!started) return false;
+    const perm = await OneSignal.Notifications.getPermissionAsync();
+    const opted = await OneSignal.User.pushSubscription.getOptedInAsync();
+    return perm && opted;
+  } catch { return false; }
+}
+
+/** Switches news pushes on or off for this phone. Returns the new state. */
+export async function setPushEnabled(on: boolean): Promise<boolean> {
+  try {
+    if (!started) return false;
+    if (on) {
+      if (!(await OneSignal.Notifications.getPermissionAsync())) {
+        await OneSignal.Notifications.requestPermission(true);
+      }
+      OneSignal.User.pushSubscription.optIn();
+    } else {
+      OneSignal.User.pushSubscription.optOut();
+    }
+  } catch { /* ignore */ }
+  return getPushEnabled();
+}
+
+/** Stores the chosen topics/cantons as push tags so news pushes can follow them. */
+export function setPushTopics(topics: string[], cantons: string[]): void {
+  try {
+    if (!started) return;
+    const tags: Record<string, string> = {};
+    for (const t of topics) tags["topic_" + slug(t)] = "1";
+    for (const c of cantons) tags["canton_" + slug(c)] = "1";
+    OneSignal.User.getTags().then((old) => {
+      const stale = Object.keys(old ?? {}).filter((k) => /^(topic|canton)_/.test(k) && !(k in tags));
+      if (stale.length) OneSignal.User.removeTags(stale);
+      if (Object.keys(tags).length) OneSignal.User.addTags(tags);
+    }).catch(() => {});
+  } catch { /* ignore */ }
+}
+
+const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_");

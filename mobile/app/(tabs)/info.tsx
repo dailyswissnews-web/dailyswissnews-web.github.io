@@ -1,5 +1,6 @@
 import { Linking, Pressable, ScrollView, Text } from "react-native";
 import Constants from "expo-constants";
+import { router } from "expo-router";
 
 import { showPrivacyOptions } from "../../src/ads";
 import { CONTACT, SITE } from "../../src/config";
@@ -8,6 +9,7 @@ import { FollowBox, s, useTheme } from "../../src/ui";
 export default function Info() {
   const t = useTheme();
   const rows: [string, () => void][] = [
+    ["Einstellungen: Themen, Kanton, Mitteilungen, Schrift", () => router.push("/einstellungen")],
     ["Über uns", () => Linking.openURL(`${SITE}/ueber-uns/`)],
     ["Redaktionelle Grundsätze", () => Linking.openURL(`${SITE}/redaktion/`)],
     ["Kontakt", () => Linking.openURL(`mailto:${CONTACT}`)],

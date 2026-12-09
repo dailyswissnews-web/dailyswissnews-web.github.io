@@ -16,8 +16,10 @@ export default function TabLayout() {
       headerTitleStyle: { color: t.ink, fontWeight: "800" },
     }}>
       <Tabs.Screen name="index" options={{ title: "Aktuell", headerTitle: "Daily Swiss News", tabBarIcon: icon("⌂") }} />
+      <Tabs.Screen name="fuerdich" options={{ title: "Für dich", tabBarIcon: icon("★") }} />
+      <Tabs.Screen name="gespeichert" options={{ title: "Gespeichert", tabBarIcon: icon("♥") }} />
       <Tabs.Screen name="rubriken" options={{ title: "Rubriken", tabBarIcon: icon("☰") }} />
-      <Tabs.Screen name="info" options={{ title: "Info", tabBarIcon: icon("ⓘ") }} />
+      <Tabs.Screen name="info" options={{ title: "Mehr", tabBarIcon: icon("⚙") }} />
     </Tabs>
   );
 }

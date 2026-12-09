@@ -3,7 +3,7 @@
     "name": "Daily Swiss News",
     "slug": "daily-swiss-news",
     "scheme": "dailyswissnews",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
