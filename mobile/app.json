@@ -17,7 +17,7 @@
       "infoPlist": {
         "CFBundleDevelopmentRegion": "de",
         "NSUserTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos.",
-        "NSLocationWhenInUseUsageDescription": "Daily Swiss News fragt nicht nach deinem Standort. Diesen Kanton wählst du selbst in den Einstellungen."
+        "NSLocationWhenInUseUsageDescription": "Daily Swiss News fragt nicht nach deinem Standort. Deinen Kanton wählst du selbst in den Einstellungen."
       }
     },
     "android": {
