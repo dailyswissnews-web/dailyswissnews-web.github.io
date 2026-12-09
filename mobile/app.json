@@ -16,6 +16,7 @@
       },
       "infoPlist": {
         "CFBundleDevelopmentRegion": "de",
+        "NSUserTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos.",
         "NSLocationWhenInUseUsageDescription": "Daily Swiss News fragt nicht nach deinem Standort. Deinen Kanton wählst du selbst in den Einstellungen."
       }
     },
@@ -47,6 +48,23 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "backgroundColor": "#d52b1e"
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-1187254754388148~7945721314",
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "userTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
         }
       ]
     ],
