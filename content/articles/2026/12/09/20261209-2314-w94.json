@@ -1,0 +1,44 @@
+{
+  "id": "20261209-2314-w94",
+  "title": "Universität Zürich führt neues zentrales System für Nachteilsausgleich ein",
+  "summary": "Ab dem Frühjahrssemester 2027 implementiert die Universität Zürich ein zentrales System für den Nachteilsausgleich. Studierende profitieren von einer digitalen Antragstellung und automatisierten Prozessen.",
+  "body": [
+    "Die Universität Zürich führt ab dem Frühjahrssemester 2027 ein neues, zentrales System für den Nachteilsausgleich ein. Dieses System umfasst eine zentrale Verfügungsstelle sowie einen einheitlichen Massnahmenkatalog für die gesamte Hochschule.",
+    "Für die Einreichung von Anträgen steht ab 2027 das Studienportal zur Verfügung, über welches die Gesuche elektronisch gestellt werden können. Bei Erstanträgen müssen Studierende einen fachlichen Nachweis über die Diagnose sowie deren Auswirkungen hochladen.",
+    "Die Fakultäten der Universität Zürich bestimmen dabei eigenständig, welche Massnahmen in ihren jeweiligen Studienprogrammen anwendbar sind. Sobald NTA-Massnahmen bewilligt wurden, erfolgt deren Aktivierung bei der Modulbuchung automatisch.",
+    "Studierende, die bereits über eine gültige NTA-Verfügung aus dem Herbstsemester 2026 verfügen, werden automatisch in das neue System überführt. Damit ist für diese Gruppe kein erneuter Antrag für den Übergang in das neue System erforderlich."
+  ],
+  "key_points": [
+    "Neues zentrales System für den Nachteilsausgleich ab Frühjahrssemester 2027",
+    "Elektronische Antragstellung über das Studienportal",
+    "Automatische Aktivierung bewilligter Massnahmen bei der Modulbuchung",
+    "Automatische Überführung bestehender Verfügungen aus dem Herbstsemester 2026"
+  ],
+  "what_it_means": "Studierende mit einem Nachteilsausgleich können ihre Anträge künftig digital einreichen und profitieren von einer automatisierten Anwendung der bewilligten Massnahmen bei der Modulbuchung.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-09T23:14:49+01:00",
+  "sources": [
+    {
+      "name": "Universität",
+      "url": "http://www.news.uzh.ch/de/articles/news/2026/NTA-Prozess.html"
+    }
+  ],
+  "event": "2026-12-08T23:00:00+00:00",
+  "tags": [
+    "Universität Zürich",
+    "Nachteilsausgleich",
+    "Studienportal",
+    "Frühjahrssemester 2027",
+    "NTA",
+    "Modulbuchung"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Z%C3%BCrich_view_Quaibr%C3%BCcke_20200702.jpg/1920px-Z%C3%BCrich_view_Quaibr%C3%BCcke_20200702.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Universität Zürich führt neues zentrales System für Nachteilsausgleich ein",
+    "credit": "Foto: Daniel Kraft / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
+  "noindex": true,
+  "og_image": "cards/20261209-2314-w94.jpg"
+}
