@@ -1,0 +1,44 @@
+{
+  "id": "20261209-0232-w73",
+  "title": "ETH Zürich: Forschende optimieren Rechengenauigkeit von Quantenalgorithmen",
+  "summary": "Forschende der ETH Zürich haben eine neue Methode zur Verbesserung der Rechengenauigkeit von Quantenalgorithmen entwickelt. Die Ergebnisse wurden am 8. Dezember 2026 publiziert.",
+  "body": [
+    "Forschende der ETH Zürich haben eine Methode entwickelt, um die Rechengenauigkeit von Quantenalgorithmen zu verbessern. Die entsprechenden Ergebnisse der Studie wurden am 8. Dezember 2026 im Fachjournal Science Advances veröffentlicht.",
+    "Die neue Methode ermöglicht es, die Genauigkeit von Quantenalgorithmen bei einer gleichbleibenden Anzahl an Rechenschritten zu erhöhen. Um diese Optimierung zu erreichen, nutzen die Forschenden die Eigenschaft, dass sich der Einfluss einer Rechenoperation nur schrittweise im System ausbreitet.",
+    "Das Verfahren wurde auf einem kommerziellen Quantencomputer mit 20 Qubits getestet. Dabei zeigte sich, dass der optimierte Algorithmus eine zehnmal höhere Genauigkeit erzielte als herkömmliche Algorithmen.",
+    "Die wissenschaftliche Arbeit liefert damit einen neuen Ansatz für die Arbeit mit Quantencomputern. Durch die gezielte Ausnutzung der schrittweisen Ausbreitung von Rechenoperationen lässt sich die Leistungsfähigkeit der Algorithmen steigern, ohne die Anzahl der notwendigen Rechenschritte zu verändern."
+  ],
+  "key_points": [
+    "ETH-Forschende verbessern die Genauigkeit von Quantenalgorithmen.",
+    "Die Methode wurde auf einem kommerziellen Quantencomputer mit 20 Qubits getestet.",
+    "Der optimierte Algorithmus erreicht eine zehnmal höhere Genauigkeit.",
+    "Die Ergebnisse wurden im Fachjournal Science Advances publiziert."
+  ],
+  "what_it_means": "Die Methode erlaubt eine präzisere Nutzung von Quantencomputern, ohne dass die Anzahl der Rechenschritte erhöht werden muss.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-09T02:32:01+01:00",
+  "sources": [
+    {
+      "name": "ETH",
+      "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2026/12/quantencomputer-rechnen-genauer-ohne-zusaetzliche-rechenschritte.html"
+    }
+  ],
+  "event": "2026-12-08T07:00:00+00:00",
+  "tags": [
+    "ETH Zürich",
+    "Quantenalgorithmen",
+    "Quantencomputer",
+    "Science Advances",
+    "Rechengenauigkeit",
+    "Qubits"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg/1280px-Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg",
+    "alt": "ETH Zürich: Forschende optimieren Rechengenauigkeit von Quantenalgorithmen",
+    "credit": "Foto: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  },
+  "noindex": true,
+  "og_image": "cards/20261209-0232-w73.jpg"
+}
