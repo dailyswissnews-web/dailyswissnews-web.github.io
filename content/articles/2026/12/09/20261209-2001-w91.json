@@ -1,0 +1,41 @@
+{
+  "id": "20261209-2001-w91",
+  "title": "Studie zu AMOC: Temperaturen in Europa steigen trotz schwächerer Strömung bis 2100",
+  "summary": "Eine neue Untersuchung zeigt, dass die Temperaturen in Europa bis 2100 trotz einer Abschwächung der Atlantischen Umwälzströmung weiter zunehmen werden.",
+  "body": [
+    "Eine am 9. Dezember 2026 in der Fachzeitschrift Nature veröffentlichte Studie untersucht die Auswirkungen einer schwächeren Atlantischen Umwälzströmung, kurz AMOC, auf die Temperaturen in Europa bis zum Jahr 2100. Die Forschungsarbeit wurde von Eduardo Alastrué de Asenjo und Felix Schaumann durchgeführt.",
+    "Für die wissenschaftliche Untersuchung wurden 72 neue Simulationen mit dem Erdsystemmodell des Max-Planck-Instituts gerechnet. Die Ergebnisse zeigen, dass in den meisten Regionen Europas die Temperaturen bis 2100 trotz einer schwächeren AMOC weiter steigen werden.",
+    "Die AMOC spielt eine zentrale Rolle im Klimasystem, da sie warmes Oberflächenwasser aus den Tropen in Richtung Norden transportiert. Klimamodelle erwarten aufgrund des Klimawandels eine Abschwächung dieser Strömung.",
+    "Dennoch sind bestimmte Gebiete stärker von einer möglichen Abkühlung durch die AMOC-Abschwächung betroffen als andere Teile des Kontinents. Zu diesen Regionen zählen Island, Irland, Grossbritannien sowie die Atlantikküsten Europas."
+  ],
+  "key_points": [
+    "Studie in Nature veröffentlicht am 9. Dezember 2026",
+    "Temperaturen in Europa steigen bis 2100 trotz AMOC-Abschwächung",
+    "72 neue Simulationen des Max-Planck-Instituts genutzt",
+    "Island, Irland, Grossbritannien und Atlantikküsten besonders betroffen"
+  ],
+  "what_it_means": "Die Ergebnisse deuten darauf hin, dass der allgemeine Erwärmungstrend in Europa den kühlenden Effekt einer schwächeren Atlantikströmung in den meisten Regionen überlagert.",
+  "category": "Wetter",
+  "region": "",
+  "published": "2026-12-09T20:01:41+01:00",
+  "sources": [
+    {
+      "name": "ETH",
+      "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2026/12/klima-in-europa-erwaermt-sich-trotz-schwaecherer-atlantikstroemung-weiter.html"
+    }
+  ],
+  "event": "2026-12-09T16:00:00+00:00",
+  "tags": [
+    "AMOC",
+    "Temperaturen Europa",
+    "Nature"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ocean_currents_1943_%28borderless%293.png/1920px-Ocean_currents_1943_%28borderless%293.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Studie zu AMOC: Temperaturen in Europa steigen trotz schwächerer Strömung bis 2100",
+    "credit": "Foto: US army / Wikimedia Commons, Public domain",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261209-2001-w91.jpg"
+}
