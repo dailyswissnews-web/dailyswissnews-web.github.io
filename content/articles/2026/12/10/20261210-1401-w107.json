@@ -1,0 +1,45 @@
+{
+  "id": "20261210-1401-w107",
+  "title": "Neues Bildgebungsverfahren mit Ereigniskameras entwickelt",
+  "summary": "Forschungsgruppen der Universität Zürich und der ETH Zürich haben ein neuartiges Verfahren mit Ereigniskameras für die biologische und vaskuläre Bildgebung vorgestellt.",
+  "body": [
+    "Forschungsgruppen von Daniel Razansky an der Universität Zürich und der ETH Zürich sowie von Davide Scaramuzza an der Universität Zürich haben ein neues Verfahren entwickelt. Bei diesem neu ausgearbeiteten Verfahren kommen anstelle von herkömmlichen Kameras sogenannte Ereigniskameras zum Einsatz, um die Bewegung der Moleküle in den Blutgefässen zu erfassen.",
+    "Das neu entwickelte System trägt den Namen Event2Flow und zeichnet Informationen auf, die direkt mit Bewegung und Aktivität innerhalb der Blutgefässe zusammenhängen. Die beteiligten Forschenden demonstrierten die Vielseitigkeit dieses Ansatzes über mehrere Bildgebungsmodalitäten hinweg, worunter sich die markierungsfreie Mikroskopie sowie die Verfolgung fluoreszierender Partikel im Blutkreislauf befinden.",
+    "Hinsichtlich der technischen Leistung erreicht das System eine zeitliche Auflösung im Mikrosekundenbereich und senkt gleichzeitig die Datenraten auf nur wenige Megabyte pro Sekunde ab. Sämtliche Ergebnisse dieser wissenschaftlichen Arbeit wurden in einer Studie zu Event2Flow in der Fachzeitschrift Nature Methods veröffentlicht.",
+    "Die Funktionsweise unterscheidet sich grundlegend von klassischen Aufnahmegeräten, da solche Kameras keine vollständigen Bilder in festen Intervallen anfertigen. Stattdessen arbeitet jede einzelne lichtempfindliche Einheit eigenständig, erkennt unabhängig von den übrigen Bildpunkten jegliche Veränderungen in der Helligkeit und übermittelt ausnahmslos diese Lichtwechsel als einzelne Ereignisse.",
+    "Vor dieser Entwicklung fanden die speziellen Kameras vor allem in anderen technischen Bereichen Anwendung. Konkret wurden Ereigniskameras bisher vorwiegend in der Robotik und in autonomen Systemen eingesetzt."
+  ],
+  "key_points": [
+    "Gemeinsame Entwicklung von Forschenden der Universität Zürich und der ETH Zürich",
+    "Einsatz von Ereigniskameras zur Erfassung der Molekularbewegung in Blutgefässen",
+    "System namens Event2Flow erreicht zeitliche Auflösung im Mikrosekundenbereich",
+    "Veröffentlichung der Studie in der Fachzeitschrift Nature Methods"
+  ],
+  "what_it_means": "Das neue Verfahren ermöglicht hochpräzise Einblicke in biologische Prozesse und Blutgefässe, indem es die Datenerfassung stark beschleunigt und auf das Wesentliche reduziert.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-10T14:01:52+01:00",
+  "sources": [
+    {
+      "name": "Universität",
+      "url": "http://www.news.uzh.ch/de/articles/news/2026/blutfluss-eventkameras.html"
+    }
+  ],
+  "event": "2026-12-09T23:00:00+00:00",
+  "tags": [
+    "Ereigniskameras",
+    "Universität Zürich",
+    "ETH Zürich",
+    "Event2Flow",
+    "Blutgefässe",
+    "Nature Methods",
+    "Bildgebung"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Pan%E2%80%93tilt%E2%80%93zoom_security_camera-Mayo_Clinic_Health_System_Event_Center.jpg/1920px-Pan%E2%80%93tilt%E2%80%93zoom_security_camera-Mayo_Clinic_Health_System_Event_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Neues Bildgebungsverfahren mit Ereigniskameras entwickelt",
+    "credit": "Foto: Myotus / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261210-1401-w107.jpg"
+}
