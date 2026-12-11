@@ -1,0 +1,78 @@
+{
+  "expo": {
+    "name": "Daily Swiss News",
+    "slug": "daily-swiss-news",
+    "scheme": "dailyswissnews",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "ch.dailyswissnews.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "de",
+        "NSUserTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos."
+      }
+    },
+    "android": {
+      "package": "ch.dailyswissnews.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#d52b1e"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production",
+          "disableNSE": true
+        }
+      ],
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#d52b1e"
+        }
+      ],
+      [
+        "expo-tracking-transparency",
+        {
+          "userTrackingPermission": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos."
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "iosAppId": "ca-app-pub-1187254754388148~7945721314",
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "userTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3dff1e4a-0086-489b-91ea-b21061d7dfba"
+      },
+      "oneSignalAppId": "d9646e41-c496-4a2d-a589-d3bd22833027"
+    },
+    "owner": "dailyswissnews"
+  }
+}
