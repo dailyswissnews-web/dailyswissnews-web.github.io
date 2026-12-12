@@ -1,0 +1,49 @@
+{
+  "id": "20261212-0801-w127",
+  "title": "PSI-Forschende untersuchen Einfluss der Partikelform auf die Lebensdauer von Batterien",
+  "summary": "Ein internationales Forschungsteam unter Leitung des PSI hat analysiert, wie die Form von Partikeln in Batterieelektroden die Langlebigkeit von Akkus beeinflusst.",
+  "body": [
+    "Forschende des Paul Scherrer Instituts (PSI) haben untersucht, wie die Form von Partikeln in Batterieelektroden die Langlebigkeit von Akkus beeinflusst. Die Ergebnisse dieser wissenschaftlichen Studie wurden am 10. Dezember 2026 in der Fachzeitschrift Chem veröffentlicht.",
+    "Für die Untersuchungen wählten die Forschenden Vanadiumpentoxid als Modellsystem aus. Um die Auswirkungen der Geometrie zu analysieren, schnitten sie mit einem Ionenstrahl verschiedene Formen wie Sterne oder Fünfecke in Einkristalle.",
+    "An diesem Forschungsprojekt waren neben dem PSI auch die ETH Zürich sowie Institute in Deutschland, Katar und den USA beteiligt. Die Zusammenarbeit dieser verschiedenen Institutionen bildete die Grundlage für die durchgeführten Untersuchungen an den Batterieelektroden.",
+    "Als nächsten Schritt planen die Forschenden den Bau und Test grösserer Elektroden. Zudem sollen im weiteren Verlauf vollständige Batteriezellen konstruiert und getestet werden."
+  ],
+  "key_points": [
+    "PSI-Forschende untersuchten den Einfluss der Partikelform auf die Langlebigkeit von Batterien.",
+    "Die Studie nutzte Vanadiumpentoxid als Modellsystem und schnitt Formen wie Sterne oder Fünfecke in Einkristalle.",
+    "An der Forschung waren die ETH Zürich sowie Institute aus Deutschland, Katar und den USA beteiligt.",
+    "Die Ergebnisse wurden in der Fachzeitschrift Chem publiziert.",
+    "Geplant sind als nächster Schritt der Bau und Test grösserer Elektroden sowie vollständiger Batteriezellen."
+  ],
+  "what_it_means": "Die Erkenntnisse über die Partikelform könnten in Zukunft dazu beitragen, die Langlebigkeit von Batterien durch optimierte Elektrodenstrukturen zu verbessern.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-12T08:01:41+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/X67Mlr8YhOmp"
+    },
+    {
+      "name": "Paul Scherrer Institut",
+      "url": "https://www.psi.ch/de/news/medienmitteilungen/batterien-in-form"
+    }
+  ],
+  "event": "2026-12-10T16:00:00+00:00",
+  "tags": [
+    "PSI",
+    "Batterieelektroden",
+    "Langlebigkeit",
+    "Vanadiumpentoxid",
+    "ETH Zürich",
+    "Chem"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-275984.jpg",
+    "alt": "PSI-Forschende untersuchen Einfluss der Partikelform auf die Lebensdauer von Batterien",
+    "credit": "Foto: PublicDomainPictures / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261212-0801-w127.jpg"
+}
