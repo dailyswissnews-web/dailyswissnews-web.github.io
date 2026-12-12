@@ -1,0 +1,44 @@
+{
+  "id": "20261212-1601-w131",
+  "title": "Bundesamt für Lebensmittelsicherheit und Veterinärwesen stellt Radar Bulletin auf Dashboard um",
+  "summary": "Das Radar Bulletin des Bundesamtes für Lebensmittelsicherheit und Veterinärwesen wird digitalisiert. Ein neues interaktives Dashboard ersetzt das bisherige PDF-Format.",
+  "body": [
+    "Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen, kurz BLV, hat am 10. Dezember 2026 eine Neuerung für sein Radar Bulletin bekannt gegeben. Die Publikation, die bisher als PDF-Dokument zur Verfügung gestellt wurde, wird in ein interaktives Dashboard überführt.",
+    "Das Radar Bulletin wird vom Bundesamt für Lebensmittelsicherheit und Veterinärwesen herausgegeben und erscheint bereits seit September 2013. Die Zielgruppe dieser Informationen ist in erster Linie der Veterinärdienst Schweiz, der damit über aktuelle Entwicklungen auf dem Laufenden gehalten wird.",
+    "Bei der Erstellung des Bulletins setzt das Bundesamt für Lebensmittelsicherheit und Veterinärwesen auf eine bewährte Partnerschaft. Seit 2016 wird das Radar Bulletin in Zusammenarbeit mit dem Friedrich-Loeffler-Institut erstellt.",
+    "Das neue interaktive Dashboard bietet einen Überblick über die aktuelle Seuchenlage in der Schweiz. Dazu gehören Informationen zur Vogelgrippe, die seit 2025 in das Bulletin aufgenommen wurden, sowie zur Blauzungenkrankheit, über die seit 2024 berichtet wird."
+  ],
+  "key_points": [
+    "Umstellung des Radar Bulletins von PDF auf ein interaktives Dashboard",
+    "Herausgeber ist das Bundesamt für Lebensmittelsicherheit und Veterinärwesen",
+    "Zusammenarbeit mit dem Friedrich-Loeffler-Institut seit 2016",
+    "Fokus auf die Seuchenlage wie Vogelgrippe und Blauzungenkrankheit"
+  ],
+  "what_it_means": "Der Veterinärdienst Schweiz erhält durch das neue Dashboard einen schnelleren und übersichtlicheren Zugang zu Informationen über die aktuelle Seuchenlage.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-12T16:01:37+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/AmgclKJeGx8l"
+    }
+  ],
+  "event": "2026-12-10T00:00:00+00:00",
+  "tags": [
+    "BLV",
+    "Radar Bulletin",
+    "Veterinärdienst Schweiz",
+    "Vogelgrippe",
+    "Blauzungenkrankheit",
+    "Friedrich-Loeffler-Institut"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/AWA_Dashboard_report.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "alt": "Bundesamt für Lebensmittelsicherheit und Veterinärwesen stellt Radar Bulletin auf Dashboard um",
+    "credit": "Foto: daSupremo / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261212-1601-w131.jpg"
+}
