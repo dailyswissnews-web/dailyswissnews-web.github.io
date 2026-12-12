@@ -1,0 +1,54 @@
+{
+  "id": "20261212-0259-w124",
+  "title": "Universität Basel stellt neues KI-Sprachmodell Basil 1B vor",
+  "summary": "Forschende der Universität Basel haben das KI-Sprachmodell Basil 1B entwickelt, das auf Mathematik und Programmierung spezialisiert ist und nun öffentlich zur Verfügung steht.",
+  "body": [
+    "Die Universität Basel hat ein neues KI-Sprachmodell mit der Bezeichnung Basil 1B entwickelt. Die offizielle Mitteilung zu dieser technologischen Neuerung wurde am 10. Dezember 2026 veröffentlicht.",
+    "Bei dem Modell Basil 1B handelt es sich um ein technisches Diffusionsmodell. Das System ist gezielt auf die Fachbereiche Mathematik und Programmierung spezialisiert, um in diesen Gebieten präzise Ergebnisse zu liefern.",
+    "Um komplexe Aufgabenstellungen erfolgreich zu bewältigen, nutzt das Modell eine spezielle Technik namens Reasoning. Dabei werden die zu lösenden Aufgaben in einzelne Zwischenschritte unterteilt, um eine strukturierte Bearbeitung zu ermöglichen.",
+    "Ein wesentliches Merkmal von Basil 1B ist die hohe Effizienz während des Trainingsprozesses. Für das Training des Modells wurden insgesamt 89 Milliarden Tokens verwendet. Dabei wurde Basil 1B mit mindestens 22-mal weniger Daten trainiert als vergleichbare Modelle, die derzeit auf dem Markt existieren.",
+    "Die Leistungsfähigkeit des Systems zeigt sich zudem in der hohen Verarbeitungsgeschwindigkeit. In einem Geschwindigkeitstest erreichte das Modell 1185 Tokens pro Sekunde, sofern es auf einem Nvidia H200 Grafikprozessor ausgeführt wurde.",
+    "Das Modell Basil 1B ist für die Öffentlichkeit zugänglich und kann von Interessierten genutzt werden. Die beteiligten Forschenden der Universität Basel suchen nun aktiv nach Partnern aus der Industrie sowie aus der Forschung, um die zukünftige Weiterentwicklung des Modells gemeinsam voranzutreiben."
+  ],
+  "key_points": [
+    "Universität Basel entwickelt KI-Sprachmodell Basil 1B",
+    "Spezialisierung auf Mathematik und Programmierung",
+    "Training mit 89 Milliarden Tokens bei hoher Dateneffizienz",
+    "Öffentlich zugänglich für Industrie und Forschung"
+  ],
+  "what_it_means": "Das Modell bietet durch seine Spezialisierung auf Mathematik und Programmierung sowie seine hohe Verarbeitungsgeschwindigkeit neue Möglichkeiten für technische Anwendungen in Forschung und Industrie.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-12T02:59:09+01:00",
+  "sources": [
+    {
+      "name": "Universität Basel",
+      "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Research/Basil-1B-Basler-KI-Modell-fuer-Mathematik-und-Code-Diffusionsmodell-Reasoning.html"
+    }
+  ],
+  "event": "2026-12-10T07:25:00+00:00",
+  "tags": [
+    "Universität Basel",
+    "Basil 1B",
+    "KI-Sprachmodell",
+    "Mathematik",
+    "Programmierung",
+    "Nvidia H200",
+    "Diffusionsmodell"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Basel_Rhein_M%C3%BCnster_0199-dk.jpg/1280px-Basel_Rhein_M%C3%BCnster_0199-dk.jpg",
+    "alt": "Universität Basel stellt neues KI-Sprachmodell Basil 1B vor",
+    "credit": "Foto: Pedelecs / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+      "alt": "Hauptgebäude der ETH Zürich",
+      "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+      "symbolbild": true
+    }
+  ],
+  "og_image": "cards/20261212-0259-w124.jpg"
+}
