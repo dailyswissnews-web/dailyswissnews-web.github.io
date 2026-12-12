@@ -1,0 +1,47 @@
+{
+  "id": "20261212-0601-w126",
+  "title": "ETH Zürich: Experten diskutieren über die Zukunft der Künstlichen Intelligenz",
+  "summary": "An der ETH Zürich diskutierten Fachleute über die Entwicklung und die Grenzen von Künstlicher Intelligenz. Dabei standen technisches Wachstum und der Energiebedarf im Fokus.",
+  "body": [
+    "Am 10. Dezember fand an der ETH Zürich eine Podiumsdiskussion zur Künstlichen Intelligenz statt. Die Veranstaltung bot eine Plattform, um über die Chancen und die Grenzen dieser Technologie zu sprechen.",
+    "An der Diskussion nahmen Jared Kaplan und Ana Klimovic teil. Jared Kaplan ist Mitgründer und Forschungsleiter beim KI-Unternehmen Anthropic. Ana Klimovic ist Professorin am Departement für Informatik an der ETH Zürich.",
+    "Jared Kaplan äusserte sich zur technologischen Entwicklung und sieht keine feste Grenze für die Entwicklung von Intelligenz. Er betonte zudem das schnelle Wachstum der Branche, da sich die Kapazität von KI-Modellen alle sechs Monate verdoppelt.",
+    "Ein zentrales Thema der Diskussion war die Nachhaltigkeit der technologischen Fortschritte. Ana Klimovic und Jared Kaplan sind sich einig, dass die Energieversorgung als limitierender Faktor für die weitere Entwicklung von Künstlicher Intelligenz fungiert."
+  ],
+  "key_points": [
+    "Podiumsdiskussion zur Künstlichen Intelligenz an der ETH Zürich am 10. Dezember",
+    "Jared Kaplan von Anthropic sieht keine feste Grenze für die Intelligenzentwicklung",
+    "Kapazität von KI-Modellen verdoppelt sich alle sechs Monate",
+    "Energieversorgung als limitierender Faktor für KI identifiziert"
+  ],
+  "what_it_means": "Die technologische Entwicklung bei KI schreitet sehr schnell voran, stösst jedoch bei der Energieversorgung auf physische Grenzen.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-12T06:01:36+01:00",
+  "sources": [
+    {
+      "name": "ETH",
+      "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2026/12/anthropic-jared-kaplan-an-grenzen-stossen-wir-eigentlich-nur-bei-der-energieversorgung.html"
+    },
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/wirtschaft/es-gibt-keine-obergrenze-sagt-der-anthropic-mitgruender-jared-kaplan-ueber-die-ausbauplaene-in-zuerich-ld.10088756"
+    }
+  ],
+  "event": "2026-12-12T04:30:00+00:00",
+  "tags": [
+    "ETH Zürich",
+    "Jared Kaplan",
+    "Ana Klimovic",
+    "Anthropic",
+    "Energieversorgung"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg/1280px-Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg",
+    "alt": "ETH Zürich: Experten diskutieren über die Zukunft der Künstlichen Intelligenz",
+    "credit": "Foto: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
+  },
+  "noindex": true,
+  "og_image": "cards/20261212-0601-w126.jpg"
+}
