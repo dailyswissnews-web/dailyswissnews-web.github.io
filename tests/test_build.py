@@ -198,13 +198,13 @@ def test_article_tags_become_keywords(tmp_path, monkeypatch):
 
 
 def test_app_ads_txt_for_the_app_account(tmp_path, monkeypatch):
-    """app-ads.txt names the app's AdMob publisher; ads.txt keeps the website's AdSense publisher."""
+    """app-ads.txt and ads.txt both name the Odin Azula publisher (AdSense + AdMob, one account per person; Lana 12.12.2026)."""
     monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
     cfg = json.loads((ROOT / "site" / "config.json").read_text())
     build.build(cfg, build.load_articles(ROOT / "tests" / "fixtures"))
     out = tmp_path / "_site"
     assert (out / "app-ads.txt").read_text() == "google.com, pub-1187254754388148, DIRECT, f08c47fec0942fa0\n"
-    assert (out / "ads.txt").read_text() == "google.com, pub-7851540491632888, DIRECT, f08c47fec0942fa0\n"
+    assert (out / "ads.txt").read_text() == "google.com, pub-1187254754388148, DIRECT, f08c47fec0942fa0\n"
 
 
 def test_article_video_from_side_file(tmp_path, monkeypatch):
