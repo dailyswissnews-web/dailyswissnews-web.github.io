@@ -52,10 +52,11 @@
     "Matteo Steiner"
   ],
   "image": {
-    "url": "https://dailyswissnews.ch/photos/pixabay-9076472.jpg",
+    "url": "https://dailyswissnews.ch/photos/pixabay-4285440.jpg",
     "alt": "Unihockey-WM: Schweiz verliert Halbfinal gegen Schweden",
-    "credit": "Foto: Familyschaffner / Pixabay",
+    "credit": "Foto: soerli / Pixabay",
     "symbolbild": true
   },
-  "og_image": "cards/20261213-0025-w135.jpg"
+  "og_image": "cards/20261213-0025-w135-r130117.jpg",
+  "sources_n": 3
 }
