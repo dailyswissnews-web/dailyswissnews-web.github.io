@@ -1,0 +1,43 @@
+{
+  "id": "20261213-0601-w139",
+  "title": "Mechanismus zum Abbau von Erdöl-Schadstoffen durch Bakterien entschlüsselt",
+  "summary": "Forschende haben den Prozess identifiziert, mit dem das Bakterium Geobacter metallireducens aromatische Verbindungen aus Erdöl abbaut. Die Ergebnisse wurden am 11. Dezember 2026 publiziert.",
+  "body": [
+    "Ein Forschungsteam hat den Mechanismus entschlüsselt, mit dem das Bakterium Geobacter metallireducens hartnäckige Schadstoffe abbaut. Die entsprechenden Forschungsergebnisse wurden am 11. Dezember 2026 im Fachjournal Science veröffentlicht.",
+    "Das Bakterium Geobacter metallireducens ist in der Lage, schwer abbaubare aromatische Verbindungen aus Erdöl zu verwerten. Dieser Prozess findet in sauerstofffreien Umgebungen statt, in denen das Bakterium lebt.",
+    "Für den Abbau nutzt das Bakterium den sogenannten BCRII-Komplex. Dabei handelt es sich um eine molekulare Maschine, die Elektronen auf den Kohlenstoffring überträgt, um diesen zu destabilisieren. Zur Untersuchung dieses Komplexes setzten die Forschenden Kryo-Elektronentomographie sowie Kryo-Elektronenmikroskopie ein.",
+    "Zusätzlich spielt das Protein ETF eine zentrale Rolle in diesem Ablauf. Es fungiert als Elektronenfähre und transportiert die Elektronen zur Zellmembran, wo sie für die Herstellung von ATP genutzt werden. Diese Erkenntnisse tragen zum Verständnis bei, wie Mikroorganismen in sauerstofffreien Lebensräumen komplexe chemische Verbindungen verarbeiten."
+  ],
+  "key_points": [
+    "Geobacter metallireducens baut aromatische Erdöl-Schadstoffe in sauerstofffreien Umgebungen ab.",
+    "Der BCRII-Komplex destabilisiert den Kohlenstoffring durch Elektronenübertragung.",
+    "Das Protein ETF dient als Elektronenfähre für die ATP-Herstellung.",
+    "Die Untersuchung erfolgte mittels Kryo-Elektronentomographie und Kryo-Elektronenmikroskopie."
+  ],
+  "what_it_means": "Die Entschlüsselung dieses biologischen Abbaumechanismus verbessert das Verständnis darüber, wie Bakterien in sauerstofffreien Umgebungen zur Beseitigung von Erdöl-Schadstoffen beitragen können.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-13T06:01:37+01:00",
+  "sources": [
+    {
+      "name": "Universität Basel",
+      "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Research/Bakterien-Schadstoffe-Bodensanierung-Erdoel.html"
+    }
+  ],
+  "event": "2026-12-11T07:00:00+00:00",
+  "tags": [
+    "Geobacter metallireducens",
+    "Erdöl Schadstoffe",
+    "BCRII-Komplex",
+    "Kryo-Elektronentomographie",
+    "ATP-Herstellung"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/E._coli_Bacteria_%287316101966%29.jpg/1920px-E._coli_Bacteria_%287316101966%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Mechanismus zum Abbau von Erdöl-Schadstoffen durch Bakterien entschlüsselt",
+    "credit": "Foto: NIAID / Wikimedia Commons, Public domain",
+    "symbolbild": true
+  },
+  "noindex": true,
+  "og_image": "cards/20261213-0601-w139.jpg"
+}
