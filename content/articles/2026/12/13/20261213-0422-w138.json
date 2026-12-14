@@ -39,5 +39,13 @@
     "credit": "Foto: Manuellopez.ch / Wikimedia Commons, CC BY-SA 4.0",
     "symbolbild": true
   },
-  "og_image": "cards/20261213-0422-w138.jpg"
+  "og_image": "cards/20261213-0422-w138.jpg",
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Z%C3%BCrich_%28CH%29%2C_Paradeplatz_--_2011_--_1381.jpg/1280px-Z%C3%BCrich_%28CH%29%2C_Paradeplatz_--_2011_--_1381.jpg",
+      "alt": "Paradeplatz in Zürich",
+      "credit": "Foto: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ]
 }
