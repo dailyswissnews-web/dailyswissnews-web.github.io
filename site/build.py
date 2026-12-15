@@ -297,6 +297,30 @@ class Site:
         return (f'<aside class="follow"><p>Keine wichtige Schweizer News mehr verpassen: Folge uns auf {joined}.</p>'
                 f'<p>Hast du einen Hinweis oder eine Meinung dazu? <a href="mailto:{mail}">Schreib uns</a>.</p></aside>')
 
+    # -- iPhone app (live in the Swiss App Store since 15.12.2026)
+    @property
+    def ios_url(self) -> str:
+        return str(self.cfg.get("app", {}).get("ios_url") or "").strip()
+
+    @property
+    def ios_app_id(self) -> str:
+        return re.sub(r"\D", "", str(self.cfg.get("app", {}).get("ios_app_id") or ""))
+
+    def app_meta(self) -> str:
+        """Safari's official Smart App Banner: iPhone readers see 'Öffnen/Laden' for the App Store app."""
+        if not self.ios_app_id:
+            return ""
+        return f'\n<meta name="apple-itunes-app" content="app-id={self.ios_app_id}">'
+
+    def app_box(self) -> str:
+        """Small promo for the free iPhone app (sidebar and under each article)."""
+        if not self.ios_url:
+            return ""
+        return ('<aside class="app-promo"><p><strong>Die Daily Swiss News App für iPhone</strong><br>'
+                'Kostenlos: Push-Nachrichten, «Für dich» nach Thema und Kanton, Merkliste und Offline-Lesen.</p>'
+                f'<p><a class="app-btn" href="{e(self.ios_url)}" rel="noopener" target="_blank">'
+                'Gratis im App Store laden</a></p></aside>')
+
     def short_time(self, dt: datetime) -> str:
         """'10:25' for today's articles, '2.12.' for older ones (pages are rebuilt with every new article)."""
         local, today = dt.astimezone(ZURICH), self.now.astimezone(ZURICH)
@@ -366,7 +390,7 @@ class Site:
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
 {robots}
-<link rel="canonical" href="{e(canonical)}">{verify}
+<link rel="canonical" href="{e(canonical)}">{verify}{self.app_meta()}
 <link rel="alternate" type="application/rss+xml" title="{e(site)}" href="/feed.xml">
 <link rel="stylesheet" href="/static/style.css?v={asset_version("style.css")}">
 <link rel="icon" href="/static/dsn-icon-48.png" type="image/png" sizes="48x48">
@@ -405,7 +429,7 @@ class Site:
     <p><a href="/ueber-uns/">Über uns</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a> ·
     {'<a href="/newsletter/">Newsletter</a> · ' if self.newsletter_on else ''}<a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> ·
     <a href="/datenschutz.html">Datenschutz</a> · <a href="#" class="cmp-open">Cookie-Einstellungen</a> ·
-    <a href="/feed.xml">RSS</a> · <a href="/app/">App</a></p>
+    <a href="/feed.xml">RSS</a> · <a href="/app/">App</a>{(' · <a href="' + e(self.ios_url) + '" rel="noopener">iPhone-App im App Store</a>') if self.ios_url else ''}</p>
     <p>{social_links}</p>
     <p class="small">© {year} {e(site)}</p>
   </div>
@@ -599,6 +623,7 @@ class Site:
 {('<p class="tags"><span>Themen:</span> ' + " ".join(f"<span class='tag'>{e(t)}</span>" for t in tags) + "</p>") if tags else ""}
 <p class="note">Dieser Beitrag wurde mit Unterstützung automatisierter Werkzeuge {"aus mehreren Quellen" if len(a.sources) > 1 else "aus einer offiziellen Quelle"} zusammengefasst und geprüft. <a href="/redaktion/">So arbeiten wir</a>.</p>
 {self.follow_box()}
+{self.app_box()}
 {self.ads.slot("bottom")}
 {self.newsletter_box()}
 {related_html}
@@ -801,7 +826,7 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
             body = (f'<div class="cols"><section class="main-col">{intro}'
                     f'<h1 class="{"sr" if prefix == "/" else ""}">{e(title)}</h1>'
                     f'{content}{site.pager(prefix, n, pages)}</section>'
-                    f'<aside class="side">{site.ads.slot("sidebar")}{site.newsletter_box() if chunk else ""}'
+                    f'<aside class="side">{site.ads.slot("sidebar")}{site.app_box()}{site.newsletter_box() if chunk else ""}'
                     f'{site.rubriken()}{site.follow_box() if chunk else ""}</aside></div>')
             t = title if n == 1 else f"{title} – Seite {n}"
             # thin pages (empty category, page beyond the end) stay out of Google (AdSense quality)
