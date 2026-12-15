@@ -1,0 +1,45 @@
+{
+  "id": "20261215-0416-w165",
+  "title": "Internationale Operation gegen Hackergruppe AKIRA: Schweizer Behörden beteiligt",
+  "summary": "Behörden haben die IT-Infrastruktur der Hackergruppe AKIRA zerschlagen. Auch die Schweiz war an der internationalen Operation beteiligt.",
+  "body": [
+    "Am 14. Dezember 2026 wurde der Abschluss einer internationalen Operation zur Zerschlagung der IT-Infrastruktur der Hackergruppe AKIRA bekannt gegeben. Die Massnahmen gegen das Netzwerk begannen am 9. Dezember 2026.",
+    "Im Zuge der Ermittlungen wurden über 300 Server und Domain-Namen beschlagnahmt oder gestört. In Rumänien konnte zudem ein ukrainischer Staatsangehöriger festgenommen werden. Die Schweiz stellte über das Bundesamt für Justiz ein Ersuchen um Festnahme und Auslieferung an Rumänien.",
+    "Die Bundesanwaltschaft führt bereits seit April 2024 ein Strafverfahren zu Ransomware-Angriffen der Gruppe AKIRA. Die kriminellen Aktivitäten der Gruppe haben in der Schweiz erhebliche Auswirkungen gezeigt. Mehr als 200 schweizerische Unternehmen wurden Opfer der Angriffe.",
+    "Der Gesamtschaden, der durch die Aktivitäten der Gruppe AKIRA in der Schweiz verursacht wurde, beläuft sich auf mehrere Millionen Franken. Die Behörden arbeiten weiterhin an der Aufarbeitung der Vorfälle, die im Rahmen des laufenden Strafverfahrens untersucht werden."
+  ],
+  "key_points": [
+    "Internationale Zerschlagung der IT-Infrastruktur von AKIRA ab dem 9. Dezember 2026.",
+    "Über 300 Server und Domain-Namen wurden beschlagnahmt oder gestört.",
+    "Festnahme eines ukrainischen Staatsangehörigen in Rumänien auf Ersuchen der Schweiz.",
+    "Mehr als 200 Schweizer Unternehmen von Ransomware-Angriffen betroffen.",
+    "Gesamtschaden in der Schweiz in Höhe von mehreren Millionen Franken."
+  ],
+  "what_it_means": "Unternehmen in der Schweiz waren in grossem Stil von Ransomware-Angriffen betroffen, die nun durch internationale polizeiliche Zusammenarbeit bekämpft werden.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-15T04:16:38+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/vnIhx6VzSTtZ"
+    }
+  ],
+  "event": "2026-12-14T00:00:00+00:00",
+  "tags": [
+    "Bundesanwaltschaft",
+    "AKIRA",
+    "Ransomware",
+    "Bundesamt für Justiz",
+    "IT-Infrastruktur",
+    "Strafverfahren"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/139_Server_Room_01.jpg/1920px-139_Server_Room_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Internationale Operation gegen Hackergruppe AKIRA: Schweizer Behörden beteiligt",
+    "credit": "Foto: Indrajit Das / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261215-0416-w165.jpg"
+}
