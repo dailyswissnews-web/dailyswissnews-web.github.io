@@ -1,0 +1,56 @@
+{
+  "id": "20261215-1001-w168",
+  "title": "ETH Zürich: Wie Ernährung und Epigenetik den Alterungsprozess von Zellen steuern",
+  "summary": "Forschende der ETH Zürich untersuchen den Einfluss von Ernährung auf das biologische Alter von Zellen. Dabei zeigen sich deutliche Unterschiede je nach Zelltyp und Nährstoffzufuhr.",
+  "body": [
+    "An der ETH Zürich untersuchen Forschende intensiv, wie Ernährung und Epigenetik den Alterungsprozess von Zellen beeinflussen. Ferdinand von Meyenn ist Professor für Ernährung und metabolische Epigenetik an der ETH Zürich. Ebenfalls an der Hochschule tätig ist Nina Cabezas-Wallscheid, die als Professorin für Stammzellbiologie und Altern forscht.",
+    "Im Zentrum der wissenschaftlichen Analysen steht das Epigenom. Dieses System bestimmt innerhalb einer Zelle, welche Gene aktiv sind und welche stumm bleiben. Um den Zustand dieser Prozesse zu erfassen, nutzen die Wissenschaftler epigenetische Uhren, welche die Bestimmung des biologischen Alters von Zellen ermöglichen.",
+    "Die Untersuchungen zeigen, dass der Alterungsprozess im Körper nicht einheitlich verläuft. Es wurde festgestellt, dass nicht alle Zellen eines Menschen gleich schnell altern. Dabei spielt die tägliche Ernährung eine entscheidende Rolle für den Verlauf dieser biologischen Vorgänge.",
+    "Eine gesunde Ernährung kann den Alterungsprozess der Zellen verlangsamen. Im Gegensatz dazu haben bestimmte Nahrungsmittel negative Auswirkungen: Fettreiche Lebensmittel und gezuckerte Getränke beschleunigen den Alterungsprozess der Zellen messbar.",
+    "Die Forschung beleuchtet zudem spezifische Eigenschaften verschiedener Zelltypen. So besitzen Fettzellen ein epigenetisches Gedächtnis, das ihre langfristige Reaktion auf Einflüsse prägt. Ein weiterer Fokus liegt auf den Blutstammzellen, die im Knochenmark sitzen und kontinuierlich neue Blutzellen bilden.",
+    "Die Wissenschaftler konnten zudem nachweisen, dass eine Vitamin-A-arme Ernährung die Anzahl der Blutstammzellen verringert. Zudem beeinträchtigt ein Mangel an diesem Vitamin die Funktion dieser wichtigen Zellen im Knochenmark nachhaltig."
+  ],
+  "key_points": [
+    "Ferdinand von Meyenn und Nina Cabezas-Wallscheid erforschen an der ETH Zürich den Einfluss von Ernährung auf das Zellalter.",
+    "Das Epigenom steuert die Genaktivität, während epigenetische Uhren das biologische Alter von Zellen messen.",
+    "Fettreiche Lebensmittel und Zucker beschleunigen die Zellalterung, während eine gesunde Ernährung diese verlangsamen kann.",
+    "Fettzellen verfügen über ein epigenetisches Gedächtnis.",
+    "Eine Vitamin-A-arme Ernährung reduziert die Anzahl und Funktion von Blutstammzellen im Knochenmark."
+  ],
+  "what_it_means": "Die Forschungsergebnisse verdeutlichen, dass die Wahl der Lebensmittel einen direkten Einfluss auf die biologische Alterung der Zellen hat. Eine bewusste Ernährung kann die Funktion lebenswichtiger Zellen wie der Blutstammzellen unterstützen.",
+  "category": "Gesundheit",
+  "region": "",
+  "published": "2026-12-15T10:01:56+01:00",
+  "sources": [
+    {
+      "name": "ETH",
+      "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2026/12/globe-die-zelle-als-uhr-des-koerpers.html"
+    }
+  ],
+  "event": "2026-12-15T07:00:00+00:00",
+  "tags": [
+    "ETH Zürich",
+    "Ernährung",
+    "Epigenetik",
+    "Alterungsprozess",
+    "Zellen",
+    "Blutstammzellen",
+    "Ferdinand von Meyenn",
+    "Nina Cabezas-Wallscheid"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+    "alt": "ETH Zürich: Wie Ernährung und Epigenetik den Alterungsprozess von Zellen steuern",
+    "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg/1280px-Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg",
+      "alt": "Limmat in Zürich",
+      "credit": "Foto: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ],
+  "og_image": "cards/20261215-1001-w168.jpg"
+}
