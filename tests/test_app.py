@@ -71,3 +71,20 @@ def test_app_pages_not_in_sitemaps(tmp_path, monkeypatch):
 def test_legacy_pages_unchanged_urls(tmp_path, monkeypatch):
     out = make(tmp_path, monkeypatch)
     assert (out / "datenschutz.html").is_file() and (out / "datenloeschung.html").is_file()
+
+
+def test_ios_app_store_link_everywhere(tmp_path, monkeypatch):
+    """iPhone app (App Store CH, 15.12.2026): smart banner on every page, promo in articles and listings."""
+    out = make(tmp_path, monkeypatch)
+    url = "https://apps.apple.com/ch/app/id6842919928"
+    for p in out.rglob("*.html"):
+        html = p.read_text()
+        assert '<meta name="apple-itunes-app" content="app-id=6842919928">' in html, p
+        assert f'href="{url}"' in html, p   # footer link
+    home = (out / "index.html").read_text()
+    assert 'class="app-promo"' in home
+    app_page = (out / "app/index.html").read_text()
+    assert "Gratis im App Store laden" in app_page and "__IOS" not in app_page
+    arts = [p for p in (out / "news").rglob("index.html")] if (out / "news").is_dir() else []
+    for p in arts[:5]:
+        assert p.read_text().count('class="app-promo"') == 1, p

@@ -20,6 +20,10 @@
     "telegram": "https://t.me/dailyswissnews",
     "youtube": "https://www.youtube.com/@DailySwissNewsCH"
   },
+  "app": {
+    "ios_url": "https://apps.apple.com/ch/app/id6842919928",
+    "ios_app_id": "6842919928"
+  },
   "categories": [
     "Politik",
     "Wirtschaft",

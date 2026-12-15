@@ -19,6 +19,7 @@ Standard library only.
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import re
 from pathlib import Path
@@ -249,18 +250,25 @@ OFFLINE_HTML = """<article class="story"><h1>Keine Verbindung</h1>
 <p>Du bist gerade offline. Beiträge, die du schon geöffnet hast, kannst du weiterhin lesen.</p>
 <p><a href="/" class="app-btn">Erneut versuchen</a></p></article>"""
 
-APP_HTML = """<p>Daily Swiss News gibt es als App für dein Handy – kostenlos, ohne App-Store und ohne Anmeldung. Die App öffnet sich wie jede andere App vom Home-Bildschirm, startet schneller und zeigt Beiträge, die du schon gelesen hast, auch ohne Internet.</p>
-<p class="app-install-wrap" hidden><button type="button" class="app-btn" data-app-install>App installieren</button></p>
-<h2>iPhone und iPad (Safari)</h2>
-<ol><li>Öffne <strong>dailyswissnews.ch</strong> in Safari.</li>
-<li>Tippe unten auf das Teilen-Symbol (Quadrat mit Pfeil).</li>
-<li>Wähle <strong>«Zum Home-Bildschirm»</strong> und tippe auf <strong>«Hinzufügen»</strong>.</li></ol>
-<h2>Android (Chrome)</h2>
+IOS_HTML = """<h2>iPhone und iPad: im App Store</h2>
+<p>Die App bringt die wichtigsten Schweizer News mit Push-Nachrichten, «Für dich» nach Thema und Kanton, Merkliste, Suche und Offline-Lesen.</p>
+<p><a class="app-btn" href="__IOS_URL__" rel="noopener" target="_blank">Gratis im App Store laden</a></p>
+"""
+
+APP_HTML = """<p>Daily Swiss News gibt es als kostenlose App für dein Handy, ohne Anmeldung.</p>
+__IOS__<p class="app-install-wrap" hidden><button type="button" class="app-btn" data-app-install>App installieren</button></p>
+<h2>Android: als Web-App (Chrome)</h2>
 <ol><li>Öffne <strong>dailyswissnews.ch</strong> in Chrome.</li>
 <li>Tippe oben rechts auf die drei Punkte.</li>
 <li>Wähle <strong>«App installieren»</strong> oder <strong>«Zum Startbildschirm hinzufügen»</strong>.</li></ol>
-<h2>Was die App mit deinen Daten macht</h2>
-<p>Die App ist unsere Website. Sie speichert nur die zuletzt geöffneten Seiten auf deinem Gerät, damit du sie offline lesen kannst. Es gibt kein Konto und keine zusätzlichen Daten. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>"""
+<h2>Was die Web-App mit deinen Daten macht</h2>
+<p>Die Web-App ist unsere Website. Sie speichert nur die zuletzt geöffneten Seiten auf deinem Gerät, damit du sie offline lesen kannst. Es gibt kein Konto und keine zusätzlichen Daten. Mehr dazu in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>"""
+
+
+def app_html(site) -> str:
+    """Install page: App Store link for iPhone (if configured), web-app steps for Android."""
+    ios = IOS_HTML.replace("__IOS_URL__", html.escape(site.ios_url, quote=True)) if site.ios_url else ""
+    return APP_HTML.replace("__IOS__", ios)
 
 
 def write_app(site, out: Path, write) -> None:
@@ -272,5 +280,5 @@ def write_app(site, out: Path, write) -> None:
                                  path="/offline/", noindex=True, body=OFFLINE_HTML))
     write("/app/", site.page(title="Die App", path="/app/", noindex=True,
                              description=f"{site.cfg['site_name']} als kostenlose App für iPhone und Android.",
-                             body=f'<article class="story prose"><h1>Daily Swiss News als App</h1>{APP_HTML}</article>'))
+                             body=f'<article class="story prose"><h1>Daily Swiss News als App</h1>{app_html(site)}</article>'))
     write_api(site, out)
