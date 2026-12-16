@@ -19,8 +19,8 @@ export const SOCIAL: [string, string][] = [
 export const AD_UNITS = {
   iosTop: "ca-app-pub-1187254754388148/1066587815",
   iosBottom: "ca-app-pub-1187254754388148/5319557974",
-  androidTop: "",
-  androidBottom: "",
+  androidTop: "ca-app-pub-1187254754388148/5725249052",
+  androidBottom: "ca-app-pub-1187254754388148/8870287147",
 };
 
 // Push notifications (OneSignal, free plan). Public app id, not a secret.

@@ -26,7 +26,14 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#d52b1e"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -60,7 +67,7 @@
         "react-native-google-mobile-ads",
         {
           "iosAppId": "ca-app-pub-1187254754388148~7945721314",
-          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "androidAppId": "ca-app-pub-1187254754388148~7878650008",
           "userTrackingUsageDescription": "Damit wir dir passendere Werbung zeigen können. Die App bleibt dadurch kostenlos.",
           "skAdNetworkItems": [
             "cstr6suwn9.skadnetwork"
