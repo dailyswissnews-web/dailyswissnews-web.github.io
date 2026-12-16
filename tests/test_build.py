@@ -321,3 +321,21 @@ def test_article_marked_noindex_stays_out_of_google_even_when_long(tmp_path):
     (d / "a.json").write_text(json.dumps(raw))
     assert not build.load_articles(d)[0].indexable
     shutil.rmtree(d)
+
+
+def test_visitor_counter(tmp_path, monkeypatch):
+    """Lana 15.12.2026: cookieless GoatCounter on every page once the account code is set; none without it."""
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    cfg["analytics"] = {"goatcounter": "dailyswissnews"}
+    build.build(cfg, build.load_articles(ROOT / "tests" / "fixtures"))
+    tag = ('<script data-goatcounter="https://dailyswissnews.goatcounter.com/count" '
+           'async src="https://gc.zgo.at/count.js"></script>')
+    for p in ["index.html", "news/2026/12/01/testmeldung-neue-fahrplanregel-ab-dezember/index.html",
+              "datenschutz.html", "kategorie/verkehr/index.html"]:
+        assert (tmp_path / "_site" / p).read_text().count(tag) == 1, p
+    assert "GoatCounter" in (tmp_path / "_site" / "datenschutz.html").read_text()
+    for bad in ("", "x\" onload=\"alert(1)", "../evil"):
+        cfg["analytics"] = {"goatcounter": bad}
+        assert build.counter_head(cfg) == ""
+    assert build.counter_head({}) == ""

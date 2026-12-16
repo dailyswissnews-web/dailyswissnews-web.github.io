@@ -250,6 +250,17 @@ class Ads:
                 f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
 
 
+def counter_head(cfg: dict) -> str:
+    """Visitor counter (Lana 15.12.2026: real visit numbers). GoatCounter: no cookies, no IP stored,
+    hosted in the EU (Hetzner, DE/FI); stays empty until config 'analytics.goatcounter' holds the
+    account code."""
+    code = str((cfg.get("analytics") or {}).get("goatcounter") or "").strip().lower()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,48}", code):
+        return ""
+    return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
+            'async src="https://gc.zgo.at/count.js"></script>')
+
+
 # ---------------------------------------------------------------- layout
 
 class Site:
@@ -408,6 +419,7 @@ class Site:
 <meta name="twitter:image" content="{e(img)}">
 {extra_head}
 {self.ads.head()}
+{counter_head(self.cfg)}
 <script src="/static/site.js?v={asset_version("site.js")}" defer></script>
 </head>
 <body>

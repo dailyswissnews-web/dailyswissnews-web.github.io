@@ -48,6 +48,9 @@
     "in_article_every_n_paragraphs": 2,
     "max_in_article": 3
   },
+  "analytics": {
+    "goatcounter": "dailyswissnews"
+  },
   "newsletter": {
     "form_action": "",
     "email_field": "email",
