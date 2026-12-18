@@ -1,0 +1,45 @@
+{
+  "id": "20261218-0601-w200",
+  "title": "D2USP Plattform: Erforschung digitaler Arbeitsweisen und Produktivität",
+  "summary": "Die Plattform D2USP untersucht den Einfluss digitaler Gerätenutzung auf das Wohlbefinden. Dabei kommen Werkzeuge wie PersonalAnalytics und FlowLight zum Einsatz.",
+  "body": [
+    "Am 16. Dezember 2026 wurde eine Mitteilung zur Entwicklung und Nutzung der Softwareplattform D2USP veröffentlicht. Diese Plattform dient der Erforschung der digitalen Gerätenutzung und deren Einfluss auf Produktivität und Wohlbefinden.",
+    "Ein wesentlicher Bestandteil der Forschungsarbeit ist die Software PersonalAnalytics. Diese wurde von André Meyer entwickelt, wobei die Version, die den Anfang markierte, vor zehn Jahren im Rahmen einer Masterarbeit entstand. Um den Datenschutz zu gewährleisten, werden die Daten von PersonalAnalytics lokal auf dem Gerät der Benutzer gespeichert.",
+    "Ergänzend dazu wird das Projekt FlowLight eingesetzt. Dieses System signalisiert Arbeitskollegen mittels einer Lampe, ob eine Person gerade konzentriert arbeitet.",
+    "Die Forschungsaktivitäten sind in ein breiteres wissenschaftliches Umfeld eingebettet. Die Digital Society Initiative, kurz DSI, wurde im September 2016 eröffnet. Inzwischen zählt die DSI über 1'600 Mitglieder aus verschiedenen Disziplinen, die sich mit den Auswirkungen der Digitalisierung auseinandersetzen."
+  ],
+  "key_points": [
+    "Plattform D2USP erforscht digitale Gerätenutzung und Wohlbefinden.",
+    "PersonalAnalytics speichert Daten lokal auf dem Gerät.",
+    "FlowLight zeigt Konzentrationsphasen durch eine Lampe an.",
+    "Digital Society Initiative umfasst über 1'600 Mitglieder."
+  ],
+  "what_it_means": "Die Forschungsprojekte ermöglichen ein besseres Verständnis darüber, wie digitale Werkzeuge die Konzentration und das Wohlbefinden am Arbeitsplatz beeinflussen.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-18T06:01:45+01:00",
+  "sources": [
+    {
+      "name": "Universität",
+      "url": "http://www.news.uzh.ch/de/articles/news/2026/effizienter-arbeiten-am-computer.html"
+    }
+  ],
+  "event": "2026-12-15T23:00:00+00:00",
+  "tags": [
+    "D2USP",
+    "PersonalAnalytics",
+    "FlowLight",
+    "Digital Society Initiative",
+    "Produktivität",
+    "Wohlbefinden",
+    "digitale Arbeitsweisen"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-1868496.jpg",
+    "alt": "D2USP Plattform: Erforschung digitaler Arbeitsweisen und Produktivität",
+    "credit": "Foto: Pexels / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261218-0601-w200.jpg"
+}
