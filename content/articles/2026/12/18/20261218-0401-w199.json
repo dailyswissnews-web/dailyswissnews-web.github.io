@@ -1,0 +1,44 @@
+{
+  "id": "20261218-0401-w199",
+  "title": "Reifenabrieb in der Schweiz: Grosse Mengen gelangen über die Luft in die Umwelt",
+  "summary": "Eine neue Studie der Empa und Eawag zeigt, dass Reifenabrieb in erheblichem Masse über die Atmosphäre verbreitet wird. Die abgelagerten Mengen übertreffen andere Mikroplastikarten deutlich.",
+  "body": [
+    "Auf Schweizer Strassen entstehen jährlich bis zu 10'000 Tonnen Reifenabrieb. Eine am 15. Dezember 2026 veröffentlichte Studie der Empa und der Eawag belegt nun, dass ein erheblicher Teil dieser Partikel nicht direkt auf dem Boden verbleibt, sondern über die Atmosphäre in die Umwelt gelangt.",
+    "Die Untersuchung wurde im Auftrag des Bundesamtes für Strassen (ASTRA) durchgeführt. Die Ergebnisse zeigen, dass etwa ein Viertel des gesamten Reifenabriebs über den Luftweg transportiert wird. In Schweizer Gebieten unterhalb von 2000 Metern über Meer lagern sich dadurch jährlich rund 2410 Tonnen Reifenabrieb aus der Luft ab.",
+    "Im Vergleich zu anderen Mikroplastikarten ist die atmosphärisch abgelagerte Menge an Reifenabrieb besonders hoch. Die Forschenden stellten fest, dass diese Belastung etwa zehnmal höher ist als diejenige anderer Mikroplastikarten, die ebenfalls in die Umwelt gelangen.",
+    "Um diese Partikel präzise zu identifizieren und zu quantifizieren, nutzten die Forschenden das Verfahren der Pyrolyse-Gaschromatographie-Massenspektrometrie (Py-GC-MS). Diese technische Analyse ermöglichte es, die Mengen des Abriebs in der Atmosphäre genau zu bestimmen und die Ausbreitung besser zu verstehen."
+  ],
+  "key_points": [
+    "Jährlich entstehen auf Schweizer Strassen bis zu 10'000 Tonnen Reifenabrieb.",
+    "Ein Viertel des Abriebs gelangt über die Atmosphäre in die Umwelt.",
+    "Rund 2410 Tonnen lagern sich jährlich unterhalb von 2000 Metern über Meer ab.",
+    "Die Menge ist zehnmal höher als bei anderen Mikroplastikarten."
+  ],
+  "what_it_means": "Die Ergebnisse verdeutlichen, dass Reifenabrieb eine weiträumige Umweltbelastung darstellt, die nicht nur lokal an Strassen, sondern durch atmosphärische Prozesse in der gesamten Schweiz auftritt.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-18T04:01:52+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/ZqUy9fkA2wFp"
+    }
+  ],
+  "event": "2026-12-15T00:00:00+00:00",
+  "tags": [
+    "Reifenabrieb",
+    "Empa",
+    "Eawag",
+    "ASTRA",
+    "Umweltbelastung",
+    "Schweiz"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Car_tire_tracks_in_snow_under_sodium_light.jpg/1920px-Car_tire_tracks_in_snow_under_sodium_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Reifenabrieb in der Schweiz: Grosse Mengen gelangen über die Luft in die Umwelt",
+    "credit": "Foto: W.carter / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261218-0401-w199.jpg"
+}
