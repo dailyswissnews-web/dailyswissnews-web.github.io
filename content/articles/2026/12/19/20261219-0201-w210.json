@@ -1,0 +1,45 @@
+{
+  "id": "20261219-0201-w210",
+  "title": "Anstieg von Cyberangriffen durch KI-Agenten in der Schweiz",
+  "summary": "Das Bundesamt für Cybersicherheit warnt vor einer Zunahme von Angriffen durch KI-Agenten und veröffentlichte dazu einen neuen Bericht.",
+  "body": [
+    "Das Bundesamt für Cybersicherheit (BACS) verzeichnet einen starken Anstieg von Cyberangriffen in der Schweiz. In einer Mitteilung vom 16. Dezember 2026 informierte die Behörde über die aktuelle Bedrohungslage.",
+    "Die statistischen Daten verdeutlichen die Zunahme der Vorfälle. Während im November 2026 insgesamt 82 Meldungen beim BACS eingingen, stieg die Zahl in den ersten zwei Wochen des Dezembers 2026 bereits auf 101 Meldungen an.",
+    "Ein wesentlicher Faktor für diese Entwicklung ist der Einsatz von KI-Agenten. Diese nutzen sogenannte Agentic Offensive Frameworks (AOF), um bekannte Angriffsketten in hoher Geschwindigkeit und Skalierbarkeit auszuführen.",
+    "Das BACS hat zu diesem Thema den Bericht «Cyberbedrohung und Abwehrmassnahmen in Zeiten von KI» publiziert. Die Angriffe betreffen eine Vielzahl von Sektoren, darunter die öffentliche Verwaltung, das Bildungswesen, IT-Dienstleister, Logistik, Energie, Finanz und Versicherung, Telekommunikation sowie Transport.",
+    "Bisher haben die Angriffe zu keinen Ausfällen kritischer Infrastrukturen geführt. In einigen Fällen kam es jedoch zu einem Datenabfluss bei den betroffenen Stellen.",
+    "Zusätzlich zur Zunahme der Angriffe beobachtet das BACS eine steigende Anzahl neu entdeckter Schwachstellen. Diese kletterte von 132 pro Tag im Jahr 2025 auf 325 pro Tag im Jahr 2026.",
+    "Um sich gegen diese Bedrohungen zu schützen, empfiehlt das BACS spezifische Massnahmen. Dazu gehört eine «Patch first, fix later»-Strategie für kritische Schwachstellen sowie die konsequente Absicherung von Systemen mit einer Mehrfaktor-Authentifizierung."
+  ],
+  "key_points": [
+    "Starker Anstieg von Cyberangriffen durch KI-Agenten in der Schweiz.",
+    "Einsatz von Agentic Offensive Frameworks ermöglicht schnelle und skalierbare Angriffe.",
+    "Zahl der täglich entdeckten Schwachstellen stieg von 132 im Jahr 2025 auf 325 im Jahr 2026.",
+    "BACS empfiehlt Mehrfaktor-Authentifizierung und eine «Patch first, fix later»-Strategie."
+  ],
+  "what_it_means": "Unternehmen und öffentliche Institutionen müssen ihre IT-Systeme durch Mehrfaktor-Authentifizierung besser absichern und kritische Schwachstellen priorisiert beheben, um auf die schnellere Angriffswelle durch KI-Agenten zu reagieren.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-19T02:01:43+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/e49tO-t4z6Nk"
+    }
+  ],
+  "event": "2026-12-16T00:00:00+00:00",
+  "tags": [
+    "BACS",
+    "KI-Agenten",
+    "Cyberbedrohung",
+    "Mehrfaktor-Authentifizierung",
+    "Schweiz"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-2296269.jpg",
+    "alt": "Anstieg von Cyberangriffen durch KI-Agenten in der Schweiz",
+    "credit": "Foto: VISHNU_KV / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261219-0201-w210.jpg"
+}
