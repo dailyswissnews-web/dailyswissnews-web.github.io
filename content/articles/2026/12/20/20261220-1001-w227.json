@@ -1,0 +1,44 @@
+{
+  "id": "20261220-1001-w227",
+  "title": "Bundesamt für Statistik publiziert neue Immobilien-Handänderungsstatistik",
+  "summary": "Das Bundesamt für Statistik hat eine neue Statistik zu Immobilien-Handänderungen eingeführt, die künftig jährlich über Eigentumsübertragungen in der Schweiz informiert.",
+  "body": [
+    "Das Bundesamt für Statistik hat am 14. Dezember 2026 die neue Immobilien-Handänderungsstatistik veröffentlicht. Diese neue Datensammlung bietet einen Überblick über Eigentumsübertragungen von Immobilien in der Schweiz.",
+    "Die Grundlage für diese Statistik bilden Daten aus den kantonalen Grundbüchern. Für die Erhebung der Informationen wird die technische Infrastruktur eGRIS genutzt, um die Daten effizient zusammenzuführen.",
+    "Die Statistik erfasst die Eigentumsübertragungen nach verschiedenen Kriterien. Dazu gehören die Handänderungsart, der Objekttyp sowie die geografische Verteilung nach Kanton.",
+    "Die Zeitreihe der Statistik reicht bis in das Jahr 2017 zurück, was einen Vergleich über mehrere Jahre ermöglicht. Die nun publizierten Ergebnisse sind als provisorisch eingestuft.",
+    "Das Bundesamt für Statistik hat angekündigt, dass die Ergebnisse der Statistik künftig jährlich veröffentlicht werden. Damit steht ein kontinuierliches Instrument zur Beobachtung des Immobilienmarktes zur Verfügung."
+  ],
+  "key_points": [
+    "Das Bundesamt für Statistik führt eine neue Immobilien-Handänderungsstatistik ein.",
+    "Die Daten stammen aus kantonalen Grundbüchern und der Infrastruktur eGRIS.",
+    "Die Statistik umfasst Handänderungsarten, Objekttypen und Kantone.",
+    "Die Ergebnisse werden ab sofort jährlich publiziert und reichen bis 2017 zurück."
+  ],
+  "what_it_means": "Die neue Statistik ermöglicht eine genauere Beobachtung der Eigentumsübertragungen auf dem Schweizer Immobilienmarkt durch eine jährliche Datenaktualisierung.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-20T10:01:51+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/unJ9XjSz8HYN"
+    }
+  ],
+  "event": "2026-12-14T00:00:00+00:00",
+  "tags": [
+    "Bundesamt für Statistik",
+    "Immobilien",
+    "Handänderungsstatistik",
+    "eGRIS",
+    "Eigentumsübertragungen"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-1836070.jpg",
+    "alt": "Bundesamt für Statistik publiziert neue Immobilien-Handänderungsstatistik",
+    "credit": "Foto: Pexels / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261220-1001-w227.jpg"
+}
