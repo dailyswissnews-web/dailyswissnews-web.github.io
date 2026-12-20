@@ -1,0 +1,44 @@
+{
+  "id": "20261220-2201-w235",
+  "title": "Mechanismus der Immunisierung von Pflanzenzellen durch RNA-Fragmente entschlüsselt",
+  "summary": "Eine am 14. Dezember 2026 veröffentlichte Studie zeigt, wie Pflanzenzellen durch mobile RNA-Bruchstücke Nachbarzellen vor Viren warnen.",
+  "body": [
+    "Vireninfizierte Pflanzenzellen warnen ihre Nachbarzellen durch mobile RNA-Bruchstücke des Virus-Genoms vor einer Infektion. Dieser Mechanismus der Immunisierung wurde in einer Studie beschrieben, die am 14. Dezember 2026 in der Fachzeitschrift Cell Host & Microbe veröffentlicht wurde.",
+    "Der Prozess beginnt damit, dass zelleigene Enzyme virale doppelsträngige RNA in kleine interferierende RNAs zerschneiden. Diese als vsiRNAs bezeichneten Fragmente bewegen sich von Zelle zu Zelle. Dabei sind sie schneller unterwegs als die eigentlichen Viruspartikel.",
+    "Die Immunisierung durch diese RNA-Fragmente reicht jeweils drei bis vier Zellen weit. Dieser Schutzmechanismus ist für die Pflanze von Bedeutung, da bei einem Fehlen der Enzyme zur Erzeugung von vsiRNAs das Virus ungebremst in der Pflanze verbreitet wird.",
+    "Die Ausbreitung von Pflanzenviren erfolgt häufig durch Blattläuse. Die nun veröffentlichten Erkenntnisse beschreiben den Vorgang, wie Pflanzenzellen durch die mobilen RNA-Bruchstücke auf eine virale Bedrohung reagieren."
+  ],
+  "key_points": [
+    "Pflanzenzellen nutzen mobile RNA-Bruchstücke zur Warnung vor Viren.",
+    "Zelleigene Enzyme erzeugen vsiRNAs, die sich schneller als Viren ausbreiten.",
+    "Die Immunisierung schützt Nachbarzellen in einem Umkreis von drei bis vier Zellen.",
+    "Fehlen die Enzyme zur RNA-Fragmentierung, breitet sich das Virus ungebremst aus."
+  ],
+  "what_it_means": "Der Prozess verdeutlicht die biologische Abwehrstrategie von Pflanzen gegen Viren, die häufig durch Blattläuse übertragen werden.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-20T22:01:53+01:00",
+  "sources": [
+    {
+      "name": "ETH",
+      "url": "https://ethz.ch/de/news-und-veranstaltungen/eth-news/news/2026/12/immunisierung-von-pflanzenzellen-beruht-auf-mobilen-viren-rna-stuecken.html"
+    }
+  ],
+  "event": "2026-12-14T07:00:00+00:00",
+  "tags": [
+    "Pflanzenzellen",
+    "RNA-Fragmente",
+    "Virus",
+    "Immunisierung",
+    "Blattläuse",
+    "Cell Host & Microbe"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-1582256.jpg",
+    "alt": "Mechanismus der Immunisierung von Pflanzenzellen durch RNA-Fragmente entschlüsselt",
+    "credit": "Foto: Vierschilling / Pixabay",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261220-2201-w235.jpg"
+}
