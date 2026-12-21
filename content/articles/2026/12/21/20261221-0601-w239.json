@@ -1,0 +1,47 @@
+{
+  "id": "20261221-0601-w239",
+  "title": "Bundesanwaltschaft erhebt Anklage gegen zwei russische Staatsangehörige wegen Ransomware",
+  "summary": "Die Bundesanwaltschaft hat Anklage gegen zwei russische Staatsangehörige wegen Ransomware-Angriffen erhoben. Die Beschuldigten wurden nach ihrer Festnahme in Thailand an die Schweiz ausgeliefert.",
+  "body": [
+    "Die Bundesanwaltschaft hat beim Bundesstrafgericht Anklage gegen zwei russische Staatsangehörige eingereicht, wie am 17. Dezember 2026 mitgeteilt wurde. Den Angeklagten wird gewerbsmässige Erpressung sowie unrechtmässige Datenbeschaffung und Datenbeschädigung vorgeworfen.",
+    "Die Anklage wurde im Rahmen eines abgekürzten Verfahrens erhoben. Die Bundesanwaltschaft hatte das Strafverfahren in dieser Angelegenheit im Dezember 2023 eröffnet.",
+    "Die Ransomware-Angriffe verursachten einen Schaden von mehreren hunderttausend Schweizer Franken. Die zwei russischen Staatsangehörigen wurden am 9. Februar 2025 in Thailand festgenommen und im Dezember 2025 an die Schweiz ausgeliefert.",
+    "Insgesamt waren drei Personen von den Festnahmen in Thailand betroffen. Während die zwei russischen Staatsangehörigen an die Schweiz überstellt wurden, befindet sich ein dritter Beschuldigter weiterhin in Thailand in Haft.",
+    "Die Ermittlungen und die nun erfolgte Anklageerhebung markieren einen wichtigen Schritt in der Aufarbeitung der Ransomware-Angriffe. Das Bundesstrafgericht wird sich nun mit dem Fall befassen."
+  ],
+  "key_points": [
+    "Anklage gegen zwei russische Staatsangehörige wegen Ransomware-Angriffen",
+    "Vorwürfe umfassen gewerbsmässige Erpressung und Datenbeschädigung",
+    "Schaden in Höhe von mehreren hunderttausend Schweizer Franken",
+    "Auslieferung aus Thailand an die Schweiz im Dezember 2025",
+    "Dritter Beschuldigter verbleibt in thailändischer Haft"
+  ],
+  "what_it_means": "Die Anklageerhebung zeigt, dass die Schweizer Behörden international gegen Cyberkriminalität vorgehen. Betroffene Unternehmen und Institutionen sind bei Ransomware-Angriffen mit erheblichen finanziellen Schäden konfrontiert.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-21T06:01:59+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/VaLWfFh2UncK"
+    }
+  ],
+  "event": "2026-12-17T00:00:00+00:00",
+  "tags": [
+    "Bundesanwaltschaft",
+    "Bundesstrafgericht",
+    "Ransomware",
+    "Cyberkriminalität",
+    "Erpressung",
+    "Datenbeschädigung",
+    "Schweiz"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lausanne_Bundesgericht.jpg/1280px-Lausanne_Bundesgericht.jpg",
+    "alt": "Bundesanwaltschaft erhebt Anklage gegen zwei russische Staatsangehörige wegen Ransomware",
+    "credit": "Foto: Ikiwaner / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261221-0601-w239.jpg"
+}
