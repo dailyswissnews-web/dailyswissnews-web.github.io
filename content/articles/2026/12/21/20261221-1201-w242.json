@@ -1,0 +1,46 @@
+{
+  "id": "20261221-1201-w242",
+  "title": "Datenschutz bei Wahlen: EDÖB und privatim aktualisieren Leitfaden zu KI und Deepfakes",
+  "summary": "Der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte sowie privatim haben den Leitfaden zum Datenschutz bei Wahlen und Abstimmungen überarbeitet. Die neue Fassung berücksichtigt insbesondere den Einsatz von künstlicher Intelligenz.",
+  "body": [
+    "Der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte, kurz EDÖB, und die Konferenz der schweizerischen Datenschutzbeauftragten, privatim, haben eine neue Fassung des Leitfadens zum Datenschutz bei Wahlen und Abstimmungen veröffentlicht. Die Publikation erfolgte am 21. Dezember 2026. Damit löst das Dokument die bisherige Version ab, welche vom 15. Dezember 2022 stammte.",
+    "Der Leitfaden richtet sich an verschiedene Akteure, die im politischen Umfeld tätig sind. Dazu gehören politische Parteien, Interessengruppen sowie Kandidierende. Ebenfalls angesprochen sind alle Akteure, die Personendaten für Zwecke der politischen Mobilisierung bearbeiten.",
+    "Ein zentraler Punkt der neuen Fassung ist die Thematisierung von künstlicher Intelligenz sowie von Deepfakes im politischen Kontext. Die Datenschutzbehörden halten in diesem Zusammenhang fest, dass das geltende Datenschutzrecht auf KI-gestützte Personendatenbearbeitungen direkt anwendbar ist. Dies bedeutet, dass die rechtlichen Rahmenbedingungen auch bei modernen technologischen Anwendungen ihre Gültigkeit behalten.",
+    "Zudem enthält das Dokument klare Vorgaben zur Transparenz. Betroffene Personen müssen über den Zweck, die Funktionsweise sowie die Datenquellen von KI-basierten Datenbearbeitungen informiert werden. Interessierte können den Leitfaden auf der Website des EDÖB sowie auf der Internetseite von privatim abrufen."
+  ],
+  "key_points": [
+    "Aktualisierter Leitfaden zum Datenschutz bei Wahlen und Abstimmungen veröffentlicht.",
+    "Fokus auf künstliche Intelligenz und Deepfakes im politischen Kontext.",
+    "Geltendes Datenschutzrecht ist direkt auf KI-Anwendungen anwendbar.",
+    "Informationspflicht über Zweck, Funktionsweise und Datenquellen bei KI-Einsatz."
+  ],
+  "what_it_means": "Politische Akteure müssen bei der Nutzung von KI-Technologien für Wahlkampfzwecke die geltenden Datenschutzregeln einhalten und die Wählerschaft transparent über die Datenverarbeitung informieren.",
+  "category": "Politik",
+  "region": "",
+  "published": "2026-12-21T12:01:55+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/3oLj6tiON-Eh"
+    }
+  ],
+  "event": "2026-12-21T00:00:00+00:00",
+  "tags": [
+    "Datenschutz",
+    "Wahlen",
+    "Abstimmungen",
+    "EDÖB",
+    "privatim",
+    "künstliche Intelligenz",
+    "Deepfakes",
+    "Personendaten"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Bern_Panorama_von_Rosengarten_20211007.jpg/1920px-Bern_Panorama_von_Rosengarten_20211007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Datenschutz bei Wahlen: EDÖB und privatim aktualisieren Leitfaden zu KI und Deepfakes",
+    "credit": "Foto: Daniel Kraft / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true
+  },
+  "og_image": "cards/20261221-1201-w242.jpg"
+}
