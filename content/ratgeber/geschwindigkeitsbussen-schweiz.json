@@ -1,0 +1,190 @@
+{
+ "slug": "geschwindigkeitsbussen-schweiz",
+ "updated": "2026-12-22",
+ "category": "Verkehr",
+ "title": "Zu schnell gefahren: Bussen, Ausweisentzug und Raserregeln in der Schweiz",
+ "summary": "Von 20 Franken auf der Autobahn bis zum Freiheitsentzug: So viel kostet zu schnelles Fahren in der Schweiz, und ab diesen Werten ist der Führerausweis weg.",
+ "key_points": [
+  "Innerorts kosten 6 bis 10 km/h zu viel 120 Franken, 11 bis 15 km/h 250 Franken.",
+  "Innerorts gibt es ab 16 km/h zu viel eine Anzeige statt einer Ordnungsbusse.",
+  "Ab 21 km/h zu viel innerorts ist der Ausweis mindestens einen Monat weg.",
+  "Raser müssen mit 1 bis 4 Jahren Freiheitsstrafe rechnen."
+ ],
+ "sections": [
+  {
+   "h": "Diese Tempolimiten gelten",
+   "blocks": [
+    {
+     "ul": [
+      "Innerorts: 50 km/h",
+      "Ausserorts: 80 km/h",
+      "Autostrasse: 100 km/h",
+      "Autobahn: 120 km/h"
+     ]
+    },
+    {
+     "p": "Signale vor Ort gehen vor, zum Beispiel in einer Tempo-30-Zone."
+    }
+   ]
+  },
+  {
+   "h": "Die Ordnungsbussen",
+   "blocks": [
+    {
+     "p": "Bei kleineren Überschreitungen zahlst du eine feste Ordnungsbusse. Massgebend ist der Wert nach dem Sicherheitsabzug."
+    },
+    {
+     "table": {
+      "head": [
+       "Zu schnell",
+       "Innerorts",
+       "Ausserorts",
+       "Autobahn"
+      ],
+      "rows": [
+       [
+        "1–5 km/h",
+        "40 Franken",
+        "40 Franken",
+        "20 Franken"
+       ],
+       [
+        "6–10 km/h",
+        "120 Franken",
+        "100 Franken",
+        "60 Franken"
+       ],
+       [
+        "11–15 km/h",
+        "250 Franken",
+        "160 Franken",
+        "120 Franken"
+       ],
+       [
+        "16–20 km/h",
+        "Anzeige",
+        "240 Franken",
+        "180 Franken"
+       ],
+       [
+        "21–25 km/h",
+        "Anzeige",
+        "Anzeige",
+        "260 Franken"
+       ],
+       [
+        "ab 26 km/h",
+        "Anzeige",
+        "Anzeige",
+        "Anzeige"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "Was der Sicherheitsabzug ist",
+   "blocks": [
+    {
+     "p": "Von jeder Messung wird ein Abzug gemacht. Beispiel: Misst das Gerät 87 km/h und beträgt der Abzug 3 km/h, zählen 84 km/h. Wie hoch der Abzug ist, hängt vom Messgerät und vom Tempo ab."
+    }
+   ]
+  },
+  {
+   "h": "Anzeige: Dann wird es teuer",
+   "blocks": [
+    {
+     "p": "Nach einer Anzeige musst du in der Regel mit mindestens 400 Franken rechnen. Bei hohen Überschreitungen ist es deutlich mehr, dann zählen auch deine finanziellen Verhältnisse. Dazu können Verfahrenskosten und Gebühren kommen."
+    }
+   ]
+  },
+  {
+   "h": "Ab wann der Führerausweis weg ist",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Massnahme",
+       "Innerorts",
+       "Ausserorts",
+       "Autobahn"
+      ],
+      "rows": [
+       [
+        "Verwarnung",
+        "16–20 km/h",
+        "21–25 km/h",
+        "26–30 km/h"
+       ],
+       [
+        "mindestens 1 Monat Entzug",
+        "21–24 km/h",
+        "26–29 km/h",
+        "31–34 km/h"
+       ],
+       [
+        "mindestens 3 Monate Entzug",
+        "ab 25 km/h",
+        "ab 30 km/h",
+        "ab 35 km/h"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Eine Verwarnung wirkt wie eine gelbe Karte: Wer innert zwei Jahren wieder erwischt wird, muss den Ausweis abgeben. Bei Wiederholung dauert der Entzug wahrscheinlich deutlich länger."
+    }
+   ]
+  },
+  {
+   "h": "Wer als Raser gilt",
+   "blocks": [
+    {
+     "ul": [
+      "Innerorts: mindestens 40 km/h zu schnell",
+      "Ausserorts: mindestens 60 km/h zu schnell",
+      "Autobahn: mindestens 80 km/h zu schnell"
+     ]
+    },
+    {
+     "p": "Rasern drohen 1 bis 4 Jahre Freiheitsstrafe und eine sehr hohe Geldstrafe. Der Ausweis ist mindestens 2 Jahre weg, zurück gibt es ihn nur mit einem verkehrspsychologischen Gutachten. Auch das Auto kann eingezogen werden."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was kosten 10 km/h zu viel innerorts?",
+   "a": "120 Franken, gerechnet nach dem Sicherheitsabzug."
+  },
+  {
+   "q": "Ab wann gibt es innerorts eine Anzeige?",
+   "a": "Ab 16 km/h zu viel."
+  },
+  {
+   "q": "Wie lange ist der Ausweis weg, wenn ich innerorts 25 km/h zu schnell fahre?",
+   "a": "Mindestens 3 Monate."
+  }
+ ],
+ "sources": [
+  {
+   "name": "ch.ch (Bund): Geschwindigkeitsüberschreitung",
+   "url": "https://www.ch.ch/de/fahrzeuge-und-verkehr/verhalten-im-strassenverkehr/verkehrsregeln/geschwindigkeitsuberschreitung/"
+  },
+  {
+   "name": "Südostschweiz: Bussenkatalog Schweiz",
+   "url": "https://www.suedostschweiz.ch/panorama/bussenkatalog-schweiz-diese-geschwindigkeitsbussen-und-ausweisentzuege-drohen-2195443"
+  },
+  {
+   "name": "Automobil Club der Schweiz (ACS), Bussenkatalog",
+   "url": "https://www.acs.ch/media/docs/sektionen/zuerich/Geblitzt_Bussenkatalog-ACS.pdf"
+  }
+ ],
+ "image": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Semi-fixed_speed_trap_%2816298418425%29.jpg/1280px-Semi-fixed_speed_trap_%2816298418425%29.jpg",
+  "alt": "Mobile Radaranlage am Strassenrand in Staad im Kanton St. Gallen",
+  "credit": "Foto: Kecko / CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Semi-fixed_speed_trap_(16298418425).jpg"
+ }
+}

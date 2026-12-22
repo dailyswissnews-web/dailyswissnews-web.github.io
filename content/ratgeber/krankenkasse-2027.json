@@ -1,0 +1,124 @@
+{
+ "slug": "krankenkasse-2027",
+ "updated": "2026-12-22",
+ "category": "Gesundheit",
+ "title": "Krankenkasse 2027: Prämien, Fristen und wie du vergleichst",
+ "summary": "Die mittlere Krankenkassenprämie steigt 2027 um 5,0 Prozent auf 412 Franken im Monat. Was das für Erwachsene, junge Erwachsene und Kinder heisst und wann du wechseln kannst.",
+ "key_points": [
+  "Mittlere Prämie 2027: 412 Franken im Monat, 19.70 Franken mehr als 2026.",
+  "Erwachsene zahlen im Schnitt 487.60 Franken, junge Erwachsene 338.80 Franken, Kinder 128.10 Franken.",
+  "Die Grundversicherung wechselst du jeweils bis Ende November für das folgende Jahr.",
+  "Jede Krankenkasse muss dich in der Grundversicherung aufnehmen."
+ ],
+ "sections": [
+  {
+   "h": "So viel kostet die Grundversicherung 2027",
+   "blocks": [
+    {
+     "p": "Das Bundesamt für Gesundheit (BAG) hat die Prämien für 2027 am 29. September 2026 bekannt gegeben. Die mittlere Prämie über alle Versicherten steigt um 5,0 Prozent. Die Beträge sind Durchschnittswerte pro Monat:"
+    },
+    {
+     "table": {
+      "head": [
+       "Altersgruppe",
+       "Prämie 2027",
+       "Mehr als 2026"
+      ],
+      "rows": [
+       [
+        "Erwachsene",
+        "487.60 Franken",
+        "22.80 Franken (4,9 %)"
+       ],
+       [
+        "Junge Erwachsene",
+        "338.80 Franken",
+        "15.40 Franken (4,8 %)"
+       ],
+       [
+        "Kinder",
+        "128.10 Franken",
+        "5.70 Franken (4,6 %)"
+       ],
+       [
+        "Alle zusammen",
+        "412 Franken",
+        "19.70 Franken (5,0 %)"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Die mittlere Prämie ergibt sich aus allen bezahlten Prämien, geteilt durch die Zahl der Versicherten. Deine eigene Prämie kann deutlich höher oder tiefer sein."
+    }
+   ]
+  },
+  {
+   "h": "Wovon deine eigene Prämie abhängt",
+   "blocks": [
+    {
+     "ul": [
+      "Wohnort: Die Prämien unterscheiden sich je nach Kanton und Region.",
+      "Alter: Für Kinder, junge Erwachsene und Erwachsene gelten verschiedene Prämien.",
+      "Franchise: der Betrag, den du pro Jahr zuerst selbst bezahlst.",
+      "Versicherungsmodell: Modelle mit eingeschränkter Wahl der Ärztin oder des Arztes sind eine eigene Kategorie im Prämienrechner.",
+      "Krankenkasse: Die Leistungen der Grundversicherung sind gesetzlich festgelegt, die Prämien sind es nicht."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Warum die Prämien steigen",
+   "blocks": [
+    {
+     "p": "Die Prämien folgen den Gesundheitskosten. Diese stiegen 2025 um 5,3 Prozent, für 2026 schätzt der Bund 4,7 Prozent und für 2027 erwartet er 5,0 Prozent. Als Gründe nennt das BAG die Alterung der Bevölkerung, medizinische Innovationen und mehr Behandlungen pro erkrankter Person. Seit 2024 kommen höhere Tarife dazu, sowohl ambulant als auch im Spital."
+    }
+   ]
+  },
+  {
+   "h": "Wechseln: diese Fristen gelten",
+   "blocks": [
+    {
+     "p": "Die Krankenkassen müssen dir die neue Prämie bis Ende Oktober mitteilen. Bis Ende November kannst du die Grundversicherung wechseln oder dein Modell anpassen. Für 2027 ist dieser Termin vorbei. Den nächsten Vergleich machst du am besten im Herbst 2027, sobald die Prämien für 2028 bekannt sind."
+    },
+    {
+     "p": "In der Grundversicherung muss jede Krankenkasse jede Person aufnehmen."
+    }
+   ]
+  },
+  {
+   "h": "So vergleichst du kostenlos",
+   "blocks": [
+    {
+     "p": "Der Bund betreibt mit priminfo.ch einen eigenen Prämienrechner. Du gibst Wohnort, Alter, Franchise und Modell ein und siehst die Angebote nach Preis sortiert. In der Rubrik «Prämienberatung» stehen Spartipps und Musterbriefe."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie stark steigen die Krankenkassenprämien 2027?",
+   "a": "Im Durchschnitt um 5,0 Prozent auf 412 Franken pro Monat."
+  },
+  {
+   "q": "Bis wann kann ich die Grundversicherung wechseln?",
+   "a": "Jeweils bis Ende November für das folgende Jahr."
+  },
+  {
+   "q": "Darf mich eine Krankenkasse ablehnen?",
+   "a": "In der Grundversicherung nicht. Jede Kasse muss jede Person aufnehmen."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bundesamt für Gesundheit (BAG), Medienmitteilung vom 29. September 2026",
+   "url": "https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX"
+  }
+ ],
+ "image": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Inselspital_2023_01.jpg/1280px-Inselspital_2023_01.jpg",
+  "alt": "Inselspital in Bern",
+  "credit": "Foto: Hadi / CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Inselspital_2023_01.jpg"
+ }
+}

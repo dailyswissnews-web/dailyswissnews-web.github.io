@@ -1,0 +1,114 @@
+{
+ "slug": "13-ahv-rente",
+ "updated": "2026-12-22",
+ "category": "Politik",
+ "title": "13. AHV-Rente: Wer sie bekommt und wie viel es ist",
+ "summary": "Im Dezember 2026 wurde die 13. AHV-Rente zum ersten Mal ausbezahlt. Wer Anspruch hat, wie der Betrag berechnet wird und was für Ergänzungsleistungen gilt.",
+ "key_points": [
+  "Rund 2,6 Millionen Rentnerinnen und Rentner erhalten sie, immer im Dezember.",
+  "Der Betrag ist ein Zwölftel der Altersrenten des Jahres.",
+  "Ein Antrag ist nicht nötig.",
+  "Für IV-, Witwen-, Witwer- und Waisenrenten gibt es keine 13. Rente."
+ ],
+ "sections": [
+  {
+   "h": "Wer die 13. Rente bekommt",
+   "blocks": [
+    {
+     "p": "Anspruch hat, wer im Dezember eine Altersrente der AHV erhält. Die Ausgleichskasse zahlt den Zuschlag automatisch mit der Dezemberrente aus. Du musst nichts beantragen."
+    },
+    {
+     "p": "Renten für Witwen, Witwer und Waisen sowie IV-Renten werden weiterhin zwölfmal im Jahr ausbezahlt."
+    }
+   ]
+  },
+  {
+   "h": "So wird der Betrag berechnet",
+   "blocks": [
+    {
+     "p": "Die 13. Rente ist ein Zwölftel aller Altersrenten, die du im Jahr erhalten hast. Kinderrenten und der Rentenzuschlag für Frauen der Übergangsgeneration zählen nicht mit. Der Betrag wird auf ganze Franken gerundet."
+    }
+   ]
+  },
+  {
+   "h": "Drei Beispiele des Bundes",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Situation 2026",
+       "13. Rente"
+      ],
+      "rows": [
+       [
+        "Das ganze Jahr 1540 Franken Rente im Monat",
+        "1540 Franken"
+       ],
+       [
+        "Rente erst ab Juli, 2520 Franken im Monat",
+        "1260 Franken"
+       ],
+       [
+        "Januar bis Mai 1976 Franken, ab Juni 2371 Franken mit Witwerzuschlag",
+        "2206 Franken"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Wer erst im Lauf des Jahres pensioniert wird, bekommt also nur den Anteil für die Monate mit Rente."
+    }
+   ]
+  },
+  {
+   "h": "Ergänzungsleistungen bleiben gleich",
+   "blocks": [
+    {
+     "p": "Die 13. AHV-Rente darf nicht dazu führen, dass Ergänzungsleistungen gekürzt oder gestrichen werden. Sie zählt bei der Berechnung nicht als Einkommen."
+    }
+   ]
+  },
+  {
+   "h": "Wohnsitz im Ausland",
+   "blocks": [
+    {
+     "p": "Schweizer Staatsangehörige bekommen die 13. Rente auch im Ausland. Bei anderen Staatsangehörigen kommt es auf das Abkommen mit dem jeweiligen Land an: Wird die Altersrente dorthin ausbezahlt, gilt das auch für die 13. Rente."
+    }
+   ]
+  },
+  {
+   "h": "Was sie kostet",
+   "blocks": [
+    {
+     "p": "Für 2026 rechnet der Bund mit Kosten von 4,1 Milliarden Franken. Davon trägt er selbst rund 800 Millionen Franken, denn er zahlt gesetzlich 20,2 Prozent der AHV-Ausgaben. Die Stimmberechtigten hatten der 13. Rente am 3. März 2024 zugestimmt."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wann wird die 13. AHV-Rente ausbezahlt?",
+   "a": "Jedes Jahr im Dezember, zusammen mit der Dezemberrente."
+  },
+  {
+   "q": "Muss ich die 13. Rente beantragen?",
+   "a": "Nein, sie kommt automatisch."
+  },
+  {
+   "q": "Gibt es eine 13. IV-Rente?",
+   "a": "Nein. Die 13. Rente gibt es nur für Altersrenten."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bundesamt für Sozialversicherungen (BSV): Umsetzung 13. AHV-Rente",
+   "url": "https://www.bsv.admin.ch/de/umsetzung-13-ahv-rente"
+  }
+ ],
+ "image": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Senior-3336451_1920.jpg/1280px-Senior-3336451_1920.jpg",
+  "alt": "Älteres Paar geht Hand in Hand, von hinten gesehen",
+  "credit": "Foto: pasja1000 / Pixabay / CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Senior-3336451_1920.jpg"
+ }
+}

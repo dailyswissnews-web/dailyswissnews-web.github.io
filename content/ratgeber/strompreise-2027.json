@@ -1,0 +1,122 @@
+{
+ "slug": "strompreise-2027",
+ "updated": "2026-12-22",
+ "category": "Wirtschaft",
+ "title": "Strompreise 2027: Was ein Haushalt bezahlt und warum",
+ "summary": "Strom wird 2027 im Mittel rund 4 Prozent günstiger. Ein typischer Haushalt zahlt 1194 Franken im Jahr. Woraus der Preis besteht und wo du deinen Tarif findest.",
+ "key_points": [
+  "Mittlerer Preis 2027: 26,5 Rappen pro Kilowattstunde, 1,2 Rappen weniger als 2026.",
+  "Ein Haushalt mit 4500 Kilowattstunden zahlt 1194 Franken im Jahr, 53 Franken weniger.",
+  "Die Energie wird billiger, das Netz etwas teurer.",
+  "Die Tarife unterscheiden sich je nach Netzbetreiber stark."
+ ],
+ "sections": [
+  {
+   "h": "So viel kostet Strom 2027",
+   "blocks": [
+    {
+     "p": "Die Eidgenössische Elektrizitätskommission (ElCom) hat am 8. September 2026 die Tarife ausgewertet. Der mittlere Tarif in der Grundversorgung sinkt um rund 4 Prozent auf 26,5 Rappen pro Kilowattstunde. Ein typischer Haushalt mit einem Verbrauch von 4500 Kilowattstunden zahlt damit 1194 Franken im Jahr."
+    }
+   ]
+  },
+  {
+   "h": "Woraus der Strompreis besteht",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Bestandteil",
+       "2026",
+       "2027"
+      ],
+      "rows": [
+       [
+        "Energie",
+        "12,11 Rp./kWh",
+        "11,35 Rp./kWh"
+       ],
+       [
+        "Netz",
+        "10,73 Rp./kWh",
+        "10,94 Rp./kWh"
+       ],
+       [
+        "Netzzuschlag",
+        "2,3 Rp./kWh",
+        "2,3 Rp./kWh"
+       ],
+       [
+        "Abgaben an das Gemeinwesen",
+        "1 Rp./kWh",
+        "1 Rp./kWh"
+       ],
+       [
+        "Stromreserve",
+        "0,41 Rp./kWh",
+        "0,17 Rp./kWh"
+       ],
+       [
+        "Solidarisierte Kosten",
+        "0,05 Rp./kWh",
+        "0,19 Rp./kWh"
+       ],
+       [
+        "Messung",
+        "74.40 Franken im Jahr",
+        "78.48 Franken im Jahr"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Die Werte sind Medianwerte: Die Hälfte der Tarife liegt darüber, die andere Hälfte darunter. Deshalb ergeben die einzelnen Teile zusammen nicht genau den Gesamtpreis."
+    }
+   ]
+  },
+  {
+   "h": "Warum die Energie billiger wird",
+   "blocks": [
+    {
+     "p": "Teure Beschaffungsverträge laufen aus, und die Preise im Grosshandel haben sich stabilisiert. Sie bleiben aber auf hohem Niveau. Der Anstieg im Grosshandel seit März 2026 wirkt sich laut ElCom auf die Tarife 2027 kaum aus, in den Folgejahren aber schon."
+    }
+   ]
+  },
+  {
+   "h": "So findest du deinen Tarif",
+   "blocks": [
+    {
+     "p": "Rund 580 Netzbetreiber legen ihre Tarife selbst fest, und die Unterschiede sind gross. Auf strompreis.elcom.admin.ch gibst du deine Gemeinde ein und siehst, was du zahlst und was andere Gemeinden zahlen."
+    },
+    {
+     "p": "Die ElCom genehmigt die Tarife nicht im Voraus. Sie kann sie aber prüfen und eine Senkung anordnen."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wird Strom 2027 günstiger?",
+   "a": "Ja, im Mittel um rund 4 Prozent. In einzelnen Gemeinden kann es anders sein."
+  },
+  {
+   "q": "Wie viel zahlt ein typischer Haushalt?",
+   "a": "1194 Franken im Jahr bei einem Verbrauch von 4500 Kilowattstunden."
+  },
+  {
+   "q": "Wo sehe ich den Strompreis meiner Gemeinde?",
+   "a": "Auf der Website strompreis.elcom.admin.ch."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Eidgenössische Elektrizitätskommission (ElCom), Medienmitteilung vom 8. September 2026",
+   "url": "https://www.admin.ch/de/newnsb/1miE201yRzoA"
+  }
+ ],
+ "image": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Berninavalley_to_Morteratsch-High-voltage_line-01.jpg/1280px-Berninavalley_to_Morteratsch-High-voltage_line-01.jpg",
+  "alt": "Hochspannungsleitung im Val Bernina bei Pontresina",
+  "credit": "Foto: Asurnipal / CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berninavalley_to_Morteratsch-High-voltage_line-01.jpg"
+ }
+}

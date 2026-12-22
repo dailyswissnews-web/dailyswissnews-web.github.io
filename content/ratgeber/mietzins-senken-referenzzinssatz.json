@@ -1,0 +1,109 @@
+{
+ "slug": "mietzins-senken-referenzzinssatz",
+ "updated": "2026-12-22",
+ "category": "Wirtschaft",
+ "title": "Miete senken: So nutzt du den Referenzzinssatz von 1,25 Prozent",
+ "summary": "Beruht deine Miete noch auf einem Referenzzinssatz von 1,5 Prozent oder mehr, hast du grundsätzlich Anspruch auf eine Senkung. So prüfst du es und so gehst du vor.",
+ "key_points": [
+  "Der Referenzzinssatz liegt seit dem 2. September 2025 bei 1,25 Prozent.",
+  "Bei 1,5 Prozent oder mehr im Vertrag besteht grundsätzlich ein Anspruch auf Senkung.",
+  "Du verlangst die Senkung schriftlich beim Vermieter.",
+  "Bei einem Nein oder ohne Antwort innert 30 Tagen hast du 30 Tage Zeit für die Schlichtungsbehörde."
+ ],
+ "sections": [
+  {
+   "h": "Was der Referenzzinssatz ist",
+   "blocks": [
+    {
+     "p": "Der hypothekarische Referenzzinssatz gilt für die Mieten in der ganzen Schweiz. Er stützt sich auf den Durchschnittszins aller inländischen Hypotheken und wird in Viertelprozenten angegeben. Das Bundesamt für Wohnungswesen (BWO) veröffentlicht ihn alle drei Monate."
+    },
+    {
+     "p": "Am 1. Dezember 2026 hat das BWO bestätigt: Der Satz bleibt bei 1,25 Prozent. Der Durchschnittszins lag am Stichtag 30. September 2026 bei 1,31 Prozent. Der Referenzzinssatz ändert sich erst, wenn der Durchschnitt unter 1,13 Prozent fällt oder über 1,37 Prozent steigt. Die nächste Mitteilung ist für den 1. März 2027 vorgesehen."
+    }
+   ]
+  },
+  {
+   "h": "Schritt 1: Auf welchem Satz beruht deine Miete?",
+   "blocks": [
+    {
+     "p": "Schau in den Mietvertrag oder in die letzte Mitteilung über eine Mietzinsänderung. Dort steht meist, welcher Referenzzinssatz gilt."
+    },
+    {
+     "table": {
+      "head": [
+       "Satz in deinem Vertrag",
+       "Was das heisst"
+      ],
+      "rows": [
+       [
+        "1,25 %",
+        "Kein neuer Anspruch aus dem Referenzzinssatz."
+       ],
+       [
+        "1,5 % oder mehr",
+        "Grundsätzlich Anspruch auf eine Senkung."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Ausnahmen sind indexierte und gestaffelte Mieten sowie Umsatzmieten bei Geschäftsräumen. Bei geförderten Wohnungen gilt oft eine eigene Regelung."
+    }
+   ]
+  },
+  {
+   "h": "Schritt 2: Senkung schriftlich verlangen",
+   "blocks": [
+    {
+     "p": "Du kannst die Senkung auf den nächsten Kündigungstermin verlangen. Das Begehren stellst du schriftlich und zuerst direkt beim Vermieter. Die Zürcher Gerichte stellen dafür einen Musterbrief bereit."
+    }
+   ]
+  },
+  {
+   "h": "Schritt 3: Wenn der Vermieter ablehnt oder schweigt",
+   "blocks": [
+    {
+     "p": "Lehnt der Vermieter ab, senkt er zu wenig oder antwortet er nicht innert 30 Tagen, kannst du innert 30 Tagen an die Schlichtungsbehörde gelangen. Halte diese Frist unbedingt ein."
+    }
+   ]
+  },
+  {
+   "h": "Warum die Senkung kleiner ausfallen kann",
+   "blocks": [
+    {
+     "p": "Der Vermieter darf andere Kosten gegenrechnen. Die Teuerung kann zu 40 Prozent angerechnet werden, auch höhere Unterhalts- und Betriebskosten können eine Rolle spielen. Deshalb lohnt es sich, die Berechnung in der Antwort genau zu lesen."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie hoch ist der Referenzzinssatz aktuell?",
+   "a": "1,25 Prozent, unverändert seit dem 2. September 2025. Stand: Mitteilung vom 1. Dezember 2026."
+  },
+  {
+   "q": "Senkt der Vermieter die Miete automatisch?",
+   "a": "Darauf solltest du dich nicht verlassen. Du verlangst die Senkung selbst und schriftlich."
+  },
+  {
+   "q": "Wann wird der Referenzzinssatz wieder bekannt gegeben?",
+   "a": "Die nächste Mitteilung ist für den 1. März 2027 vorgesehen."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bundesamt für Wohnungswesen (BWO), Medienmitteilung vom 1. Dezember 2026",
+   "url": "https://www.bwo.admin.ch/de/newnsb/1EQUzdyTB18f"
+  },
+  {
+   "name": "Gerichte des Kantons Zürich: Mietzinssenkung",
+   "url": "https://www.gerichte-zh.ch/themen/miete/mietzinsgestaltung/mietzinssenkung"
+  }
+ ],
+ "image": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Wohnsiedlung_Luggweg_BAZ_019980.jpg/1280px-Wohnsiedlung_Luggweg_BAZ_019980.jpg",
+  "alt": "Mehrfamilienhäuser der Wohnsiedlung Luggweg in Zürich",
+  "credit": "Foto: Thomas Hussel / CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wohnsiedlung_Luggweg_BAZ_019980.jpg"
+ }
+}
