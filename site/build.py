@@ -29,6 +29,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import app  # noqa: E402  (site/app.py)
+import guides  # noqa: E402  (site/guides.py)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
@@ -267,6 +268,7 @@ class Site:
     def __init__(self, cfg: dict, articles: list[Article]):
         self.cfg = cfg
         self.articles = articles
+        self.guides: list[dict] = []      # content/ratgeber (site/guides.py), set by build()
         self.ads = Ads(cfg.get("ads", {}))
         self.base = cfg["base_url"].rstrip("/")
         self.now = datetime.now(timezone.utc)
@@ -289,6 +291,8 @@ class Site:
             s = slugify(c)
             cur = ' aria-current="page"' if active == s else ""
             links.append(f'<a href="/kategorie/{s}/"{cur}>{e(c)}</a>')
+        if self.guides:
+            links.append('<a href="/ratgeber/"%s>Ratgeber</a>' % (' aria-current="page"' if active == "ratgeber" else ""))
         return '<nav class="cats" aria-label="Kategorien">' + "".join(links) + "</nav>"
 
     SOCIAL_NAMES = (("x", "X"), ("facebook", "Facebook"), ("instagram", "Instagram"),
@@ -438,7 +442,7 @@ class Site:
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p><a href="/ueber-uns/">Über uns</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a> ·
+    <p><a href="/ueber-uns/">Über uns</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a> ·{' <a href="/ratgeber/">Ratgeber</a> ·' if self.guides else ''}
     {'<a href="/newsletter/">Newsletter</a> · ' if self.newsletter_on else ''}<a href="/kontakt/">Kontakt</a> · <a href="/impressum/">Impressum</a> ·
     <a href="/datenschutz.html">Datenschutz</a> · <a href="#" class="cmp-open">Cookie-Einstellungen</a> ·
     <a href="/feed.xml">RSS</a> · <a href="/app/">App</a>{(' · <a href="' + e(self.ios_url) + '" rel="noopener">iPhone-App im App Store</a>') if self.ios_url else ''}</p>
@@ -640,7 +644,7 @@ class Site:
 {self.newsletter_box()}
 {related_html}
 </article>
-<aside class="side">{self.ads.slot("sidebar")}{self.side_latest(exclude=a)}</aside>
+<aside class="side">{self.ads.slot("sidebar")}{self.side_latest(exclude=a)}{guides.box(self.guides)}</aside>
 </div>"""
         return self.page(title=a.title, description=a.summary[:160], path=a.path, body=body,
                          active=a.cat_slug, og_type="article",
@@ -809,6 +813,7 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     cfg = cfg or json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8"))
     articles = load_articles() if articles is None else articles
     site = Site(cfg, articles)
+    site.guides = guides.load(ROOT / "content" / "ratgeber")
 
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
@@ -839,7 +844,7 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
                     f'<h1 class="{"sr" if prefix == "/" else ""}">{e(title)}</h1>'
                     f'{content}{site.pager(prefix, n, pages)}</section>'
                     f'<aside class="side">{site.ads.slot("sidebar")}{site.app_box()}{site.newsletter_box() if chunk else ""}'
-                    f'{site.rubriken()}{site.follow_box() if chunk else ""}</aside></div>')
+                    f'{site.rubriken()}{guides.box(site.guides)}{site.follow_box() if chunk else ""}</aside></div>')
             t = title if n == 1 else f"{title} – Seite {n}"
             # thin pages (empty category, page beyond the end) stay out of Google (AdSense quality)
             thin = prefix != "/" and not any(a.indexable for a in items)
@@ -869,6 +874,10 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     ]
     for path, html in info:
         write(path, html)
+    for g in site.guides:
+        write(g["path"], guides.page(site, g, [o for o in site.guides if o is not g]))
+    if site.guides:
+        write("/ratgeber/", guides.index(site, site.guides))
 
     # legacy URLs that must keep working (linked from the Meta app settings)
     pages_dir = SITE_DIR / "pages"
@@ -888,6 +897,8 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     static_paths = ["/", "/impressum/", "/kontakt/", "/ueber-uns/", "/redaktion/", "/datenschutz.html"]
     if site.newsletter_on:
         static_paths.append("/newsletter/")
+    if site.guides:
+        static_paths += ["/ratgeber/"] + [g["path"] for g in site.guides]
     static_paths += [f"/kategorie/{slugify(c)}/" for c in site.categories
                      if any(a.indexable and a.category == c for a in articles)]
     (OUT_DIR / "sitemap.xml").write_text(sitemap(site, static_paths), encoding="utf-8")

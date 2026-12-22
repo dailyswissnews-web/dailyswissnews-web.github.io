@@ -1,0 +1,113 @@
+{
+ "slug": "autobahnvignette-2027",
+ "updated": "2026-12-22",
+ "category": "Verkehr",
+ "title": "Autobahnvignette 2027: Preis, Gültigkeit und E-Vignette",
+ "summary": "Die Vignette 2027 kostet 40 Franken und gilt bis Ende Januar 2028. Kleber oder E-Vignette: die Unterschiede, die Busse und die häufigsten Fehler.",
+ "key_points": [
+  "Preis: 40 Franken für das ganze Jahr.",
+  "Gültig vom 1. Dezember 2026 bis 31. Januar 2028.",
+  "Die E-Vignette hängt am Kontrollschild, der Kleber am Fahrzeug.",
+  "Ohne Vignette: 200 Franken Busse plus 40 Franken für die Vignette."
+ ],
+ "sections": [
+  {
+   "h": "Preis und Gültigkeit",
+   "blocks": [
+    {
+     "p": "Die Vignette 2027 kostet 40 Franken. Sie gilt vom 1. Dezember 2026 bis zum 31. Januar 2028. Die Vignette 2026 ist noch bis zum 31. Januar 2027 gültig. Tages-, Wochen- oder Monatsvignetten gibt es nicht."
+    }
+   ]
+  },
+  {
+   "h": "Wer eine Vignette braucht",
+   "blocks": [
+    {
+     "p": "Du brauchst sie auf Autobahnen und Autostrassen für Autos, Motorräder, Anhänger, Wohnwagen, Lieferwagen und Camper bis 3,5 Tonnen. Für schwerere Fahrzeuge gilt stattdessen die Schwerverkehrsabgabe."
+    }
+   ]
+  },
+  {
+   "h": "Kleber oder E-Vignette?",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "",
+       "E-Vignette",
+       "Klebevignette"
+      ],
+      "rows": [
+       [
+        "Gebunden an",
+        "Kontrollschild",
+        "Fahrzeug"
+       ],
+       [
+        "Wechselschild",
+        "eine genügt für das Schild",
+        "eine pro Fahrzeug"
+       ],
+       [
+        "Kaufen",
+        "online auf e-vignette.ch",
+        "Tankstelle, Post, Zoll, online bei der Post"
+       ],
+       [
+        "Preis",
+        "40 Franken",
+        "40 Franken"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Beide Varianten gelten gleich. Mit Wechselschildern sparst du mit der E-Vignette Geld."
+    }
+   ]
+  },
+  {
+   "h": "Richtig aufkleben",
+   "blocks": [
+    {
+     "p": "Die Klebevignette gehört innen und gut sichtbar an die Windschutzscheibe. Bei Anhängern und anderen Fahrzeugen ohne Scheibe klebst du sie auf einen gut sichtbaren Teil, der sich nicht austauschen lässt. Eine aufgeklebte Vignette darfst du nicht ablösen und auf ein anderes Fahrzeug kleben, auch nicht auf dein eigenes."
+    }
+   ]
+  },
+  {
+   "h": "Die Busse",
+   "blocks": [
+    {
+     "p": "Wer ohne gültige Vignette auf der Autobahn fährt, zahlt 200 Franken. Dazu kommen 40 Franken für die Vignette."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Bis wann gilt die Vignette 2026?",
+   "a": "Bis zum 31. Januar 2027."
+  },
+  {
+   "q": "Gibt es eine Vignette für einen Tag oder einen Monat?",
+   "a": "Nein, es gibt nur die Jahresvignette."
+  },
+  {
+   "q": "Brauche ich für den Anhänger eine eigene Vignette?",
+   "a": "Ja, auch Anhänger bis 3,5 Tonnen brauchen eine Vignette."
+  }
+ ],
+ "sources": [
+  {
+   "name": "ch.ch (Bund): Autobahnvignette",
+   "url": "https://www.ch.ch/de/reisen-und-auswandern/ferien-in-der-schweiz/autobahnvignette/"
+  }
+ ],
+ "image": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Swiss-motorway-road-tax-vignette.jpg",
+  "alt": "Schweizer Autobahnvignette, hier die Ausgabe 2025",
+  "credit": "Foto: FlippyFlink / CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swiss-motorway-road-tax-vignette.jpg",
+  "contain": true
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "slug": "oev-preise-2027",
+ "updated": "2026-12-22",
+ "category": "Verkehr",
+ "title": "ÖV-Preise: Was GA, Halbtax und Billette jetzt kosten",
+ "summary": "Seit dem 13. Dezember 2026 ist der öffentliche Verkehr teurer. Die neuen Preise für GA und Halbtax, die Aufschläge der Verbünde und die wichtigsten Neuerungen im Fahrplan.",
+ "key_points": [
+  "GA 2. Klasse für Erwachsene: 4095 Franken statt 3995 Franken.",
+  "Halbtax: 195 Franken, 5 Franken mehr als bisher.",
+  "Einzelbillette kosten im Schnitt 4,4 Prozent mehr.",
+  "Bei Kindern, Jugendlichen und Familien ändert sich wenig oder nichts."
+ ],
+ "sections": [
+  {
+   "h": "Die neuen Preise",
+   "blocks": [
+    {
+     "p": "Die Branchenorganisation Alliance SwissPass hat die nationalen Billette und Abos auf den Fahrplanwechsel vom 13. Dezember 2026 im Schnitt um 3,6 Prozent erhöht."
+    },
+    {
+     "table": {
+      "head": [
+       "Angebot",
+       "Neu",
+       "Bisher"
+      ],
+      "rows": [
+       [
+        "GA 2. Klasse, Erwachsene",
+        "4095 Franken",
+        "3995 Franken"
+       ],
+       [
+        "GA 1. Klasse, Erwachsene",
+        "6770 Franken",
+        "6520 Franken"
+       ],
+       [
+        "Halbtax",
+        "195 Franken",
+        "190 Franken"
+       ],
+       [
+        "Einzelbillette",
+        "im Schnitt 4,4 % teurer",
+        "–"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "Regionale Verbünde",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Verbund",
+       "Aufschlag im Schnitt"
+      ],
+      "rows": [
+       [
+        "Libero (Bern, Solothurn)",
+        "3,5 %"
+       ],
+       [
+        "Tarifverbund Nordwestschweiz",
+        "3,4 %"
+       ],
+       [
+        "Ostwind",
+        "2,5 %"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Fährst du vor allem in deiner Region, zählt der Preis deines Verbunds und nicht der nationale Durchschnitt."
+    }
+   ]
+  },
+  {
+   "h": "Lohnt sich das Halbtax?",
+   "blocks": [
+    {
+     "p": "Mit dem Halbtax bezahlst du in der Regel den halben Preis. Bei 195 Franken im Jahr ist es also bezahlt, sobald du für mehr als 390 Franken Billette zum vollen Preis kaufen würdest. Das sind 32.50 Franken im Monat."
+    }
+   ]
+  },
+  {
+   "h": "Neu im Fahrplan",
+   "blocks": [
+    {
+     "ul": [
+      "Mehr Sitzplätze zwischen Luzern und Zürich.",
+      "Neuer Nachtzug am Wochenende zwischen Zürich und Chur mit Halt am Flughafen.",
+      "Direkte Züge am Wochenende vom Zürcher Oberland nach Unterterzen und Sargans.",
+      "Ab April 2027 drei TGV-Fahrten am Tag zwischen Lausanne, Genf und Paris.",
+      "Ab Juli 2027 direkte Züge von Basel nach Brüssel, jeweils Freitag bis Sonntag."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Baustellen 2027",
+   "blocks": [
+    {
+     "p": "Zwischen Biel und Solothurn wird vom 19. Juni bis 7. November 2027 gebaut. Auch im Raum Bern und zwischen Zürich und Winterthur musst du mit Ausfällen, Umleitungen und längeren Reisezeiten rechnen. Prüfe deine Verbindung kurz vor der Fahrt im Online-Fahrplan."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was kostet das GA 2. Klasse?",
+   "a": "4095 Franken im Jahr für Erwachsene, seit dem 13. Dezember 2026."
+  },
+  {
+   "q": "Was kostet das Halbtax?",
+   "a": "195 Franken."
+  },
+  {
+   "q": "Werden Billette für Kinder teurer?",
+   "a": "Angebote für Kinder, Jugendliche und Familien bleiben gleich oder steigen nur wenig."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Swissinfo / Keystone-SDA: Das ändert sich mit dem neuen ÖV-Fahrplan",
+   "url": "https://www.swissinfo.ch/ger/das-%C3%A4ndert-sich-mit-dem-neuen-%C3%96v-fahrplan-am-13.-dezember/92498374"
+  },
+  {
+   "name": "blue News, Preise für GA und Halbtax ab Dezember 2026",
+   "url": "https://www.bluewin.ch/de/news/schweiz/oev-branche-verteuert-generalabo-um-100-franken-und-muss-mehr-sparbillette-anbieten-li.3551800"
+  }
+ ],
+ "image": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Re_460_mit_IC2000_zwischen_Winterthur_und_Z%C3%BCrich.jpg/1280px-Re_460_mit_IC2000_zwischen_Winterthur_und_Z%C3%BCrich.jpg",
+  "alt": "Intercity der SBB zwischen Winterthur und Zürich",
+  "credit": "Foto: Kabelleger / David Gubler / gemeinfrei",
+  "page": "https://commons.wikimedia.org/wiki/File:Re_460_mit_IC2000_zwischen_Winterthur_und_Z%C3%BCrich.jpg"
+ }
+}

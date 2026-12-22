@@ -1,0 +1,174 @@
+{
+ "slug": "einbuergerung-schweiz",
+ "updated": "2026-12-22",
+ "category": "Politik",
+ "title": "Schweizer Pass: Voraussetzungen, Kosten und Ablauf der Einbürgerung",
+ "summary": "Zehn Jahre in der Schweiz, Ausweis C und Sprachniveau B1: Das sind die Regeln für die ordentliche Einbürgerung, und das gilt für Ehepaare.",
+ "key_points": [
+  "Nötig sind zehn Jahre Wohnsitz in der Schweiz und die Niederlassungsbewilligung C.",
+  "Die Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt.",
+  "Sprache: mündlich mindestens B1, schriftlich mindestens A2.",
+  "Der Bund verlangt 100 Franken pro erwachsene Person, Kanton und Gemeinde kommen dazu."
+ ],
+ "sections": [
+  {
+   "h": "Die Voraussetzungen des Bundes",
+   "blocks": [
+    {
+     "ul": [
+      "Zehn Jahre Wohnsitz in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch.",
+      "Niederlassungsbewilligung C.",
+      "Mündlich mindestens Niveau B1 und schriftlich mindestens A2 in einer Landessprache.",
+      "Keine Sozialhilfe in den drei Jahren vor dem Gesuch, ausser sie ist vollständig zurückbezahlt.",
+      "Kein Eintrag im Strafregister, keine Betreibungen oder Verlustscheine, Steuern bezahlt.",
+      "Respekt vor den Werten der Bundesverfassung und keine Gefährdung der Sicherheit."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Welche Jahre zählen",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Aufenthalt",
+       "Anrechnung"
+      ],
+      "rows": [
+       [
+        "Ausweis B oder C",
+        "voll"
+       ],
+       [
+        "Legitimationskarte EDA oder Ausweis Ci",
+        "wird angerechnet"
+       ],
+       [
+        "Ausweis F",
+        "zur Hälfte"
+       ],
+       [
+        "Ausweis N (Asylverfahren)",
+        "nicht"
+       ],
+       [
+        "Ausweis L (Kurzaufenthalt)",
+        "nicht"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Die Zeit zwischen dem vollendeten 8. und 18. Lebensjahr zählt doppelt. Du musst aber mindestens sechs Jahre tatsächlich hier gelebt haben."
+    }
+   ]
+  },
+  {
+   "h": "Wer keinen Sprachnachweis braucht",
+   "blocks": [
+    {
+     "ul": [
+      "Eine Landessprache ist deine Muttersprache.",
+      "Du hast fünf Jahre die obligatorische Schule in einer Landessprache besucht.",
+      "Du hast eine Ausbildung auf Sekundarstufe II oder Tertiärstufe in einer Landessprache abgeschlossen."
+     ]
+    },
+    {
+     "p": "Einstufungstests aus dem Internet und Tests aus Sprachkursen genügen nicht als Nachweis."
+    }
+   ]
+  },
+  {
+   "h": "Kanton und Gemeinde entscheiden mit",
+   "blocks": [
+    {
+     "p": "Die Kantone verlangen zusätzlich zwei bis fünf Jahre Wohnsitz im Kanton oder in der Gemeinde. Sie dürfen auch weitere Bedingungen für die Integration stellen, zum Beispiel ein höheres Sprachniveau. Frag deshalb zuerst bei deiner Wohngemeinde nach."
+    }
+   ]
+  },
+  {
+   "h": "So läuft das Verfahren",
+   "blocks": [
+    {
+     "ol": [
+      "Du holst das Formular bei der zuständigen Behörde am Wohnort und reichst das Gesuch dort ein.",
+      "Kanton und Gemeinde prüfen die Voraussetzungen und schreiben einen Bericht.",
+      "Sagen sie zu, geht das Gesuch an das Staatssekretariat für Migration (SEM).",
+      "Das SEM erteilt die Einbürgerungsbewilligung des Bundes.",
+      "Der Kanton entscheidet innert einem Jahr. Mit diesem Entscheid wirst du Bürgerin oder Bürger von Gemeinde, Kanton und Schweiz."
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Was es kostet",
+   "blocks": [
+    {
+     "table": {
+      "head": [
+       "Gebühr des Bundes",
+       "Betrag"
+      ],
+      "rows": [
+       [
+        "Erwachsene Person",
+        "100 Franken"
+       ],
+       [
+        "Ehepaar mit gemeinsamem Gesuch",
+        "150 Franken"
+       ],
+       [
+        "Minderjährige Person",
+        "50 Franken"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Dazu kommen die Gebühren von Kanton und Gemeinde. Ihre Höhe ist je nach Ort verschieden."
+    }
+   ]
+  },
+  {
+   "h": "Verheiratet mit einer Schweizerin oder einem Schweizer",
+   "blocks": [
+    {
+     "p": "Dann ist die erleichterte Einbürgerung möglich. Wer in der Schweiz wohnt, braucht drei Jahre Ehe und insgesamt fünf Jahre Aufenthalt, davon das letzte Jahr direkt vor dem Gesuch. Die Anforderungen an Sprache und Integration sind gleich, die Gebühr beträgt 900 Franken."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie viele Jahre muss ich in der Schweiz leben?",
+   "a": "Zehn Jahre, davon drei in den letzten fünf Jahren vor dem Gesuch. Dazu kommt die Wohnsitzdauer, die der Kanton verlangt."
+  },
+  {
+   "q": "Welches Sprachniveau brauche ich?",
+   "a": "Mündlich mindestens B1, schriftlich mindestens A2. Kantone können mehr verlangen."
+  },
+  {
+   "q": "Zählen Jahre mit Ausweis F?",
+   "a": "Ja, zur Hälfte."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Staatssekretariat für Migration (SEM): Ordentliche Einbürgerung",
+   "url": "https://www.sem.admin.ch/de/ordentliche-einbuergerung"
+  },
+  {
+   "name": "SEM: Häufige Fragen",
+   "url": "https://www.sem.admin.ch/sem/de/home/integration-einbuergerung/schweizer-werden/faq.html"
+  }
+ ],
+ "image": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Schweizer_Pass_22.jpg",
+  "alt": "Schweizer Pass, Ausgabe 2022",
+  "credit": "Foto: Schweizerische Eidgenossenschaft, fedpol / gemeinfrei",
+  "page": "https://commons.wikimedia.org/wiki/File:Schweizer_Pass_22.jpg",
+  "contain": true
+ }
+}
