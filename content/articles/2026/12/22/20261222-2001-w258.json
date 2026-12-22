@@ -1,0 +1,53 @@
+{
+  "id": "20261222-2001-w258",
+  "title": "Universität Basel: Forschende verändern Diamantoberflächen mit Laserlicht",
+  "summary": "Forschende der Universität Basel haben eine neue Methode entwickelt, um die chemischen Eigenschaften von Diamantoberflächen mittels Laserlicht dauerhaft zu verändern.",
+  "body": [
+    "Forschende der Universität Basel haben eine Methode entwickelt, um die chemischen Eigenschaften von Diamantoberflächen mittels Laserlicht dauerhaft zu verändern. Die Ergebnisse dieser wissenschaftlichen Arbeit wurden im Fachjournal Nature Communications publiziert.",
+    "Die neue Methode nutzt Laserlicht, um die Oberfläche von Diamant-Nanostrukturen gezielt zu oxidieren. Dabei bestimmen die Intensität und die Farbe des verwendeten Laserlichts die Geschwindigkeit, mit der diese Oberflächenoxidation abläuft.",
+    "Bei den untersuchten Farbzentren in den Diamantstrukturen handelt es sich um Silizium-Vakanzzentren, die auch als SiV-Zentren bezeichnet werden. Zudem spielen Stickstoff-Vakanzzentren, kurz NV-Zentren genannt, eine wichtige Rolle bei der Auslösung der chemischen Reaktion durch das Laserlicht.",
+    "Ein wesentlicher Aspekt der Entwicklung ist die Beständigkeit der Modifikation. Die durch das Laserlicht bewirkte Veränderung der Diamantoberfläche bleibt auch nach dem Abschalten des Lasers bestehen."
+  ],
+  "key_points": [
+    "Forschende der Universität Basel entwickelten eine Methode zur dauerhaften Veränderung von Diamantoberflächen.",
+    "Der Prozess nutzt Laserlicht zur gezielten Oxidation von Diamant-Nanostrukturen.",
+    "Intensität und Farbe des Lichts steuern die Geschwindigkeit der Reaktion.",
+    "Die Ergebnisse wurden im Fachjournal Nature Communications veröffentlicht."
+  ],
+  "what_it_means": "Diese Methode ermöglicht eine präzise und dauerhafte Kontrolle über die chemischen Eigenschaften von Diamant-Nanostrukturen, was für deren Anwendung in der Forschung von Bedeutung ist.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-22T20:01:57+01:00",
+  "sources": [
+    {
+      "name": "Universität Basel",
+      "url": "https://www.unibas.ch/de/Aktuell/News/Uni-Research/Diamantoberflaechen-Laserlicht-Quantentechnologie.html"
+    }
+  ],
+  "event": "2026-12-22T06:20:00+00:00",
+  "tags": [
+    "Universität Basel",
+    "Diamantoberflächen",
+    "Laserlicht",
+    "Nanostrukturen",
+    "Nature Communications",
+    "SiV-Zentren",
+    "NV-Zentren"
+  ],
+  "noindex": true,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg/1280px-Hauptgeb%C3%A4ude_der_ETH_Z%C3%BCrich_and_Polyterrasse_2022-09-24_01.jpg",
+    "alt": "Universität Basel: Forschende verändern Diamantoberflächen mit Laserlicht",
+    "credit": "Foto: Leonhard Lenz / Wikimedia Commons, CC0",
+    "symbolbild": true
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Basel_Rhein_M%C3%BCnster_0199-dk.jpg/1280px-Basel_Rhein_M%C3%BCnster_0199-dk.jpg",
+      "alt": "Rhein und Münster in Basel",
+      "credit": "Foto: Pedelecs / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ],
+  "og_image": "cards/20261222-2001-w258.jpg"
+}
