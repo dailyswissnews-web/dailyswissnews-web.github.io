@@ -1,0 +1,61 @@
+{
+  "id": "20261223-1601-w263",
+  "title": "Bundesanwaltschaft erhebt Anklage gegen Geschäftsmann wegen Betrugs und Urkundenfälschung",
+  "summary": "Die Bundesanwaltschaft hat Anklage gegen einen Geschäftsmann erhoben, dem gewerbsmässiger Betrug und Urkundenfälschung vorgeworfen werden.",
+  "body": [
+    "Die Bundesanwaltschaft hat Anklage gegen einen Geschäftsmann erhoben. Die Anklageschrift wurde am 23. Dezember 2026 veröffentlicht.",
+    "Die Anklage lautet auf gewerbsmässigen Betrug und Urkundenfälschung. Eingereicht wurde das Dokument bei der Strafkammer des Bundesstrafgerichts in Bellinzona.",
+    "Der Beschuldigte verkaufte im Dezember 2017 Aktien im Wert von 50 Millionen USD. Diese Wertpapiere waren faktisch wertlos.",
+    "Zum Zeitpunkt der Transaktion war der Beschuldigte Mehrheitsbesitzer und CEO einer internationalen Gesellschaftsgruppe. Die verkauften Aktien stammten von einer Gesellschaft mit Sitz auf den Cayman Islands.",
+    "Die betroffene Gesellschaft war im Asset-Management und Private-Equity-Geschäft tätig. Der Beschuldigte täuschte die Käufer über einen bevorstehenden Börsengang der Gesellschaft.",
+    "Für die Transaktion wurde eine Präsentation mit verfälschten Kennzahlen verwendet. Diese Präsentation erweckte den falschen Eindruck, eine Investmentbank habe die Kennzahlen geprüft.",
+    "Der Beschuldigte übte beim Vertragsabschluss Zeitdruck aus. Der Kaufpreis wurde auf ein Konto in den Vereinigten Arabischen Emiraten überwiesen.",
+    "Das Verfahren wurde durch eine Strafanzeige der Käuferin ausgelöst. Der Beschuldigte täuschte weltweit zahlreiche Investoren.",
+    "Der Beschuldigte befindet sich derzeit in London im Hausarrest. Er konnte bisher nicht mündlich befragt werden.",
+    "Dem Beschuldigten wurde die Option eingeräumt, eine schriftliche Stellungnahme zu den Vorwürfen einzureichen. Der Mann wird in Grossbritannien sowie in der Schweiz durch Anwälte vertreten.",
+    "Die Strafanträge werden anlässlich der Hauptverhandlung bekannt gegeben. Bis zu einem rechtskräftigen Urteil gilt die Unschuldsvermutung."
+  ],
+  "key_points": [
+    "Anklage wegen gewerbsmässigen Betrugs und Urkundenfälschung erhoben",
+    "Verkauf von wertlosen Aktien im Wert von 50 Millionen USD im Jahr 2017",
+    "Verwendung von verfälschten Kennzahlen und Täuschung über Börsengang",
+    "Beschuldigter befindet sich aktuell in London im Hausarrest",
+    "Verfahren am Bundesstrafgericht in Bellinzona eingeleitet"
+  ],
+  "what_it_means": "Das Verfahren vor dem Bundesstrafgericht klärt nun die strafrechtliche Verantwortung für den Verkauf der wertlosen Aktien. Bis zum Abschluss des Prozesses gilt für den Beschuldigten die Unschuldsvermutung.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-23T16:01:59+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/xSacZvOIVr4L"
+    }
+  ],
+  "event": "2026-12-23T00:00:00+00:00",
+  "tags": [
+    "Bundesanwaltschaft",
+    "Bundesstrafgericht",
+    "Bellinzona",
+    "Betrug",
+    "Urkundenfälschung",
+    "Aktien",
+    "London"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-5100671.jpg",
+    "alt": "Bundesanwaltschaft erhebt Anklage gegen Geschäftsmann wegen Betrugs und Urkundenfälschung",
+    "credit": "Foto: pictavio / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lausanne_Bundesgericht.jpg/1280px-Lausanne_Bundesgericht.jpg",
+      "alt": "Bundesgericht in Lausanne",
+      "credit": "Foto: Ikiwaner / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ],
+  "og_image": "cards/20261223-1601-w263.jpg"
+}
