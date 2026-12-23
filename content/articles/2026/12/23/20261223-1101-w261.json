@@ -1,0 +1,48 @@
+{
+  "id": "20261223-1101-w261",
+  "title": "Empa-Forschende entwickeln Methode für leuchtendes Holz durch Pilzbefall",
+  "summary": "Forschende der Empa haben ein Verfahren entwickelt, um Holz mittels Pilzbefall kontrolliert zum Leuchten zu bringen. Die Ergebnisse wurden am 21. Dezember 2026 publiziert.",
+  "body": [
+    "Forschende der Empa haben eine Methode entwickelt, um Holz durch einen kontrollierten Pilzbefall zum Leuchten zu bringen. Wie die Empa am 21. Dezember 2026 mitteilte, wurde die entsprechende Studie an diesem Tag veröffentlicht.",
+    "Die wissenschaftliche Untersuchung wurde im Fachmagazin Matter & Light publiziert. Die Leitung der Forschungsarbeit liegt bei Francis Schwarze vom Labor Cellulose & Wood Materials der Empa.",
+    "Für die Versuche untersuchten die Forschenden verschiedene Holzarten, darunter Eschen-, Buchen-, Ahorn- und Kiefernholzproben. Dabei kam der Pilz Desarmillaria tabescens zum Einsatz, der durch die Produktion von Luciferin einen grünen Leuchteffekt im Holz erzeugt.",
+    "Das behandelte Holz strahlt Licht mit einer Wellenlänge von etwa 530 nm ab. Die Lichtemission des pilzbesiedelten Holzes erfolgt dabei kontinuierlich über viele Stunden hinweg. Die Forschenden vergleichen die Lichtemission des Leuchtholzes mit derjenigen des Meeresleuchtens.",
+    "Besonders bei der Waldkiefer, wissenschaftlich Pinus sylvestris genannt, zeigten sich deutliche Ergebnisse. Das Holz dieser Art leuchtete nach einer Inkubationszeit von 4 Monaten am stärksten.",
+    "Die Untersuchung ergab zudem Details zum biologischen Prozess im Inneren des Materials. Bei Kiefernholz baut der Pilz selektiv Lignin ab, während die Zellulose erhalten bleibt. Die Lichtemission des Holzes ist dabei nicht an den Abbau der Holzstruktur gekoppelt.",
+    "Das auf diese Weise behandelte Leuchtholz bietet potenzielle Anwendungsmöglichkeiten. Es könnte zu Möbeln, Designobjekten oder Schmuck verarbeitet werden."
+  ],
+  "key_points": [
+    "Empa-Forschende nutzen den Pilz Desarmillaria tabescens für grünes Leuchten im Holz.",
+    "Die Lichtemission erfolgt kontinuierlich und ist mit dem Meeresleuchten vergleichbar.",
+    "Waldkiefernholz zeigte nach 4 Monaten Inkubationszeit die stärkste Leuchtkraft.",
+    "Der Pilz baut bei Kiefernholz selektiv Lignin ab, ohne die Zellulose zu zerstören.",
+    "Das Material könnte für Möbel, Schmuck oder Designobjekte verwendet werden."
+  ],
+  "what_it_means": "Das Verfahren ermöglicht die Herstellung von leuchtenden Holzobjekten für den Designbereich durch die gezielte Nutzung biologischer Prozesse.",
+  "category": "Wirtschaft",
+  "region": "",
+  "published": "2026-12-23T11:01:54+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/U0PCmj5ta4vO"
+    }
+  ],
+  "event": "2026-12-21T00:00:00+00:00",
+  "tags": [
+    "Empa",
+    "Leuchtholz",
+    "Pilzbefall",
+    "Desarmillaria tabescens",
+    "Waldkiefer",
+    "Francis Schwarze"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-10506247.jpg",
+    "alt": "Empa-Forschende entwickeln Methode für leuchtendes Holz durch Pilzbefall",
+    "credit": "Foto: ArWeltAtty / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "og_image": "cards/20261223-1101-w261.jpg"
+}
