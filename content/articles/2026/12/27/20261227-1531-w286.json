@@ -1,0 +1,46 @@
+{
+  "id": "20261227-1531-w286",
+  "title": "Bundesverwaltung schliesst Modernisierung von 350 Webauftritten ab",
+  "summary": "Die Bundesverwaltung hat die Erneuerung ihrer digitalen Infrastruktur beendet. Die Betriebskosten für die Webauftritte sinken deutlich.",
+  "body": [
+    "Die Bundesverwaltung hat das Projekt zur Modernisierung ihrer Webauftritte im November 2026 abgeschlossen. Wie am 22. Dezember 2026 mitgeteilt wurde, lag die Federführung für dieses Vorhaben bei der Bundeskanzlei.",
+    "Im Rahmen des Projekts wurden insgesamt rund 350 Websites sowie interne Portale modernisiert. Um diesen Prozess technisch zu bewältigen, kam bei rund 100 Webauftritten ein automatisiertes Migrationstool zur Inhaltsübertragung zum Einsatz.",
+    "Ein Bestandteil der neuen Web-Infrastruktur ist der Medienmitteilungs-Abodienst, der im April 2025 in Betrieb ging. Über das Redaktionssystem werden rund 55 Medienmitteilungen pro Woche veröffentlicht.",
+    "Die Betriebskosten für die Webauftritte sinken von 8,3 Millionen Franken im Jahr 2018 auf zirka 3,2 Millionen Franken im Jahr 2027.",
+    "Für den Betrieb der Web-Infrastruktur ist das Bundesamt für Informatik und Telekommunikation zuständig. Die Behörde bietet den Web-Service zentral für die Bundesverwaltung an."
+  ],
+  "key_points": [
+    "Abschluss der Modernisierung von rund 350 Websites und Portalen im November 2026.",
+    "Senkung der jährlichen Betriebskosten von 8,3 Millionen Franken auf zirka 3,2 Millionen Franken.",
+    "Zentraler Web-Service durch das Bundesamt für Informatik und Telekommunikation.",
+    "Integration des Medienmitteilungs-Abodienstes mit rund 55 Veröffentlichungen pro Woche."
+  ],
+  "what_it_means": "Die Modernisierung der Webauftritte führt zu einer Reduktion der jährlichen Betriebskosten von 8,3 Millionen Franken auf zirka 3,2 Millionen Franken.",
+  "category": "Politik",
+  "region": "",
+  "published": "2026-12-27T15:31:36+01:00",
+  "sources": [
+    {
+      "name": "News Service Bund",
+      "url": "https://www.admin.ch/de/newnsb/WChBI3uJKDQM"
+    }
+  ],
+  "event": "2026-12-22T00:00:00+00:00",
+  "tags": [
+    "Bundesverwaltung",
+    "Bundeskanzlei",
+    "Bundesamt für Informatik und Telekommunikation",
+    "Webauftritte",
+    "Betriebskosten",
+    "Medienmitteilungen"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-2160321.jpg",
+    "alt": "Bundesverwaltung schliesst Modernisierung von 350 Webauftritten ab",
+    "credit": "Foto: Schäferle / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "og_image": "cards/20261227-1531-w286.jpg"
+}
