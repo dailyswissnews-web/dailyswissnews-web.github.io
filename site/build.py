@@ -102,6 +102,7 @@ class Article:
     images: list[dict] = field(default_factory=list)   # further licensed photos, shown inside the text
     official_video: dict | None = None   # an authority's own video from the official release (YouTube player)
     youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
+    flash: bool = False      # growth plan 28.12.2026: big fresh news as a short text, shown as «Kurzmeldung»
     noindex: bool = False    # Lana 8.12.2026: a shorter article that keeps an hour from staying empty: readers yes, Google no
 
     @property
@@ -231,6 +232,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             og_image=_card_path(raw.get("og_image")),
             sponsored=bool(raw.get("sponsored")),
             noindex=bool(raw.get("noindex")),
+            flash=bool(raw.get("flash")),
             slug=slugify(raw.get("slug") or raw["title"]),
             tags=raw.get("tags") or [],
             key_points=[str(x).strip() for x in raw.get("key_points") or [] if str(x).strip()],
@@ -654,7 +656,7 @@ class Site:
 <p class="crumbs"><a href="/">Startseite</a> › <a href="/kategorie/{a.cat_slug}/">{e(a.category)}</a></p>
 {sponsor_note}
 <h1>{e(a.title)}</h1>
-<p class="meta">Von <a href="/ueber-uns/" rel="author">Redaktion {e(self.cfg["site_name"])}</a> · {e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
+<p class="meta">Von <a href="/ueber-uns/" rel="author">Redaktion {e(self.cfg["site_name"])}</a> · {"Kurzmeldung · " if a.flash else ""}{e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
 <p class="lede">{e(a.summary)}</p>
 {img}
 {video}
