@@ -38,7 +38,9 @@ STATIC_DIR = SITE_DIR / "static"
 OUT_DIR = ROOT / "_site"
 ZURICH = ZoneInfo("Europe/Zurich")
 
-MIN_INDEX_WORDS = 120   # body words below this: noindex + not in sitemaps (AdSense quality)
+# Body words below this: noindex + not in sitemaps. 28.12.2026: 200 (was 120). Google has shown the site less every
+# day since its spam update of 8./9.12. and not at all since 17.12.; half of the pages open to Google were short.
+MIN_INDEX_WORDS = 200
 
 MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
              "August", "September", "Oktober", "November", "Dezember"]
@@ -116,9 +118,32 @@ class Article:
         """Short articles are shown to readers but kept out of Google's index (thin content)."""
         return self.words >= MIN_INDEX_WORDS and not self.noindex
 
+    def unlisted(self, since: datetime | None) -> bool:
+        """28.12.2026: a new short article keeps its own page (social posts, Shorts and the app link to it) but is
+        not shown in any list of the website. Older articles stay where they are; nothing is ever deleted."""
+        return since is not None and self.published >= since and not self.indexable
+
     @property
     def cat_slug(self) -> str:
         return slugify(self.category)
+
+
+def related_articles(a: Article, articles: list[Article], n: int = 5) -> list[Article]:
+    """Articles on the same subject first (shared topic words, the rarer the better), then the newest of the
+    category. Full articles come before short ones."""
+    count: dict[str, int] = {}
+    for x in articles:
+        for t in {str(t).strip().lower() for t in x.tags}:
+            count[t] = count.get(t, 0) + 1
+    mine = {str(t).strip().lower() for t in a.tags} - {"schweiz", a.category.lower()}
+
+    def same_subject(x: Article) -> float:
+        return sum(1 / count[t] for t in mine & {str(t).strip().lower() for t in x.tags})
+    others = [(same_subject(x), x) for x in articles if x is not a and x.id != a.id]
+    subject = sorted((p for p in others if p[0] >= 0.1), key=lambda p: (p[1].indexable, p[0]), reverse=True)
+    rest = sorted((p for p in others if p[0] < 0.1 and p[1].category == a.category),
+                  key=lambda p: p[1].indexable, reverse=True)     # stable: the newest first
+    return [x for _, x in subject + rest][:n]
 
 
 def asset_version(name: str) -> str:
@@ -267,7 +292,8 @@ def counter_head(cfg: dict) -> str:
 class Site:
     def __init__(self, cfg: dict, articles: list[Article]):
         self.cfg = cfg
-        self.articles = articles
+        self.articles = articles          # shown in the lists, newest first
+        self.unlisted: list[Article] = []  # new short articles: own page only (set by build())
         self.guides: list[dict] = []      # content/ratgeber (site/guides.py), set by build()
         self.ads = Ads(cfg.get("ads", {}))
         self.base = cfg["base_url"].rstrip("/")
@@ -582,7 +608,7 @@ class Site:
         upd = (f' · aktualisiert <time datetime="{a.updated.isoformat()}">{fmt_date(a.updated)}</time>'
                if a.updated else "")
         rel = "".join(f'<li><a href="{r.path}">{e(r.title)}</a></li>' for r in related)
-        related_html = f'<section class="related"><h2>Mehr aus {e(a.category)}</h2><ul>{rel}</ul></section>' if rel else ""
+        related_html = f'<section class="related"><h2>Mehr zum Thema</h2><ul>{rel}</ul></section>' if rel else ""
 
         ld = {
             "@context": "https://schema.org",
@@ -812,7 +838,12 @@ def write(path: str, html: str) -> None:
 def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Site:
     cfg = cfg or json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8"))
     articles = load_articles() if articles is None else articles
+    since = str((cfg.get("short_news") or {}).get("unlisted_since") or "")     # empty = short articles are listed too
+    since_dt = parse_dt(since) if since else None
+    unlisted = [a for a in articles if a.unlisted(since_dt)]
+    articles = [a for a in articles if not a.unlisted(since_dt)]
     site = Site(cfg, articles)
+    site.unlisted = unlisted
     site.guides = guides.load(ROOT / "content" / "ratgeber")
 
     if OUT_DIR.exists():
@@ -860,9 +891,8 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
         paginate(items, f"/kategorie/{s}/", f"{c}: Schweizer News",
                  f"Aktuelle Schweizer News aus dem Bereich {c} – kurz erklärt, mit Quellen.", s)
 
-    for a in articles:
-        related = [r for r in articles if r.category == a.category and r is not a][:5]
-        write(a.path, site.article_page(a, related))
+    for a in articles + unlisted:
+        write(a.path, site.article_page(a, related_articles(a, articles)))
 
     info = [
         site.info_page("impressum", "Impressum", "Impressum und Kontakt von Daily Swiss News.", impressum_html(cfg)),
@@ -920,7 +950,7 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
     cname = cfg["base_url"].split("://", 1)[-1].strip("/")
     if not cname.endswith("github.io"):
         (OUT_DIR / "CNAME").write_text(cname + "\n", encoding="utf-8")
-    print(f"Built {len(articles)} articles, {len(site.categories)} categories -> {OUT_DIR}")
+    print(f"Built {len(articles)} articles (+{len(unlisted)} short ones without a list entry), {len(site.categories)} categories -> {OUT_DIR}")
     return site
 
 

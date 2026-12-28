@@ -339,3 +339,49 @@ def test_visitor_counter(tmp_path, monkeypatch):
         cfg["analytics"] = {"goatcounter": bad}
         assert build.counter_head(cfg) == ""
     assert build.counter_head({}) == ""
+
+
+def _story(d, name, words, published, tags=(), category="Politik"):
+    raw = json.loads(next((ROOT / "tests" / "fixtures").rglob("*.json")).read_text())
+    raw.update(id=name, title=f"Meldung {name}", published=published, tags=list(tags), category=category,
+               body=[" ".join(["Wort"] * words)])
+    (d / f"{name}.json").write_text(json.dumps(raw))
+
+
+def test_new_short_article_keeps_its_page_but_is_in_no_list(tmp_path, monkeypatch):
+    """28.12.2026: the website lists only full articles; a short one still has its page for the social posts, the
+    Shorts and the app. Articles from before the date stay in the lists, and an empty date switches the rule off."""
+    d = tmp_path / "c"
+    d.mkdir()
+    _story(d, "lang", 210, "2026-12-29T08:30:00+01:00")
+    _story(d, "kurz", 199, "2026-12-29T11:00:00+01:00")
+    _story(d, "altkurz", 150, "2026-12-20T11:00:00+01:00")
+    out = tmp_path / "_site"
+    monkeypatch.setattr(build, "OUT_DIR", out)
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    build.build(cfg, build.load_articles(d))
+    page = (out / "news/2026/12/29/meldung-kurz/index.html").read_text()
+    assert "Meldung kurz" in page and '<meta name="robots" content="noindex">' in page
+    assert json.loads((out / "api/v1/news/kurz.json").read_text())["title"] == "Meldung kurz"
+    others = [p for p in out.rglob("*") if p.suffix in (".html", ".xml", ".json") and "kurz" not in str(p.parent.name)
+              and p.name != "kurz.json" and p.is_file()]
+    assert len(others) > 10
+    assert not [p for p in others if "meldung-kurz" in p.read_text()]
+    home, sm = (out / "index.html").read_text(), (out / "sitemap.xml").read_text()
+    assert "Meldung lang" in home and "Meldung altkurz" in home
+    assert "meldung-lang" in sm and "meldung-altkurz" not in sm
+    cfg["short_news"]["unlisted_since"] = ""
+    build.build(cfg, build.load_articles(d))
+    assert "Meldung kurz" in (out / "index.html").read_text()
+
+
+def test_more_on_the_subject_comes_before_the_category(tmp_path):
+    d = tmp_path / "c"
+    d.mkdir()
+    _story(d, "a", 210, "2026-12-29T08:30:00+01:00", ["Schweiz", "Krankenkasse"])
+    _story(d, "b", 210, "2026-12-29T07:30:00+01:00", ["Schweiz"])
+    _story(d, "c", 210, "2026-12-20T07:30:00+01:00", ["Krankenkasse"], category="Gesundheit")
+    _story(d, "e", 210, "2026-12-29T09:30:00+01:00", ["Schweiz"], category="Sport")
+    arts = build.load_articles(d)
+    a = next(x for x in arts if x.id == "a")
+    assert [x.id for x in build.related_articles(a, arts)] == ["c", "b"]
