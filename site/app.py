@@ -132,7 +132,7 @@ def write_api(site, out: Path) -> None:
         _dump(base / "kategorie" / f"{s}.json",
               {"generated": gen, "category": c, "items": [item(site, a) for a in items[:LATEST_N]]})
     _dump(base / "categories.json", {"generated": gen, "categories": cats})
-    for a in arts:
+    for a in arts + site.unlisted:     # a short article is in no list, but a push or a link can open it
         _dump(base / "news" / f"{safe_id(a.id)}.json", item(site, a, full=True))
 
 
