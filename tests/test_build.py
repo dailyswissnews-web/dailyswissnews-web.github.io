@@ -363,6 +363,12 @@ def test_new_short_article_keeps_its_page_but_is_in_no_list(tmp_path, monkeypatc
     page = (out / "news/2026/12/29/meldung-kurz/index.html").read_text()
     assert "Meldung kurz" in page and '<meta name="robots" content="noindex">' in page
     assert json.loads((out / "api/v1/news/kurz.json").read_text())["title"] == "Meldung kurz"
+    assert "Kurzmeldung" not in page
+    raw = json.loads(next(f for f in d.rglob("*.json") if json.loads(f.read_text())["id"] == "kurz").read_text())
+    (tmp_path / "f").mkdir()
+    (tmp_path / "f" / "kurz.json").write_text(json.dumps({**raw, "flash": True}))
+    flash = build.load_articles(tmp_path / "f")[0]       # the bot's flash news carry a label
+    assert "Kurzmeldung · " in build.Site(cfg, [flash]).article_page(flash, [])
     others = [p for p in out.rglob("*") if p.suffix in (".html", ".xml", ".json") and "kurz" not in str(p.parent.name)
               and p.name != "kurz.json" and p.is_file()]
     assert len(others) > 10
