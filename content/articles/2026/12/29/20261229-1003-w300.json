@@ -1,0 +1,54 @@
+{
+  "id": "20261229-1003-w300",
+  "title": "USA führen Militärangriff auf Kuba durch",
+  "summary": "Die USA haben einen militärischen Angriff auf Kuba verübt. In der Folge kam es zu verschiedenen Reaktionen in Havanna, Miami und der Schweiz.",
+  "body": [
+    "Die USA haben Kuba militärisch angegriffen. Dieser Angriff löste weltweit unterschiedliche Reaktionen aus, die sich in verschiedenen Städten und Ländern zeigten.",
+    "In Havanna demonstrierten Menschen gegen den Angriff der USA. Gleichzeitig feierten Exil-Kubaner in Miami den militärischen Vorstoss. Auch in der Schweiz fanden Demonstrationen gegen den Angriff statt."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Politik",
+  "region": "",
+  "published": "2026-12-29T10:03:37+01:00",
+  "sources": [
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/international/weltweite-reaktionen-us-angriff-auf-kuba-weckt-unmut-und-hoffnung-die-bilder"
+    },
+    {
+      "name": "Schaffhauser Nachrichten",
+      "url": "https://www.shn.ch/ueberregionales/schweiz/2026-12-28/us-angriff-auf-kuba-heftige-reaktionen-aus-der-schweiz"
+    },
+    {
+      "name": "Tages-Anzeiger",
+      "url": "https://www.tagesanzeiger.ch/kuba-demokraten-wollen-trumps-kriegsbefugnisse-begrenzen-735437062148"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/us-schlag-gegen-havanna-angriff-auf-kuba-fuehrt-weltweit-zu-linken-spontan-protesten-103693137"
+    }
+  ],
+  "event": "2026-12-29T06:44:14+00:00",
+  "tags": [
+    "USA",
+    "Kuba",
+    "Militärangriff",
+    "Havanna",
+    "Miami",
+    "Schweiz",
+    "Demonstrationen"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-2691000.jpg",
+    "alt": "USA führen Militärangriff auf Kuba durch",
+    "credit": "Foto: jorono / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "urgent": true,
+  "og_image": "cards/20261229-1003-w300.jpg"
+}
