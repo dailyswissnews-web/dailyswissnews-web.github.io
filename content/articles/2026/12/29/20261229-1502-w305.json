@@ -1,0 +1,63 @@
+{
+  "id": "20261229-1502-w305",
+  "title": "Tödlicher Wohnungsbrand in einem Mehrfamilienhaus in Freiburg",
+  "summary": "In der Nacht auf Dienstag kam es in Freiburg zu einem Brand in einem Mehrfamilienhaus. Ein Mann verstarb noch vor Ort, weitere Personen mussten das Gebäude verlassen.",
+  "body": [
+    "In der Nacht auf Dienstag, 29. Dezember 2026, ereignete sich eine Rauchentwicklung in einem Mehrfamilienhaus in Freiburg. Der Brand ereignete sich an der Impasse de la Forêt in Freiburg.",
+    "Die Alarmierung der Einsatz- und Alarmzentrale erfolgte kurz nach 02.00 Uhr. Die Einsatzkräfte begannen umgehend mit den Rettungsarbeiten in dem betroffenen Gebäude.",
+    "Bei den Rettungsarbeiten bargen die Einsatzkräfte einen bewusstlosen Mann aus einer Wohnung in den oberen Stockwerken. Trotz sofort eingeleiteter Reanimationsmassnahmen verstarb der Mann noch vor Ort.",
+    "Es gibt Hinweise auf die Identität des Verstorbenen, die formelle Identifikation steht jedoch noch aus. Die Feuerwehr war während der Nacht mit umfangreichen Arbeiten beschäftigt.",
+    "Die Einsatzkräfte belüfteten die betroffene Wohnung, eine angrenzende Wohnung sowie mehrere Stockwerke des Hauses, um den Rauch zu entfernen. Die Einsatzarbeiten dauerten bis gegen 07.00 Uhr an.",
+    "Von dem Vorfall waren auch weitere Bewohner betroffen. Rund ein Dutzend Personen mussten das Gebäude vorübergehend verlassen, um sich in Sicherheit zu bringen. Eine Person wurde zur medizinischen Abklärung in ein Spital gebracht.",
+    "Die Auswirkungen des Brandes auf die Wohnsituation sind erheblich. Zwei Wohnungen sind aufgrund des Vorfalls derzeit nicht bewohnbar. Die Höhe des Sachschadens ist unbekannt.",
+    "Die Ursache für den Brand ist derzeit noch unklar. Die Einsatzkräfte und die beteiligten Dienste konzentrierten sich in den Morgenstunden auf die Sicherung des Gebäudes und die Belüftung der betroffenen Räumlichkeiten."
+  ],
+  "key_points": [
+    "Ein Mann verstarb bei einem Wohnungsbrand in Freiburg.",
+    "Die Alarmierung erfolgte kurz nach 02.00 Uhr in der Nacht auf Dienstag.",
+    "Rund ein Dutzend Personen mussten das Gebäude verlassen.",
+    "Zwei Wohnungen sind derzeit nicht bewohnbar.",
+    "Die Brandursache ist noch unklar."
+  ],
+  "what_it_means": "Für die betroffenen Bewohner des Hauses an der Impasse de la Forêt bedeutet der Vorfall eine vorübergehende Umsiedlung, da zwei Wohnungen derzeit nicht bewohnbar sind.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-29T15:02:08+01:00",
+  "sources": [
+    {
+      "name": "Kanton Freiburg",
+      "url": "https://www.fr.ch/de/sjsd/pol/news/freiburg-rauchentwicklung-in-einem-mehrfamilienhaus-eine-person-verstorben"
+    }
+  ],
+  "event": "2026-12-29T09:06:15+00:00",
+  "tags": [
+    "Wohnungsbrand",
+    "Freiburg",
+    "Impasse de la Forêt",
+    "Feuerwehr",
+    "Brandursache"
+  ],
+  "interest": 9.0,
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Iveco_Magirus_Fire_truck_Switzerland_%2845507408484%29.jpg/1280px-Iveco_Magirus_Fire_truck_Switzerland_%2845507408484%29.jpg",
+    "alt": "Tödlicher Wohnungsbrand in einem Mehrfamilienhaus in Freiburg",
+    "credit": "Foto: Guillaume Vachey / Wikimedia Commons, CC0",
+    "symbolbild": true,
+    "check": "title+judge"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fire_engine_in_Switzerland.jpg/1280px-Fire_engine_in_Switzerland.jpg",
+      "alt": "Feuerwehrfahrzeug in der Schweiz",
+      "credit": "Foto: Benjamin Stäudinger / Wikimedia Commons, CC BY 2.0",
+      "symbolbild": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/10_Jahre_SRZ_-_Schutz_%26_Rettung_Z%C3%BCrich_-_%27Parade%27_-_Feuerwehr_K%C3%BCsnacht_2011-05-13_20-37-44.jpg/1280px-10_Jahre_SRZ_-_Schutz_%26_Rettung_Z%C3%BCrich_-_%27Parade%27_-_Feuerwehr_K%C3%BCsnacht_2011-05-13_20-37-44.jpg",
+      "alt": "Feuerwehrfahrzeug mit Blaulicht",
+      "credit": "Foto: Roland zh / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ],
+  "og_image": "cards/20261229-1502-w305.jpg"
+}
