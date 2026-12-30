@@ -1,0 +1,45 @@
+{
+  "id": "20261230-0901-w307",
+  "title": "NHL-Spiele mit Schweizer Beteiligung: Niederlagen und ein Sieg",
+  "summary": "In der Nacht standen mehrere Schweizer Eishockeyspieler in der NHL im Einsatz. Während ein Team nach Penaltyschiessen gewann, mussten andere Mannschaften Niederlagen hinnehmen.",
+  "body": [
+    "In der Nacht gab es in der NHL verschiedene Ergebnisse für die Teams mit Schweizer Spielern. Die Nashville Predators setzten sich gegen das Team aus Tampa mit 5:4 nach Penaltyschiessen durch. Dabei gelang einem Schweizer Stürmer ein Assistpunkt beim Ausgleichstreffer, der 2 Sekunden vor Spielende fiel.",
+    "Andere Mannschaften mit Schweizer Beteiligung verloren ihre Partien. Die New Jersey Devils unterlagen Utah Mammoth mit 2:5, und die St. Louis Blues verloren gegen das Team aus Colorado mit 3:5, wobei ein Schweizer Spieler einen Assistpunkt beisteuerte. Zudem verloren die Dallas Stars gegen die Ottawa Senators mit 2:5."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Sport",
+  "region": "",
+  "published": "2026-12-30T09:01:59+01:00",
+  "sources": [
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/sport/eishockey/nhl/nhl-in-der-nacht-auf-mittwoch-hischier-tor-bringt-devils-nichts-nashville-schlaegt-tampa"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/sport/eishockey/nhl/hischiers-meilenstein-nuetzt-den-devils-nichts/bz54xd3"
+    }
+  ],
+  "event": "2026-12-30T06:38:14+00:00",
+  "tags": [
+    "NHL",
+    "Schweizer Spieler",
+    "Nashville Predators",
+    "New Jersey Devils",
+    "St. Louis Blues",
+    "Dallas Stars"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ice_hockey_puck_-_2.jpg/1920px-Ice_hockey_puck_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "NHL-Spiele mit Schweizer Beteiligung: Niederlagen und ein Sieg",
+    "credit": "Foto: Matt Boulton derivative work: MrPanyGoff / Wikimedia Commons, CC BY-SA 2.0",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "urgent": true,
+  "og_image": "cards/20261230-0901-w307.jpg"
+}
