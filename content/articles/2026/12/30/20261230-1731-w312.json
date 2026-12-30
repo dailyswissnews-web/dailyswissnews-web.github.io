@@ -1,0 +1,45 @@
+{
+  "id": "20261230-1731-w312",
+  "title": "Wasserverunreinigungen am Heilpädagogischen Zentrum Hohenrain",
+  "summary": "Am Heilpädagogischen Zentrum Hohenrain wurden Blei und Legionellen im Wasser nachgewiesen. Das Hallenbad bleibt geschlossen.",
+  "body": [
+    "Am Heilpädagogischen Zentrum Hohenrain wurden Blei und Legionellen im Wasser festgestellt. Als Reaktion auf die Legionellenbelastung wurden bereits am 24. Dezember technische Sofortmassnahmen eingeleitet.",
+    "Es sind bisher keine Erkrankungsfälle durch die Verunreinigung bekannt. Der Kanton bietet für betroffene Personen freiwillige Blutuntersuchungen an, während das Hallenbad des Zentrums vorerst gesperrt bleibt."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-30T17:31:49+01:00",
+  "sources": [
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/gesundheit-fitness/nach-blei-skandal-jetzt-auch-bakterien-im-schulwasser-2921894/"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/hohenrain-lu-nach-bleiwerten-im-schul-wasser-setzt-kanton-krisenstab-ein-103694186"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/zentralschweiz/luzern/hpz-hohenrain-blei-im-trinkwasser-legionellen-in-duschen/pgtvtyc"
+    }
+  ],
+  "event": "2026-12-30T16:26:01+00:00",
+  "tags": [
+    "Blei",
+    "Legionellen",
+    "Hohenrain"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-791172.jpg",
+    "alt": "Wasserverunreinigungen am Heilpädagogischen Zentrum Hohenrain",
+    "credit": "Foto: olkbp / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 8.0,
+  "og_image": "cards/20261230-1731-w312.jpg"
+}
