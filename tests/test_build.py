@@ -391,3 +391,19 @@ def test_more_on_the_subject_comes_before_the_category(tmp_path):
     arts = build.load_articles(d)
     a = next(x for x in arts if x.id == "a")
     assert [x.id for x in build.related_articles(a, arts)] == ["c", "b"]
+
+
+def test_a_dense_text_of_150_words_counts_as_full(tmp_path):
+    """30.12.2026: 150 words are enough only with 9 verified facts; the bot's noindex mark still wins."""
+    from dataclasses import replace
+    d = tmp_path / "c"
+    d.mkdir()
+    _story(d, "a", 150, "2026-12-30T21:00:00+01:00")
+    a = build.load_articles(d)[0]
+    assert a.facts == 0 and not a.indexable                      # no field: the old rule
+    f = d / "a.json"
+    f.write_text(json.dumps({**json.loads(f.read_text()), "facts": 9}))
+    a = build.load_articles(d)[0]
+    assert a.indexable and not a.unlisted(a.published)
+    assert not replace(a, facts=8).indexable and not replace(a, noindex=True).indexable
+    assert not replace(a, body=[" ".join(["Wort"] * 149)]).indexable

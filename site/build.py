@@ -41,6 +41,9 @@ ZURICH = ZoneInfo("Europe/Zurich")
 # Body words below this: noindex + not in sitemaps. 28.12.2026: 200 (was 120). Google has shown the site less every
 # day since its spam update of 8./9.12. and not at all since 17.12.; half of the pages open to Google were short.
 MIN_INDEX_WORDS = 200
+# 30.12.2026: a text of 150 to 199 words counts as full too when it holds at least 9 verified facts (field "facts",
+# written by the bot). Without the field the 200 words apply, so no older article changes.
+DENSE_WORDS, DENSE_FACTS = 150, 9
 
 MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
              "August", "September", "Oktober", "November", "Dezember"]
@@ -103,6 +106,7 @@ class Article:
     official_video: dict | None = None   # an authority's own video from the official release (YouTube player)
     youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
     flash: bool = False      # growth plan 28.12.2026: big fresh news as a short text, shown as «Kurzmeldung»
+    facts: int = 0           # number of verified facts behind the text (bot, since 30.12.2026)
     noindex: bool = False    # Lana 8.12.2026: a shorter article that keeps an hour from staying empty: readers yes, Google no
 
     @property
@@ -117,7 +121,8 @@ class Article:
     @property
     def indexable(self) -> bool:
         """Short articles are shown to readers but kept out of Google's index (thin content)."""
-        return self.words >= MIN_INDEX_WORDS and not self.noindex
+        full = self.words >= MIN_INDEX_WORDS or (self.words >= DENSE_WORDS and self.facts >= DENSE_FACTS)
+        return full and not self.noindex
 
     def unlisted(self, since: datetime | None) -> bool:
         """28.12.2026: a new short article keeps its own page (social posts, Shorts and the app link to it) but is
@@ -232,6 +237,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             og_image=_card_path(raw.get("og_image")),
             sponsored=bool(raw.get("sponsored")),
             noindex=bool(raw.get("noindex")),
+            facts=raw["facts"] if isinstance(raw.get("facts"), int) else 0,
             flash=bool(raw.get("flash")),
             slug=slugify(raw.get("slug") or raw["title"]),
             tags=raw.get("tags") or [],
