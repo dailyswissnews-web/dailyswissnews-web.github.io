@@ -1,0 +1,59 @@
+{
+  "id": "20261230-1231-w310",
+  "title": "Verkehrsunfall in Winterthur: Töfflifahrerin bei Kollision mit Auto verletzt",
+  "summary": "In Winterthur kam es am Mittwochmorgen zu einem Zusammenstoss zwischen einem Auto und einem Töffli. Die 17-jährige Töfflifahrerin wurde dabei mittelschwer verletzt.",
+  "body": [
+    "Am Mittwochmorgen ereignete sich in der Stadt Winterthur ein Verkehrsunfall, an dem ein Auto sowie ein Töffli beteiligt waren. Die beiden Fahrzeuge kollidierten aus bisher ungeklärten Gründen miteinander.",
+    "Bei dem Zusammenstoss zog sich die Töfflifahrerin Verletzungen zu. Die beteiligte Person ist 17 Jahre alt.",
+    "Nach der Kollision wurde festgestellt, dass die 17-jährige Töfflifahrerin mittelschwere Verletzungen erlitten hat. Aufgrund dieser gesundheitlichen Folgen musste die junge Frau umgehend medizinisch versorgt werden.",
+    "Die Töfflifahrerin wurde nach dem Unfall in ein Spital gebracht, um dort die notwendige Behandlung zu erhalten. Über den Gesundheitszustand der Person liegen keine weiteren Angaben vor.",
+    "Die Stadtpolizei Winterthur hat nach dem Vorfall die Arbeit aufgenommen. Die Behörde ermittelt nun zur genauen Unfallursache, um den Hergang des Zusammenstosses zwischen dem Auto und dem Töffli zu klären."
+  ],
+  "key_points": [
+    "Kollision zwischen einem Auto und einem Töffli in Winterthur am Mittwochmorgen",
+    "Die 17-jährige Töfflifahrerin erlitt mittelschwere Verletzungen",
+    "Die verletzte Person wurde zur Behandlung in ein Spital gebracht",
+    "Die Stadtpolizei Winterthur führt Ermittlungen zur Unfallursache durch"
+  ],
+  "what_it_means": "Für die Verkehrsteilnehmer in Winterthur bedeutet dieser Vorfall, dass die Polizei den Unfallhergang untersucht, um die genauen Umstände der Kollision zu ermitteln.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-30T12:31:28+01:00",
+  "sources": [
+    {
+      "name": "Tages-Anzeiger",
+      "url": "https://www.tagesanzeiger.ch/winterthur-mofalenkerin-17-nach-kollision-im-spital-376463717192"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/zuerich/winterthur-17-jaehrige-toefflifahrerin-bei-kollision-verletzt/tb0ehwg"
+    }
+  ],
+  "event": "2026-12-30T09:25:19+00:00",
+  "tags": [
+    "Winterthur",
+    "Verkehrsunfall",
+    "Stadtpolizei Winterthur",
+    "Töfflifahrerin",
+    "Unfallursache",
+    "Spital"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Police_cars_in_Switzerland.jpg/1280px-Police_cars_in_Switzerland.jpg",
+    "alt": "Verkehrsunfall in Winterthur: Töfflifahrerin bei Kollision mit Auto verletzt",
+    "credit": "Foto: Tiia Monto / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true,
+    "check": "title+judge"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg/1280px-CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg",
+      "alt": "Matterhorn bei Zermatt",
+      "credit": "Foto: Roy Egloff / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "interest": 9.0,
+  "og_image": "cards/20261230-1231-w310.jpg"
+}
