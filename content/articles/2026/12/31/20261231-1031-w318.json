@@ -40,5 +40,13 @@
   "flash": true,
   "interest": 9.0,
   "urgent": true,
-  "og_image": "cards/20261231-1031-w318.jpg"
+  "og_image": "cards/20261231-1031-w318.jpg",
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lausanne_Bundesgericht.jpg/1280px-Lausanne_Bundesgericht.jpg",
+      "alt": "Bundesgericht in Lausanne",
+      "credit": "Foto: Ikiwaner / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ]
 }

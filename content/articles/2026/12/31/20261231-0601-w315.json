@@ -49,5 +49,19 @@
     "symbolbild": true,
     "check": "judged"
   },
-  "og_image": "cards/20261231-0601-w315.jpg"
+  "og_image": "cards/20261231-0601-w315.jpg",
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ice_hockey_puck_on_ice_20180112.jpg/1280px-Ice_hockey_puck_on_ice_20180112.jpg",
+      "alt": "Eishockey-Puck auf dem Eis",
+      "credit": "Foto: Santeri Viinamäki / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2013-10-05-SFERO-Langnau_%28Foto_Dietrich_Michael_Weidmann%29_040.JPG/1280px-2013-10-05-SFERO-Langnau_%28Foto_Dietrich_Michael_Weidmann%29_040.JPG",
+      "alt": "Eishockey-Stadion Ilfishalle in Langnau",
+      "credit": "Foto: Dietrich Michael Weidmann / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ]
 }

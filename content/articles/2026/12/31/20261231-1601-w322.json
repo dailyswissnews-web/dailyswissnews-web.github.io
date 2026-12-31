@@ -49,13 +49,20 @@
     "Gleise"
   ],
   "image": {
-    "url": "https://dailyswissnews.ch/photos/pixabay-3983692.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Oberglatt_railway_station.jpg/1280px-Oberglatt_railway_station.jpg",
     "alt": "Gewaltsamer Angriff am Bahnhof Oberglatt: Opfer auf Gleise geworfen",
-    "credit": "Foto: ramboldheiner / Pixabay",
-    "symbolbild": true,
-    "check": "judged"
+    "credit": "Foto: Mac4Me / Wikimedia Commons, CC0",
+    "symbolbild": true
   },
   "follows": "20261231-1431-w320",
   "interest": 10.0,
-  "og_image": "cards/20261231-1601-w322.jpg"
+  "og_image": "cards/20261231-1601-w322.jpg",
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/SBB_RABe_511_als_S12_in_Effretikon_%28cropped%29.jpg/1280px-SBB_RABe_511_als_S12_in_Effretikon_%28cropped%29.jpg",
+      "alt": "SBB-S-Bahn (RABe 511)",
+      "credit": "Foto: Kabelleger / David Gubler / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ]
 }
