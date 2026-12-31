@@ -1,0 +1,84 @@
+{
+  "id": "20261231-1902-w324",
+  "title": "Brand in Bar in Crans-Montana fordert 41 Todesopfer",
+  "summary": "In der Silvesternacht kam es in der Bar «Le Constellation» in Crans-Montana zu einem Brand. Dabei starben 41 Menschen.",
+  "body": [
+    "In der Silvesternacht ereignete sich ein Brand in der Bar «Le Constellation» in Crans-Montana. Bei dem Brand kamen 41 Personen ums Leben.",
+    "Der Feuerwehrkommandant von Crans-Montana tritt von seinem Amt zurück. Die Leitung der Feuerwehr von Crans-Montana muss damit neu besetzt werden, nachdem der bisherige Kommandant seinen Rücktritt erklärt hat."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-31T19:02:55+01:00",
+  "sources": [
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/schweiz/brand-im-le-constellation-in-crans-montana-alle-news-im-live-ticker-ld.1918496"
+    },
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/schweiz/beziehungen-bern-rom-wie-crans-montana-die-schweiz-und-italien-entzweite"
+    },
+    {
+      "name": "Schaffhauser Nachrichten",
+      "url": "https://www.shn.ch/ueberregionales/schweiz/2026-12-31/wurden-die-brandopfer-richtig-versorgt-anwalt-kritisiert"
+    },
+    {
+      "name": "Tages-Anzeiger",
+      "url": "https://www.tagesanzeiger.ch/crans-montana-stilles-gedenken-statt-feuerwerk-an-silvester-497413432248"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/crans-montana-stand-der-aufarbeitung-2922313/"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/meloni-zu-crans-montana-eine-nacht-die-junge-leben-traeume-hoffnungen-zunichte-machte-103690283"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/westschweiz/wallis/feuerwehrchef-von-crans-montana-tritt-zurueck/p8wwyk9"
+    }
+  ],
+  "facts": 3,
+  "event": "2026-12-31T17:33:02+00:00",
+  "tags": [
+    "Brand",
+    "Crans-Montana",
+    "Le Constellation",
+    "Feuerwehrkommandant",
+    "Silvesternacht"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-2821775.jpg",
+    "alt": "Brand in Bar in Crans-Montana fordert 41 Todesopfer",
+    "credit": "Foto: RonaldPlett / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fire_engine_in_Switzerland.jpg/1280px-Fire_engine_in_Switzerland.jpg",
+      "alt": "Feuerwehrfahrzeug in der Schweiz",
+      "credit": "Foto: Benjamin Stäudinger / Wikimedia Commons, CC BY 2.0",
+      "symbolbild": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Iveco_Magirus_Fire_truck_Switzerland_%2845507408484%29.jpg/1280px-Iveco_Magirus_Fire_truck_Switzerland_%2845507408484%29.jpg",
+      "alt": "Drehleiter der Feuerwehr in der Schweiz",
+      "credit": "Foto: Guillaume Vachey / Wikimedia Commons, CC0",
+      "symbolbild": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/10_Jahre_SRZ_-_Schutz_%26_Rettung_Z%C3%BCrich_-_%27Parade%27_-_Feuerwehr_K%C3%BCsnacht_2011-05-13_20-37-44.jpg/1280px-10_Jahre_SRZ_-_Schutz_%26_Rettung_Z%C3%BCrich_-_%27Parade%27_-_Feuerwehr_K%C3%BCsnacht_2011-05-13_20-37-44.jpg",
+      "alt": "Feuerwehrfahrzeug mit Blaulicht",
+      "credit": "Foto: Roland zh / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 7.0,
+  "og_image": "cards/20261231-1902-w324.jpg"
+}
