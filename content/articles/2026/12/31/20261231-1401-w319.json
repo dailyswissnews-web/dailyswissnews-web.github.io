@@ -1,0 +1,42 @@
+{
+  "id": "20261231-1401-w319",
+  "title": "Los Angeles Kings gewinnen gegen Toronto Maple Leafs",
+  "summary": "Die Los Angeles Kings haben sich in der Partie gegen die Toronto Maple Leafs mit 3:2 durchgesetzt.",
+  "body": [
+    "Die Los Angeles Kings haben die Toronto Maple Leafs in einem Eishockeyspiel mit 3:2 besiegt. Die Begegnung endete mit einem knappen Erfolg für das Team aus Los Angeles.",
+    "Der Schweizer Kevin Fiala stand während der Partie für etwa 18 Minuten auf dem Eis. In diesem Zeitraum blieb der Spieler ohne Skorerpunkt."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Sport",
+  "region": "",
+  "published": "2026-12-31T14:01:44+01:00",
+  "sources": [
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/sport/eishockey/nhl/nhl-in-der-nacht-auf-silvester-kings-verlaengern-siegesserie"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/sport/eishockey/nhl/nhl-fiala-jubelt-nach-kings-aufholjagd/xetvkb1"
+    }
+  ],
+  "facts": 3,
+  "event": "2026-12-31T07:05:22+00:00",
+  "tags": [
+    "Los Angeles Kings",
+    "Toronto Maple Leafs",
+    "Kevin Fiala"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-4285440.jpg",
+    "alt": "Los Angeles Kings gewinnen gegen Toronto Maple Leafs",
+    "credit": "Foto: soerli / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 6.0,
+  "og_image": "cards/20261231-1401-w319.jpg"
+}
