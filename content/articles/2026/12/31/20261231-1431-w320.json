@@ -1,0 +1,52 @@
+{
+  "id": "20261231-1431-w320",
+  "title": "Angriff am Bahnhof Oberglatt: Mann auf Gleise geworfen",
+  "summary": "Am Mittwochabend wurde ein 46-jähriger Mann am Bahnhof Oberglatt von zwei Unbekannten angegriffen und auf die Gleise gestossen.",
+  "body": [
+    "Am Mittwochabend gegen 18.10 Uhr kam es am Bahnhof Oberglatt zu einem tätlichen Angriff. Zwei unbekannte Täter schlugen und traten einen 46-jährigen Mann auf dem Perron und einer der Täter warf das Opfer auf die Gleise.",
+    "Eine Gruppe von vier Personen half dem Opfer zurück auf das Perron, bevor die Täter vor der Zugeinfahrt das Weite suchten. Die medizinische Versorgung übernahm der Rettungsdienst des Spitals Bülach, während die Kantonspolizei Zürich und die Staatsanwaltschaft I die Ermittlungen aufgenommen haben."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-31T14:31:32+01:00",
+  "sources": [
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/zuerich/polizei-findet-nach-brand-in-wohnhaus-drogen-und-suessigkeiten-ld.10096637"
+    },
+    {
+      "name": "Tages-Anzeiger",
+      "url": "https://www.tagesanzeiger.ch/oberglatt-unbekannte-verpruegeln-mann-und-werfen-ihn-auf-die-gleise-835223331578"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/oberglatt-zh-mann-mit-schlaegen-und-tritten-traktiert-und-auf-gleis-1-geworfen-103694874"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/zuerich/mann-schwer-verletzt-polizei-sucht-taeter-von-oberglatt/s4vseem"
+    }
+  ],
+  "facts": 9,
+  "event": "2026-12-31T13:19:01+00:00",
+  "tags": [
+    "Bahnhof Oberglatt",
+    "Angriff",
+    "Kantonspolizei Zürich",
+    "Staatsanwaltschaft I"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/SBB_RABe_511_als_S12_in_Effretikon_%28cropped%29.jpg/1280px-SBB_RABe_511_als_S12_in_Effretikon_%28cropped%29.jpg",
+    "alt": "Angriff am Bahnhof Oberglatt: Mann auf Gleise geworfen",
+    "credit": "Foto: Kabelleger / David Gubler / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true,
+    "check": "title+judge"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 10.0,
+  "urgent": true,
+  "og_image": "cards/20261231-1431-w320.jpg"
+}
