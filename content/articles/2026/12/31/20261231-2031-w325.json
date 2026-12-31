@@ -1,0 +1,51 @@
+{
+  "id": "20261231-2031-w325",
+  "title": "Bewaffneter Raubüberfall auf Laden in Schaffhausen",
+  "summary": "In einem Geschäft an der Stettemerstrasse in Schaffhausen kam es am Silvesternachmittag zu einem bewaffneten Raubüberfall. Eine Verkäuferin wurde bei der Tat verletzt.",
+  "body": [
+    "Am Silvesternachmittag ereignete sich ein bewaffneter Raubüberfall in der Stadt Schaffhausen. Der Vorfall trug sich gegen 14.30 Uhr zu.",
+    "Der Tatort des Verbrechens ist ein Laden, der sich an der Stettemerstrasse befindet. Der Überfall ereignete sich an einem Donnerstag.",
+    "Während des Überfalls bedrohte der Täter zwei Verkäuferinnen sowie einen Kunden mit einem Messer. Bei der darauffolgenden Auseinandersetzung wurde eine Verkäuferin verletzt.",
+    "Der Täter trug bei der Ausführung der Tat einen grauen Kapuzenpullover und schwarze Hosen. Zudem war der Täter mit einer weissen Skimaske und einem schwarz-weissen Schlauchtuch bekleidet.",
+    "Der Täter versuchte während des Überfalls, die Kassenbox zu stehlen. Die anwesenden Personen konnten dem Täter die Kassenbox jedoch wieder abnehmen.",
+    "Der Täter flüchtete schliesslich ohne Beute zu Fuss vom Tatort. Die Flucht führte den Täter in Richtung Neutrottenstrasse und Kirchbergstrasse.",
+    "Die Polizei sucht nun Zeugen für den Vorfall. Personen, die Beobachtungen gemacht haben, werden gebeten, sich bei den Behörden zu melden."
+  ],
+  "key_points": [
+    "Raubüberfall in einem Laden an der Stettemerstrasse",
+    "Täter bedrohte Personen mit einem Messer",
+    "Verletzung einer Verkäuferin bei der Auseinandersetzung",
+    "Flucht des Täters ohne Beute zu Fuss",
+    "Polizei sucht Zeugen für den Vorfall"
+  ],
+  "what_it_means": "Die Polizei sucht nach Zeugen, die am Silvesternachmittag Beobachtungen im Bereich der Stettemerstrasse, Neutrottenstrasse oder Kirchbergstrasse gemacht haben.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-31T20:31:42+01:00",
+  "sources": [
+    {
+      "name": "Schaffhauser Nachrichten",
+      "url": "https://www.shn.ch/region/stadt/2026-12-31/bewaffneter-raubueberfall-in-schaffhausen-verkaeuferin-verletzt-taeter-auf"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/schaffhausen/verkaeuferin-bei-versuchtem-raubueberfall-in-schaffhausen-verletzt/73c29fp"
+    }
+  ],
+  "facts": 11,
+  "event": "2026-12-31T19:02:14+00:00",
+  "tags": [
+    "Raubüberfall Schaffhausen",
+    "Stettemerstrasse",
+    "Polizei Schaffhausen"
+  ],
+  "interest": 10.0,
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-1850065.jpg",
+    "alt": "Bewaffneter Raubüberfall auf Laden in Schaffhausen",
+    "credit": "Foto: Pexels / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "og_image": "cards/20261231-2031-w325.jpg"
+}
