@@ -1,0 +1,44 @@
+{
+  "id": "20261231-1031-w318",
+  "title": "Berner Polizist wegen Amtsmissbrauchs verurteilt",
+  "summary": "Das Berner Obergericht hat das Urteil gegen einen Polizisten bestätigt, der ausserhalb des Dienstes eine Verkehrskontrolle vornahm.",
+  "body": [
+    "Das Berner Obergericht hat einen Polizisten wegen Amtsmissbrauchs verurteilt. Der Beamte hatte ausserhalb seiner Arbeitszeit eine Verkehrskontrolle vorgenommen und damit seine Befugnisse überschritten.",
+    "Der Polizist fühlte sich zuvor durch eine Handgeste einer Autofahrerin provoziert. Das Gericht bestätigte mit diesem Entscheid das Urteil gegen den Mann."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2026-12-31T10:31:28+01:00",
+  "sources": [
+    {
+      "name": "Berner Zeitung",
+      "url": "https://www.bernerzeitung.ch/bern-kantonspolizist-wegen-amtsmissbrauchs-verurteilt-729274636776"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/berner-polizist-begeht-amtsmissbrauch-2922108/"
+    }
+  ],
+  "facts": 4,
+  "event": "2026-12-31T08:59:00+00:00",
+  "tags": [
+    "Berner Polizist",
+    "Obergericht",
+    "Verkehrskontrolle",
+    "Urteil"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bern_Altstadt_von_Rosengarten_20211007.jpg/1280px-Bern_Altstadt_von_Rosengarten_20211007.jpg",
+    "alt": "Berner Polizist wegen Amtsmissbrauchs verurteilt",
+    "credit": "Foto: Daniel Kraft / Wikimedia Commons, CC BY-SA 3.0",
+    "symbolbild": true,
+    "check": "title+judge"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "urgent": true,
+  "og_image": "cards/20261231-1031-w318.jpg"
+}
