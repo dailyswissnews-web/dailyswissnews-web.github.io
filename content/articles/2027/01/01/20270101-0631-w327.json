@@ -1,0 +1,53 @@
+{
+  "id": "20270101-0631-w327",
+  "title": "Verkehrsunfall auf der Autobahn A12 bei Matran",
+  "summary": "Auf der Autobahn A12 kam es am Mittwochnachmittag, 30. Dezember 2026, zu einer Kollision zwischen zwei Personenwagen, bei der ein Auto von der Fahrspur abkam.",
+  "body": [
+    "Auf der Autobahn A12 kam es am Mittwochnachmittag, 30. Dezember 2026, gegen 15.30 Uhr zu einer Kollision zwischen zwei Personenwagen, wie am 30. Dezember 2026 mitgeteilt wurde. Der Unfall ereignete sich auf der Strecke von Fribourg-Sud in Richtung Matran, wenige hundert Meter vor der Ausfahrt Matran.",
+    "Infolge der Kollision kam ein Personenwagen von der Fahrspur ab und überschlug sich mehrmals. Die 10-jährige Tochter des Lenkers wurde aus dem Fahrzeug geschleudert, während der Vater mit der Ambulanz ins Spital gebracht wurde und für beide keine Lebensgefahr besteht."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-01T06:31:29+01:00",
+  "sources": [
+    {
+      "name": "Kanton Freiburg",
+      "url": "https://www.fr.ch/de/sjsd/pol/news/unfall-auf-der-a12-bei-matran-zwei-personen-verletzt"
+    }
+  ],
+  "facts": 13,
+  "event": "2026-12-30T20:00:00+00:00",
+  "tags": [
+    "Autobahn A12",
+    "Matran",
+    "Fribourg",
+    "Unfall"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mercedes_Sprinter_4x4_Switzerland_Ambulance_%2830861505927%29.jpg/1280px-Mercedes_Sprinter_4x4_Switzerland_Ambulance_%2830861505927%29.jpg",
+    "alt": "Verkehrsunfall auf der Autobahn A12 bei Matran",
+    "credit": "Foto: Guillaume Vachey / Wikimedia Commons, CC0",
+    "symbolbild": true,
+    "check": "title+judge"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Mercedes-Benz_519_CDI_Ambulance_in_Z%C3%BCrich_canton%2C_Switzerland_%28Ank_Kumar%2C_Infosys_Limited%29_03.jpg/1280px-Mercedes-Benz_519_CDI_Ambulance_in_Z%C3%BCrich_canton%2C_Switzerland_%28Ank_Kumar%2C_Infosys_Limited%29_03.jpg",
+      "alt": "Ambulanz mit Notruf 144",
+      "credit": "Foto: Ank Kumar / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Autobahn_A1_A3_Baden_West.jpg/1280px-Autobahn_A1_A3_Baden_West.jpg",
+      "alt": "Autobahn A1 bei Baden",
+      "credit": "Foto: Arkelin / Wikimedia Commons, CC BY 4.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "og_image": "cards/20270101-0631-w327.jpg"
+}
