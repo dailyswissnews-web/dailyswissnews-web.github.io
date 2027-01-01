@@ -1,0 +1,63 @@
+{
+  "id": "20270101-1003-w330",
+  "title": "Gedenken an die Brandkatastrophe in Crans-Montana",
+  "summary": "Angehörige und Betroffene versammelten sich vor der Bar Le Constellation in Crans-Montana zu einer Gedenkveranstaltung.",
+  "body": [
+    "Vor der Bar Le Constellation in Crans-Montana versammelten sich Angehörige und Betroffene zum Gedenken. Die Menschen kamen zusammen, um an das Unglück zu erinnern, bei dem 41 Personen ums Leben kamen.",
+    "Zusätzlich gibt es personelle Veränderungen bei den Einsatzkräften vor Ort. Der Kommandant der Feuerwehr von Crans-Montana legt sein Amt nieder und tritt von seiner Funktion zurück. Die Hinterbliebenen gedachten der Opfer an der Unglücksstelle."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-01T10:03:10+01:00",
+  "sources": [
+    {
+      "name": "Basler Zeitung",
+      "url": "https://www.bazonline.ch/crans-montana-cassis-gedenkt-der-41-brandopfer-656482095915"
+    },
+    {
+      "name": "Berner Zeitung",
+      "url": "https://www.bernerzeitung.ch/crans-montana-cassis-gedenkt-der-41-brandopfer-656482095915"
+    },
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/schweiz/zwischen-tiefer-trauer-und-feierlaune-crans-montana-erlebt-eine-merkwuerdige-silvesternacht-ld.10087562"
+    },
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/schweiz/tragoedie-von-crans-montana-ein-jahr-nach-brandkatastrophe-gedenkfeier-jetzt-live"
+    },
+    {
+      "name": "Tages-Anzeiger",
+      "url": "https://www.tagesanzeiger.ch/crans-montana-cassis-gedenkt-der-41-brandopfer-656482095915"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/crans-montana-stand-der-aufarbeitung-2922313/"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/westschweiz/wallis/feuerwehrchef-von-crans-montana-tritt-zurueck/p8wwyk9"
+    }
+  ],
+  "facts": 3,
+  "event": "2027-01-01T08:48:35+00:00",
+  "tags": [
+    "Crans-Montana",
+    "Bar Le Constellation",
+    "Feuerwehr"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-2223898.jpg",
+    "alt": "Gedenken an die Brandkatastrophe in Crans-Montana",
+    "credit": "Foto: pixel2013 / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "urgent": true,
+  "og_image": "cards/20270101-1003-w330.jpg"
+}
