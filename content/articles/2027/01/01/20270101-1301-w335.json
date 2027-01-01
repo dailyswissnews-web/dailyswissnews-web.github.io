@@ -1,0 +1,51 @@
+{
+  "id": "20270101-1301-w335",
+  "title": "Zwei Verkehrsunfälle im Kanton Freiburg in der Silvesternacht",
+  "summary": "In der Silvesternacht kam es im Kanton Freiburg zu zwei Verkehrsunfällen, bei denen Schneefall eine Rolle spielte.",
+  "body": [
+    "In der Silvesternacht ereigneten sich zwei Verkehrsunfälle im Kanton Freiburg. Ein 68-jähriger Autofahrer erfasste dabei in Font einen 25-jährigen Fussgänger.",
+    "Der verletzte Fussgänger wurde nach dem Zusammenstoss per Helikopter ins Spital geflogen. Der verletzte Fussgänger ist nach dem Vorfall nicht in Lebensgefahr.",
+    "Ein 17-jähriger Motorrollerfahrer verunfallte gegen 02.30 Uhr auf der A12 bei Châtel-St-Denis. Der Motorrollerfahrer blieb bei dem Unfall glücklicherweise unverletzt.",
+    "Der Motorroller wurde nach dem Unfall vom Pannendienst abgeschleppt. Schneefall in der Silvesternacht beeinflusste bei beiden Vorfällen das Geschehen auf den Strassen.",
+    "Der Autofahrer war auf der Strasse von Murist nach Font unterwegs, als es zum Unfall kam. Der Fussgänger wurde dabei von der Motorhaube des Autos erfasst.",
+    "Der Motorrollerfahrer war von Montreux in Richtung Bulle unterwegs. Der Motorrollerfahrer fuhr dabei mit einer den Strassenverhältnissen nicht angemessenen Geschwindigkeit.",
+    "Der Motorroller prallte während der Fahrt gegen die Mittelleitplanke. In beiden Fällen laufen derzeit Ermittlungen und die festgestellten Verstösse werden verzeigt."
+  ],
+  "key_points": [
+    "Zwei Verkehrsunfälle im Kanton Freiburg in der Silvesternacht",
+    "Fussgänger in Font von Auto erfasst und verletzt",
+    "Motorrollerfahrer auf der A12 verunfallt",
+    "Schneefall beeinflusste beide Unfälle",
+    "Ermittlungen und Anzeigen in beiden Fällen eingeleitet"
+  ],
+  "what_it_means": "Die Vorfälle zeigen, dass winterliche Strassenverhältnisse wie Schneefall die Sicherheit im Strassenverkehr erheblich beeinflussen können.",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-01T13:01:45+01:00",
+  "sources": [
+    {
+      "name": "Kanton Freiburg",
+      "url": "https://www.fr.ch/de/sjsd/pol/news/zwei-verkehrsunfaelle-in-der-silvesternacht"
+    }
+  ],
+  "facts": 14,
+  "event": "2027-01-01T09:30:00+00:00",
+  "tags": [
+    "Kanton Freiburg",
+    "Silvesternacht",
+    "Font",
+    "A12",
+    "Châtel-St-Denis",
+    "Schneefall"
+  ],
+  "follows": "20270101-1031-w331",
+  "interest": 9.0,
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-1497298.jpg",
+    "alt": "Zwei Verkehrsunfälle im Kanton Freiburg in der Silvesternacht",
+    "credit": "Foto: Alexas_Fotos / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "og_image": "cards/20270101-1301-w335.jpg"
+}
