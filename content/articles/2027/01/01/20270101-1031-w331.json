@@ -1,0 +1,43 @@
+{
+  "id": "20270101-1031-w331",
+  "title": "Zwei Verkehrsunfälle im Kanton Freiburg in der Silvesternacht",
+  "summary": "In der Silvesternacht kam es im Kanton Freiburg zu zwei Verkehrsunfällen. Dabei wurde ein Fussgänger verletzt, während ein Motorrollerfahrer unverletzt blieb.",
+  "body": [
+    "In der Silvesternacht ereigneten sich im Kanton Freiburg zwei Verkehrsunfälle. In Font erfasste ein 68-jähriger Autofahrer einen 25-jährigen Fussgänger, der mit einem Rettungshelikopter in eine Klinik transportiert wurde. Der Mann befindet sich nicht in Lebensgefahr.",
+    "Der in der Silvesternacht gefallene Schnee beeinflusste die Unfallursachen bei diesen Vorfällen."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-01T10:31:31+01:00",
+  "sources": [
+    {
+      "name": "Kanton Freiburg",
+      "url": "https://www.fr.ch/de/sjsd/pol/news/zwei-verkehrsunfaelle-in-der-silvesternacht"
+    },
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/zuerich/unruhige-silvesternacht-in-zuerich-ld.10096637"
+    }
+  ],
+  "facts": 7,
+  "event": "2027-01-01T09:30:00+00:00",
+  "tags": [
+    "Kanton Freiburg",
+    "Silvesternacht",
+    "Font"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-3146193.jpg",
+    "alt": "Zwei Verkehrsunfälle im Kanton Freiburg in der Silvesternacht",
+    "credit": "Foto: garten-gg / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "urgent": true,
+  "og_image": "cards/20270101-1031-w331.jpg"
+}
