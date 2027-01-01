@@ -1,0 +1,52 @@
+{
+  "id": "20270101-0902-w328",
+  "title": "Brand in einer Autowerkstatt in einer Gemeinde im Kanton Basel-Landschaft",
+  "summary": "Am Donnerstagmorgen kam es in einer Autowerkstatt in einer Gemeinde im Kanton Basel-Landschaft zu einem Brand. Die Behörden ergriffen Sicherheitsmassnahmen für die Anwohner und den Verkehr.",
+  "body": [
+    "Am Donnerstagmorgen brach in einer Autowerkstatt in einer Gemeinde im Kanton Basel-Landschaft ein Brand aus. Das Feuer führte zu einem Einsatz in der betroffenen Ortschaft, bei dem die Sicherheit der Bevölkerung im Zentrum stand.",
+    "Anwohner wurden dazu aufgefordert, Fenster und Türen geschlossen zu halten. Zudem sollte das betroffene Gebiet weiträumig umfahren werden. Diese Massnahmen dienten dazu, die Sicherheit in der Umgebung der Autowerkstatt während des Brandes zu gewährleisten."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-01T09:02:03+01:00",
+  "sources": [
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/brand-in-autowerkstatt-in-aesch-bl-2922124/"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/aesch-bl-autowerkstatt-steht-in-flammen-loescharbeiten-dauern-an-103694722"
+    }
+  ],
+  "facts": 3,
+  "event": "2026-12-31T10:03:41+00:00",
+  "tags": [
+    "Brand",
+    "Autowerkstatt",
+    "Kanton Basel-Landschaft",
+    "Sicherheitsmassnahmen",
+    "Anwohner"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Fire_damage_at_Ross_garage_-_geograph.org.uk_-_8308468.jpg/1920px-Fire_damage_at_Ross_garage_-_geograph.org.uk_-_8308468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Brand in einer Autowerkstatt in einer Gemeinde im Kanton Basel-Landschaft",
+    "credit": "Foto: Jonathan Billinger / Wikimedia Commons, CC BY-SA 2.0",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Basel_Rhein_M%C3%BCnster_0199-dk.jpg/1280px-Basel_Rhein_M%C3%BCnster_0199-dk.jpg",
+      "alt": "Rhein und Münster in Basel",
+      "credit": "Foto: Pedelecs / Wikimedia Commons, CC BY-SA 3.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "og_image": "cards/20270101-0902-w328.jpg"
+}
