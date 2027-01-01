@@ -1,0 +1,44 @@
+{
+  "id": "20270101-1203-w333",
+  "title": "Sturmwarnung in der Schweiz: MeteoSchweiz setzt Gefahrenstufe 4 fest",
+  "summary": "MeteoSchweiz warnt vor starken Böen in Teilen der Schweiz. Die Warnung gilt bis Samstagmorgen.",
+  "body": [
+    "MeteoSchweiz hat für Teile der Schweiz die Gefahrenstufe 4 von 5 festgelegt. Die Sturmwarnung ist von Freitagmittag bis Samstagmorgen um 8 Uhr gültig.",
+    "Auf den Berggipfeln werden Windstösse mit einer Geschwindigkeit von 160 Kilometern pro Stunde erwartet. Die Wetterlage erfordert in den betroffenen Regionen besondere Vorsicht."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Wetter",
+  "region": "",
+  "published": "2027-01-01T12:03:45+01:00",
+  "sources": [
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/wetter/bund-verschaerft-sturmwarnung-fuer-zentralschweiz-2922349/"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/sturm-eric-erreicht-schweiz-boeen-bis-120-kmh/j7c67fg"
+    }
+  ],
+  "facts": 3,
+  "event": "2027-01-01T08:50:27+00:00",
+  "tags": [
+    "MeteoSchweiz",
+    "Sturmwarnung",
+    "Gefahrenstufe",
+    "Windstösse"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Malojapass_B%C3%B6hringer_2018.jpg/1920px-Malojapass_B%C3%B6hringer_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "alt": "Sturmwarnung in der Schweiz: MeteoSchweiz setzt Gefahrenstufe 4 fest",
+    "credit": "Foto: Feel free to use my photos, but please mention me as the author and if you want  / Wikimedia Commons, CC BY-SA 3.0 at",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "urgent": true,
+  "og_image": "cards/20270101-1203-w333.jpg"
+}
