@@ -1,0 +1,51 @@
+{
+  "id": "20270101-1201-w332",
+  "title": "US Collegiate Selects gewinnen Finale",
+  "summary": "Die US Collegiate Selects haben das Finale gegen Frölunda Göteborg für sich entschieden. Die Partie endete mit einem 5:4-Sieg.",
+  "body": [
+    "Die US Collegiate Selects haben das Finale gegen Frölunda Göteborg gewonnen. Das Spiel endete mit einem 5:4-Sieg für die Mannschaft aus den USA.",
+    "Im Verlauf der Partie glichen die US Collegiate Selects viermal einen Rückstand aus. Jayden Perron erzielte dabei den Treffer zum 4:4-Ausgleich. Den entscheidenden Siegtreffer zum 5:4 erzielte Elliott Groenewold in der 54. Minute."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Sport",
+  "region": "",
+  "published": "2027-01-01T12:01:48+01:00",
+  "sources": [
+    {
+      "name": "Berner Zeitung",
+      "url": "https://www.bernerzeitung.ch/spengler-cup-collegiate-selects-schlagen-froelunda-5-4-314909341434"
+    },
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/sport/eishockey/die-us-collegiate-selects-gewinnen-den-spengler-cup-sie-verkoerpern-die-essenz-dieses-schauturniers-perfekt-ld.10105229"
+    },
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/sport/eishockey/spengler-cup/spengler-cup-final-trotz-viermaligem-rueckstand-die-us-boys-zaubern-sich-zum-titel"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/sport/eishockey/spenglercup/spengler-cup-us-collegiate-selects-bezwingen-froelunda-mit-54/ryy0mh2"
+    }
+  ],
+  "facts": 4,
+  "event": "2026-12-31T15:07:50+00:00",
+  "tags": [
+    "US Collegiate Selects",
+    "Frölunda Göteborg",
+    "Finale",
+    "Sieg"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-488714.jpg",
+    "alt": "US Collegiate Selects gewinnen Finale",
+    "credit": "Foto: jarmoluk / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 10.0,
+  "og_image": "cards/20270101-1201-w332.jpg"
+}
