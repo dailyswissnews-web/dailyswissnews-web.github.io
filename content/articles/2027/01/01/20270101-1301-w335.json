@@ -41,11 +41,10 @@
   "follows": "20270101-1031-w331",
   "interest": 9.0,
   "image": {
-    "url": "https://dailyswissnews.ch/photos/pixabay-1497298.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Voiture_Police_Cantonale_de_Fribourg.jpg/1280px-Voiture_Police_Cantonale_de_Fribourg.jpg",
     "alt": "Zwei Verkehrsunfälle im Kanton Freiburg in der Silvesternacht",
-    "credit": "Foto: Alexas_Fotos / Pixabay",
-    "symbolbild": true,
-    "check": "judged"
+    "credit": "Foto: JFK361 / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true
   },
   "og_image": "cards/20270101-1301-w335.jpg"
 }
