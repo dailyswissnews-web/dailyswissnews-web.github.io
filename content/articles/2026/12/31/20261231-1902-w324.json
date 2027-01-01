@@ -1,10 +1,11 @@
 {
   "id": "20261231-1902-w324",
-  "title": "Brand in Bar in Crans-Montana fordert 41 Todesopfer",
-  "summary": "In der Silvesternacht kam es in der Bar «Le Constellation» in Crans-Montana zu einem Brand. Dabei starben 41 Menschen.",
+  "title": "Ein Jahr nach dem Brand in Crans-Montana: Feuerwehrkommandant tritt zurück",
+  "summary": "Vor einem Jahr, in der Silvesternacht 2025/2026, starben beim Brand in der Bar «Le Constellation» in Crans-Montana 41 Menschen. Nun tritt der Feuerwehrkommandant zurück.",
   "body": [
-    "In der Silvesternacht ereignete sich ein Brand in der Bar «Le Constellation» in Crans-Montana. Bei dem Brand kamen 41 Personen ums Leben.",
-    "Der Feuerwehrkommandant von Crans-Montana tritt von seinem Amt zurück. Die Leitung der Feuerwehr von Crans-Montana muss damit neu besetzt werden, nachdem der bisherige Kommandant seinen Rücktritt erklärt hat."
+    "Der Feuerwehrkommandant von Crans-Montana tritt von seinem Amt zurück. Der Rücktritt wurde am 31. Dezember 2026 bekannt, ein Jahr nach dem Brand in der Bar «Le Constellation».",
+    "Bei diesem Brand in der Silvesternacht 2025/2026 kamen 41 Personen ums Leben.",
+    "Korrektur vom 1. Januar 2027: In einer früheren Fassung fehlte, dass sich der Brand bereits vor einem Jahr ereignet hat. Dadurch konnte der Eindruck entstehen, es handle sich um ein neues Ereignis. Wir bitten um Entschuldigung."
   ],
   "key_points": [],
   "what_it_means": "",
@@ -52,7 +53,7 @@
   ],
   "image": {
     "url": "https://dailyswissnews.ch/photos/pixabay-2821775.jpg",
-    "alt": "Brand in Bar in Crans-Montana fordert 41 Todesopfer",
+    "alt": "Ein Jahr nach dem Brand in Crans-Montana: Feuerwehrkommandant tritt zurück",
     "credit": "Foto: RonaldPlett / Pixabay",
     "symbolbild": true,
     "check": "judged"
@@ -80,5 +81,6 @@
   "noindex": true,
   "flash": true,
   "interest": 7.0,
-  "og_image": "cards/20261231-1902-w324.jpg"
+  "og_image": "cards/20261231-1902-w324.jpg",
+  "slug": "brand-in-bar-in-crans-montana-fordert-41-todesopfer"
 }

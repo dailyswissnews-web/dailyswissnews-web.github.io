@@ -1,10 +1,10 @@
 {
   "id": "20270101-1003-w330",
-  "title": "Gedenken an die Brandkatastrophe in Crans-Montana",
-  "summary": "Angehörige und Betroffene versammelten sich vor der Bar Le Constellation in Crans-Montana zu einer Gedenkveranstaltung.",
+  "title": "Crans-Montana: Gedenken ein Jahr nach der Brandkatastrophe",
+  "summary": "Ein Jahr nach dem Brand in der Bar «Le Constellation» haben sich Angehörige und Betroffene in Crans-Montana zum Gedenken versammelt.",
   "body": [
-    "Vor der Bar Le Constellation in Crans-Montana versammelten sich Angehörige und Betroffene zum Gedenken. Die Menschen kamen zusammen, um an das Unglück zu erinnern, bei dem 41 Personen ums Leben kamen.",
-    "Zusätzlich gibt es personelle Veränderungen bei den Einsatzkräften vor Ort. Der Kommandant der Feuerwehr von Crans-Montana legt sein Amt nieder und tritt von seiner Funktion zurück. Die Hinterbliebenen gedachten der Opfer an der Unglücksstelle."
+    "Vor der Bar «Le Constellation» in Crans-Montana haben sich Angehörige und Betroffene zum Gedenken versammelt. Sie erinnerten an den Brand vor einem Jahr, in der Silvesternacht 2025/2026. Damals kamen 41 Personen ums Leben.",
+    "Ein Jahr nach dem Unglück gibt es zudem eine personelle Veränderung bei der Feuerwehr: Der Kommandant der Feuerwehr von Crans-Montana tritt von seinem Amt zurück."
   ],
   "key_points": [],
   "what_it_means": "",
@@ -50,7 +50,7 @@
   ],
   "image": {
     "url": "https://dailyswissnews.ch/photos/pixabay-2223898.jpg",
-    "alt": "Gedenken an die Brandkatastrophe in Crans-Montana",
+    "alt": "Crans-Montana: Gedenken ein Jahr nach der Brandkatastrophe",
     "credit": "Foto: pixel2013 / Pixabay",
     "symbolbild": true,
     "check": "judged"
@@ -59,5 +59,6 @@
   "flash": true,
   "interest": 9.0,
   "urgent": true,
-  "og_image": "cards/20270101-1003-w330.jpg"
+  "og_image": "cards/20270101-1003-w330.jpg",
+  "slug": "gedenken-an-die-brandkatastrophe-in-crans-montana"
 }
