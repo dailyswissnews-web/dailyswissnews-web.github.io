@@ -1,0 +1,65 @@
+{
+  "id": "20270102-0801-w341",
+  "title": "Militäroperation der USA und Israels gegen den Iran gestartet",
+  "summary": "Ein gemeinsamer militärischer Einsatz gegen den Iran wurde eingeleitet. Dabei wurden unter anderem Ziele wie die Atomanlage Fordo angegriffen.",
+  "body": [
+    "Die USA und Israel begannen einen gemeinsamen militärischen Einsatz gegen den Iran. Im Rahmen dieser Angriffe wurde die unterirdische Atomanlage Fordo attackiert. Zudem warf das US-Militär eine GBU-43 Bombe auf eine iranische Insel ab.",
+    "In der Provinz Fars sind nach iranischen Angaben mindestens 13 Menschen getötet worden. Als Reaktion führte der Iran Vergeltungsschläge gegen US-Stützpunkte in der Region durch. Ein ehemaliger US-Präsident gab bekannt, dass am Samstag um 15 Uhr Schweizer Zeit eine Pressekonferenz stattfindet."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Politik",
+  "region": "",
+  "published": "2027-01-02T08:01:47+01:00",
+  "sources": [
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/international/die-usa-und-israel-beginnen-eine-neue-angriffswelle-gegen-iran-der-offene-krieg-bricht-wieder-aus-ld.10106068"
+    },
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/international/luftangriffe-auf-den-iran-usa-und-israel-haben-den-iran-angegriffen-das-ist-bekannt"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/usa-und-israel-greifen-iran-an-2922437/"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/naher-osten-usa-und-israel-greifen-iran-wieder-an-das-ist-bisher-bekannt-103695347"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/ausland/trump-wirft-mutter-aller-bomben-ueber-iran-ab/qeey8xb"
+    }
+  ],
+  "facts": 6,
+  "event": "2027-01-02T06:45:51+00:00",
+  "tags": [
+    "USA",
+    "Israel",
+    "Iran",
+    "Militäroperation",
+    "Atomanlage Fordo",
+    "Vergeltungsschläge"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-63028.jpg",
+    "alt": "Militäroperation der USA und Israels gegen den Iran gestartet",
+    "credit": "Foto: WikiImages / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Anflug_Meiringen_durch_eine_F-18.jpg/1280px-Anflug_Meiringen_durch_eine_F-18.jpg",
+      "alt": "F/A-18 der Schweizer Luftwaffe",
+      "credit": "Foto: Ossobe / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "og_image": "cards/20270102-0801-w341.jpg"
+}
