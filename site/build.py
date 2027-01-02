@@ -106,6 +106,8 @@ class Article:
     official_video: dict | None = None   # an authority's own video from the official release (YouTube player)
     youtube: str = ""        # YouTube id of the article's own short video (spoken), shown below the photo
     flash: bool = False      # growth plan 28.12.2026: big fresh news as a short text, shown as «Kurzmeldung»
+    digest: list[str] = field(default_factory=list)      # 2.1.2027: ids of the articles this daily overview gathers
+    items: list["Article"] = field(default_factory=list)  # the same as articles (load_articles)
     facts: int = 0           # number of verified facts behind the text (bot, since 30.12.2026)
     noindex: bool = False    # Lana 8.12.2026: a shorter article that keeps an hour from staying empty: readers yes, Google no
 
@@ -237,6 +239,7 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
             og_image=_card_path(raw.get("og_image")),
             sponsored=bool(raw.get("sponsored")),
             noindex=bool(raw.get("noindex")),
+            digest=[str(x) for x in raw.get("digest") or []],
             facts=raw["facts"] if isinstance(raw.get("facts"), int) else 0,
             flash=bool(raw.get("flash")),
             slug=slugify(raw.get("slug") or raw["title"]),
@@ -252,7 +255,19 @@ def load_articles(content_dir: Path = CONTENT_DIR) -> list[Article]:
         seen_paths.add(a.path)
         articles.append(a)
     articles.sort(key=lambda a: a.published, reverse=True)
+    by_id = {a.id: a for a in articles}
+    for a in articles:       # a daily overview always shows its items as they are now: a correction reaches it too
+        a.items = [by_id[i] for i in a.digest if i in by_id and not by_id[i].digest]
+        if a.items:
+            a.body = a.body[:1] + [p for x in a.items for p in (x.title, *digest_text(x, a))]
     return articles
+
+
+def digest_text(x: Article, day: Article) -> list[str]:
+    """An article with a place of its own in the lists comes with its summary and a link, a short one with its text.
+    A note about a mistake that was corrected before the overview came out is left out: it never stood here."""
+    old = x.updated is not None and x.updated <= day.published
+    return [x.summary] if x.indexable else [p for p in x.body if not (old and p.startswith("Korrektur vom "))]
 
 
 # ---------------------------------------------------------------- ads
@@ -550,6 +565,16 @@ class Site:
         out.append("</nav>")
         return "".join(out)
 
+    @staticmethod
+    def digest_item(x: Article, day: Article) -> str:
+        src = ", ".join(f'<a href="{e(s["url"])}" rel="nofollow noopener" target="_blank">{e(s.get("name") or s["url"])}</a>'
+                        for s in x.sources if s.get("url"))
+        more = f'<p><a href="{x.path}">Ganzer Artikel: {e(x.title)}</a></p>' if x.indexable else ""
+        return (f'<section class="digest-item"><h2>{e(x.title)}</h2><p class="meta">{e(x.category)} · '
+                f'<time datetime="{x.published.isoformat()}">{fmt_date(x.published)}</time></p>'
+                + "".join(f"<p>{e(p)}</p>" for p in digest_text(x, day)) + more
+                + f'<p class="meta">Quellen: {src}</p></section>')
+
     # -- article page
     def article_page(self, a: Article, related: list[Article]) -> str:
         cfg_ads = self.cfg.get("ads", {})
@@ -569,6 +594,13 @@ class Site:
             if i % every == 0 and i < len(a.body) and placed < max_in:
                 paras.append(self.ads.slot("in_article"))
                 placed += 1
+
+        if a.items:
+            paras = [f"<p>{e(a.body[0])}</p>"]
+            for i, x in enumerate(a.items, start=1):
+                paras.append(self.digest_item(x, a))
+                if i % 3 == 0 and i < len(a.items) and i // 3 <= max_in:
+                    paras.append(self.ads.slot("in_article"))
 
         img = ""
         if a.image and a.image.get("url"):
@@ -610,7 +642,7 @@ class Site:
             f'<li><a href="{e(s["url"])}" rel="nofollow noopener" target="_blank">{e(s.get("name") or s["url"])}</a></li>'
             if s.get("url") else f"<li>{e(s.get('name'))}</li>"
             for s in a.sources)
-        sources = f'<section class="sources"><h2>Quellen</h2><ul>{src_items}</ul></section>'
+        sources = f'<section class="sources"><h2>Quellen</h2><ul>{src_items}</ul></section>' if not a.items else ""   # named at every item
 
         sponsor_note = '<p class="badge-ad">Werbung – bezahlter Inhalt</p>' if a.sponsored else ""
         upd = (f' · aktualisiert <time datetime="{a.updated.isoformat()}">{fmt_date(a.updated)}</time>'
@@ -662,7 +694,7 @@ class Site:
 <p class="crumbs"><a href="/">Startseite</a> › <a href="/kategorie/{a.cat_slug}/">{e(a.category)}</a></p>
 {sponsor_note}
 <h1>{e(a.title)}</h1>
-<p class="meta">Von <a href="/ueber-uns/" rel="author">Redaktion {e(self.cfg["site_name"])}</a> · {"Kurzmeldung · " if a.flash else ""}{e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
+<p class="meta">Von <a href="/ueber-uns/" rel="author">Redaktion {e(self.cfg["site_name"])}</a> · {"Kurzmeldung · " if a.flash else "Tagesrückblick · " if a.items else ""}{e(a.region) + " · " if a.region else ""}<time datetime="{a.published.isoformat()}">{fmt_date(a.published)}</time>{upd}</p>
 <p class="lede">{e(a.summary)}</p>
 {img}
 {video}

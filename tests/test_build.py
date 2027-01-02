@@ -425,3 +425,35 @@ def test_a_dense_text_of_150_words_counts_as_full(tmp_path):
     assert a.indexable and not a.unlisted(a.published)
     assert not replace(a, facts=8).indexable and not replace(a, noindex=True).indexable
     assert not replace(a, body=[" ".join(["Wort"] * 149)]).indexable
+
+
+def test_the_daily_overview_shows_its_items_as_they_are_now(tmp_path, monkeypatch):
+    """2.1.2027: short articles with their text, a full one with summary and link; a correction of an item counts."""
+    d = tmp_path / "c"
+    d.mkdir()
+    _story(d, "kurz", 130, "2027-01-02T10:00:00+01:00")
+    _story(d, "zwei", 90, "2027-01-02T12:00:00+01:00")
+    _story(d, "lang", 210, "2027-01-02T11:00:00+01:00")
+    _story(d, "tag", 5, "2027-01-02T19:31:00+01:00")
+    f = d / "tag.json"
+    f.write_text(json.dumps({**json.loads(f.read_text()), "body": ["Einleitung.", "ALTER FEHLER"],
+                             "digest": ["kurz", "lang", "zwei", "fehlt"]}))
+    g = d / "kurz.json"
+    g.write_text(json.dumps({**json.loads(g.read_text()), "updated": "2027-01-02T13:00:00+01:00",
+                             "body": ["Korrigiert <b> " + "Wort " * 130, "Korrektur vom 2. Januar 2027: X."]}))
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    cfg = json.loads((ROOT / "site" / "config.json").read_text())
+    arts = build.load_articles(d)
+    build.build(cfg, arts)
+    day = next(a for a in arts if a.id == "tag")
+    lang = next(a for a in arts if a.id == "lang")
+    page = (tmp_path / "_site" / day.path.strip("/") / "index.html").read_text()
+    assert "Korrigiert &lt;b&gt;" in page and "ALTER FEHLER" not in page and "Tagesrückblick · " in page
+    assert page.count('class="digest-item"') == 3 and page.count("Ganzer Artikel: ") == 1
+    assert build.e(lang.summary) in page and "Wort " * 140 not in page       # never the text of a listed article
+    assert day.indexable and "index,follow" in page and day.path in (tmp_path / "_site" / "sitemap.xml").read_text()
+    assert "Korrektur vom" not in page
+    g.write_text(g.read_text().replace("T13:00:00", "T21:00:00"))             # corrected later: readers must see it
+    day = next(a for a in build.load_articles(d) if a.id == "tag")
+    assert "Korrektur vom 2. Januar 2027: X." in day.body
+    assert "ALTER FEHLER" not in (tmp_path / "_site/api/v1/news/tag.json").read_text()

@@ -18,6 +18,7 @@ rebuilds and redeploys the site (GitHub Actions, public repo = free minutes).
   "sources": [{"name": "SRF", "url": "https://..."}, {"name": "NZZ", "url": "https://..."}],
   "image": {"url": "https://...", "alt": "…", "credit": "Foto: Name / Pexels", "symbolbild": true},
   "images": [{"url": "https://...", "alt": "…", "credit": "Foto: Name / Wikimedia Commons, CC BY-SA 4.0", "symbolbild": true}],  // optional, up to 3 further licensed photos shown inside the text (credit required)
+  "digest": ["20270102-1231-w346"],           // optional: daily overview of these articles; the build takes their current text
   "sponsored": false                          // true adds the «Werbung» label
 }
 ```
