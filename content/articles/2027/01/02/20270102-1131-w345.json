@@ -1,0 +1,44 @@
+{
+  "id": "20270102-1131-w345",
+  "title": "Neujahrsansprache des Bundespräsidenten",
+  "summary": "Der Bundespräsident thematisierte in seiner Neujahrsansprache die Brandkatastrophe von Crans-Montana und blickte auf das vergangene Jahr zurück.",
+  "body": [
+    "Der Bundespräsident thematisierte in seiner Neujahrsansprache die Brandkatastrophe von Crans-Montana. Er beschrieb das Jahr 2026 als eine Welt, in der Macht über Recht siegt und Gewissheiten schwinden. Diese Einschätzung prägte seine Betrachtung der globalen Lage im vergangenen Jahr.",
+    "Zudem betonte der Bundespräsident, dass die Prioritäten des Bundesrates Sicherheit, Wohlstand und Entscheidungsfreiheit seien. Diese Punkte bilden den Kern der politischen Ausrichtung der Landesregierung. Der Bundespräsident sprach am Tag der Neujahrsansprache über diese Themen."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Politik",
+  "region": "",
+  "published": "2027-01-02T11:31:24+01:00",
+  "sources": [
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/schweiz/neujahrsansprache-cassis-setzt-auf-sicherheit-wohlstand-und-freiheit"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/neujahrsansprache-wohlstand-sichern-2922396/"
+    }
+  ],
+  "facts": 3,
+  "event": "2027-01-01T13:13:37+00:00",
+  "tags": [
+    "Bundespräsident",
+    "Neujahrsansprache",
+    "Crans-Montana",
+    "Sicherheit",
+    "Wohlstand"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-7830294.jpg",
+    "alt": "Neujahrsansprache des Bundespräsidenten",
+    "credit": "Foto: ykaiavu / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 3.0,
+  "og_image": "cards/20270102-1131-w345.jpg"
+}
