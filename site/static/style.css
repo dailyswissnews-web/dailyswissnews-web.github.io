@@ -148,3 +148,6 @@ main.wrap{padding-top:28px;padding-bottom:16px;min-height:60vh}
 .guides strong{display:block;margin:.5em 0 .3em;line-height:1.3}.guides span{color:var(--muted);font-size:.93rem}
 .guides a:hover strong{text-decoration:underline}
 .guide .hero.contain img,.guides img.contain{object-fit:contain;background:var(--soft)}
+
+/* daily overview (2.1.2027) */
+.digest-item{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}.digest-item h2{font-size:1.3rem;line-height:1.3;margin:0 0 .2em}
