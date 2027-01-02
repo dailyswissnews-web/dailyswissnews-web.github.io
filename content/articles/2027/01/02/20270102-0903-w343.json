@@ -1,0 +1,57 @@
+{
+  "id": "20270102-0903-w343",
+  "title": "Rammbock-Einbruch an der Bahnhofstrasse 38 in Zürich",
+  "summary": "Am frühen Samstagmorgen kam es an der Bahnhofstrasse 38 in Zürich zu einem Rammbock-Einbruch.",
+  "body": [
+    "Am frühen Samstagmorgen ereignete sich an der Bahnhofstrasse 38 in Zürich ein Rammbock-Einbruch. Die Einsatzzentrale der Stadtpolizei erhielt die Meldung über den Vorfall kurz vor 5 Uhr.",
+    "Die Täter flüchteten nach der Tat in einem dunklen Personenwagen in eine unbekannte Richtung. Aufgrund des Polizeieinsatzes war der Trambetrieb zwischen Paradeplatz und Bahnhofstrasse eingeschränkt. Die Stadtpolizei Zürich sucht nun Zeugen für den Einbruch."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-02T09:03:05+01:00",
+  "sources": [
+    {
+      "name": "Tages-Anzeiger",
+      "url": "https://www.tagesanzeiger.ch/zuerich-bahnhofstrasse-rammbock-einbruch-bei-piaget-703976656159"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/trambetrieb-eingeschraenkt-groesserer-polizeieinsatz-an-der-zuercher-bahnhofstrasse-103695343"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/schweiz/zuerich/zuerich-polizeieinsatz-an-der-bahnhofstrasse/xcbny7h"
+    }
+  ],
+  "facts": 5,
+  "event": "2027-01-02T07:22:07+00:00",
+  "tags": [
+    "Rammbock-Einbruch",
+    "Bahnhofstrasse",
+    "Zürich",
+    "Stadtpolizei",
+    "Trambetrieb"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-5405435.jpg",
+    "alt": "Rammbock-Einbruch an der Bahnhofstrasse 38 in Zürich",
+    "credit": "Foto: 5985669 / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg/1280px-Z%C3%BCrich_%28Schweiz%29%2C_Ufer_der_Limmat_--_2011_--_1409.jpg",
+      "alt": "Limmat in Zürich",
+      "credit": "Foto: Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 10.0,
+  "urgent": true,
+  "og_image": "cards/20270102-0903-w343.jpg"
+}
