@@ -372,13 +372,31 @@ def test_new_short_article_keeps_its_page_but_is_in_no_list(tmp_path, monkeypatc
     others = [p for p in out.rglob("*") if p.suffix in (".html", ".xml", ".json") and "kurz" not in str(p.parent.name)
               and p.name != "kurz.json" and p.is_file()]
     assert len(others) > 10
-    assert not [p for p in others if "meldung-kurz" in p.read_text()]
+    reels = out / "instagram" / "index.html"             # the one exception: the link in the Instagram profile
+    assert [p for p in others if "meldung-kurz" in p.read_text()] == [reels]
+    html = reels.read_text()
+    assert html.index("meldung-kurz") < html.index("meldung-lang") < html.index("meldung-altkurz")
+    assert '<meta name="robots" content="noindex">' in html
+    assert "/instagram/" not in (out / "sitemap.xml").read_text() + (out / "index.html").read_text()
     home, sm = (out / "index.html").read_text(), (out / "sitemap.xml").read_text()
     assert "Meldung lang" in home and "Meldung altkurz" in home
     assert "meldung-lang" in sm and "meldung-altkurz" not in sm
     cfg["short_news"]["unlisted_since"] = ""
     build.build(cfg, build.load_articles(d))
     assert "Meldung kurz" in (out / "index.html").read_text()
+
+
+def test_the_reels_page_shows_no_story_without_a_photo(tmp_path, monkeypatch):
+    d = tmp_path / "c"
+    d.mkdir()
+    _story(d, "mit", 60, "2027-01-02T08:30:00+01:00")
+    _story(d, "ohne", 60, "2027-01-02T09:30:00+01:00")
+    f = d / "ohne.json"
+    f.write_text(json.dumps({**json.loads(f.read_text()), "image": None}))
+    monkeypatch.setattr(build, "OUT_DIR", tmp_path / "_site")
+    build.build(json.loads((ROOT / "site" / "config.json").read_text()), build.load_articles(d))
+    html = (tmp_path / "_site/instagram/index.html").read_text()
+    assert "Meldung mit" in html and "Meldung ohne" not in html
 
 
 def test_more_on_the_subject_comes_before_the_category(tmp_path):
