@@ -899,6 +899,14 @@ def build(cfg: dict | None = None, articles: list[Article] | None = None) -> Sit
         paginate(items, f"/kategorie/{s}/", f"{c}: Schweizer News",
                  f"Aktuelle Schweizer News aus dem Bereich {c} – kurz erklärt, mit Quellen.", s)
 
+    # Link in the Instagram profile (2.1.2027): every new story with its photo, the short ones of the Reels too,
+    # which no other list shows. noindex, not in the sitemap, no menu entry: only for people who come from there.
+    reels = sorted((a for a in articles + unlisted if a.image), key=lambda a: a.published, reverse=True)[:per_page]
+    write("/instagram/", site.page(
+        title="Alle News aus unseren Reels", description="Die Artikel zu unseren neusten Reels.", path="/instagram/",
+        body=f'<div class="cols"><section class="main-col"><h1>Alle News aus unseren Reels</h1>'
+             f'{site.listing(reels, first_lead=True)}</section></div>', noindex=True))
+
     for a in articles + unlisted:
         write(a.path, site.article_page(a, related_articles(a, articles)))
 
