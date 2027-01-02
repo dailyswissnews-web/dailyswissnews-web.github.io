@@ -1,0 +1,70 @@
+{
+  "id": "20270102-1231-w346",
+  "title": "Sturmtief Eric sorgt für Stromausfälle und Flugausfälle",
+  "summary": "Das Sturmtief Eric hat in der Schweiz und in Frankreich zu Störungen geführt. Neben Stromausfällen kam es auch zu Einschränkungen im Flugverkehr.",
+  "body": [
+    "Das Sturmtief Eric hat in der Schweiz und in Frankreich für Schäden und Verkehrsbehinderungen gesorgt. In der Schweiz kam es infolge des Sturms zu Stromausfällen, während am Flughafen Zürich mehrere Flüge gestrichen werden mussten.",
+    "In Frankreich waren Hunderttausende Haushalte ohne Strom. Auf dem Chasseral registrierten die Messstationen Windgeschwindigkeiten von 150 km/h."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-02T12:31:31+01:00",
+  "sources": [
+    {
+      "name": "NZZ",
+      "url": "https://www.nzz.ch/panorama/sturm-in-frankreich-400-000-haushalte-ohne-strom-ld.10105858"
+    },
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/schweiz/boeenspitzen-von-ueber-160-km-h-sturm-eric-verursacht-stromausfaelle-und-hunderte-einsaetze"
+    },
+    {
+      "name": "Schaffhauser Nachrichten",
+      "url": "https://www.shn.ch/region/kanton/2027-01-01/sturmtief-eric-sorgt-fuer-stromausfaelle-in-doerflingen-und-buesingen"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/eric-sorgt-fuer-starke-windboeen-2922429/"
+    },
+    {
+      "name": "20 Minuten",
+      "url": "https://www.20min.ch/story/wetter-bin-schockiert-so-erlebt-die-community-das-sturmtief-eric-103695304"
+    }
+  ],
+  "facts": 4,
+  "event": "2027-01-02T11:20:08+00:00",
+  "tags": [
+    "Sturmtief Eric",
+    "Stromausfälle",
+    "Flughafen Zürich",
+    "Flugausfälle",
+    "Chasseral"
+  ],
+  "image": {
+    "url": "https://dailyswissnews.ch/photos/pixabay-7997980.jpg",
+    "alt": "Sturmtief Eric sorgt für Stromausfälle und Flugausfälle",
+    "credit": "Foto: Couleur / Pixabay",
+    "symbolbild": true,
+    "check": "judged"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Grande_Dixence_Staumauer.jpg/1280px-Grande_Dixence_Staumauer.jpg",
+      "alt": "Staumauer Grande Dixence",
+      "credit": "Foto: Daniel Reust / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    },
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg/1280px-CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg",
+      "alt": "Matterhorn bei Zermatt",
+      "credit": "Foto: Roy Egloff / Wikimedia Commons, CC BY-SA 4.0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 9.0,
+  "og_image": "cards/20270102-1231-w346.jpg"
+}
