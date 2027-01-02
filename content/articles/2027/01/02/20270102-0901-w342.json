@@ -1,0 +1,43 @@
+{
+  "id": "20270102-0901-w342",
+  "title": "EV Zug: Mathieu Croce fällt krankheitsbedingt aus",
+  "summary": "Der 23-jährige Mathieu Croce leidet am Pfeifferschen Drüsenfieber und steht dem EV Zug für unbestimmte Zeit nicht zur Verfügung.",
+  "body": [
+    "Der EV Zug kann für eine Dauer, die noch nicht feststeht, nicht auf Mathieu Croce zählen.",
+    "Der 34-jährige Tim Wolf bildete in den vergangenen zwei Saisons gemeinsam mit Leonardo Genoni das Goalie-Duo beim EV Zug. In diesem Zeitraum absolvierte Tim Wolf 46 Partien für den EV Zug."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Sport",
+  "region": "",
+  "published": "2027-01-02T09:01:50+01:00",
+  "sources": [
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/sport/eishockey/eishockey-allgemein/news-aus-der-national-league-zug-goalie-croce-leidet-an-pfeifferschem-druesenfieber"
+    },
+    {
+      "name": "Blick",
+      "url": "https://www.blick.ch/sport/eishockey/nl/ev-zug-holt-goalie-wolf-zurueck/t6xwm7y"
+    }
+  ],
+  "facts": 6,
+  "event": "2027-01-01T16:56:59+00:00",
+  "tags": [
+    "EV Zug",
+    "Mathieu Croce",
+    "Tim Wolf",
+    "Leonardo Genoni"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ice_hockey_puck_on_ice_20180112.jpg/1280px-Ice_hockey_puck_on_ice_20180112.jpg",
+    "alt": "EV Zug: Mathieu Croce fällt krankheitsbedingt aus",
+    "credit": "Foto: Santeri Viinamäki / Wikimedia Commons, CC BY-SA 4.0",
+    "symbolbild": true,
+    "check": "title"
+  },
+  "noindex": true,
+  "flash": true,
+  "interest": 6.0,
+  "og_image": "cards/20270102-0901-w342.jpg"
+}
