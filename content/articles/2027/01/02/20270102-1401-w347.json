@@ -1,0 +1,52 @@
+{
+  "id": "20270102-1401-w347",
+  "title": "Rega verzeichnete über die Festtage mehr als 500 Notfalleinsätze",
+  "summary": "Die Schweizerische Rettungsflugwacht Rega blickt auf eine intensive Zeit zwischen Weihnachten und Neujahr zurück. Dabei wurden zahlreiche Personen in Notlagen unterstützt.",
+  "body": [
+    "Die Schweizerische Rettungsflugwacht Rega organisierte zwischen Weihnachten und Neujahr mehr als 500 Notfalleinsätze. Die Rettungskräfte waren in diesem Zeitraum gefordert, um Menschen in medizinischen Notlagen zu helfen.",
+    "Über die Hälfte dieser Einsätze betraf Wintersportunfälle. Die Einsatzzahlen der Rega bewegten sich dabei im Rahmen der vergangenen Jahre."
+  ],
+  "key_points": [],
+  "what_it_means": "",
+  "category": "Gesellschaft",
+  "region": "",
+  "published": "2027-01-02T14:01:30+01:00",
+  "sources": [
+    {
+      "name": "SRF",
+      "url": "https://www.srf.ch/news/schweiz/bilanz-der-rettungsflugwacht-rega-verzeichnet-ueber-500-einsaetze-ueber-die-festtage"
+    },
+    {
+      "name": "zentralplus",
+      "url": "https://www.zentralplus.ch/news/ueber-500-rega-einsatze-an-festtagen-2922483/"
+    }
+  ],
+  "facts": 3,
+  "event": "2027-01-02T12:28:37+00:00",
+  "tags": [
+    "Rega",
+    "Notfalleinsätze",
+    "Weihnachten",
+    "Neujahr",
+    "Wintersportunfälle"
+  ],
+  "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/REGA_HB-ZRZ_L%C3%B6scheinsatz.jpg/1280px-REGA_HB-ZRZ_L%C3%B6scheinsatz.jpg",
+    "alt": "Rega verzeichnete über die Festtage mehr als 500 Notfalleinsätze",
+    "credit": "Foto: Kantonspolizei St. Gallen / Wikimedia Commons, Public domain",
+    "symbolbild": true,
+    "check": "title+judge"
+  },
+  "images": [
+    {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Inselspital_2023_01.jpg/1280px-Inselspital_2023_01.jpg",
+      "alt": "Inselspital in Bern",
+      "credit": "Foto: Hadi / Wikimedia Commons, CC0",
+      "symbolbild": true
+    }
+  ],
+  "noindex": true,
+  "flash": true,
+  "interest": 8.0,
+  "og_image": "cards/20270102-1401-w347.jpg"
+}
